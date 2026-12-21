@@ -37,10 +37,18 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, .head {
+@layer base {
+  h1, h2, h3 {
+    font-family: var(--font-head);
+    font-weight: 700;
+    color: var(--color-head);
+    line-height: 1.15;
+  }
+}
+
+.head {
   font-family: var(--font-head);
   font-weight: 700;
-  color: var(--color-head);
   line-height: 1.15;
 }
 
