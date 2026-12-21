@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --color-page: #fffbf5;
+  --color-ink: #4a3428;
+  --color-soft: #966030;
+  --color-head: #c95c24;
+  --color-accent: #d68224;
+  --color-edge: #e89428;
+  --color-marigold: #f2b03a;
+  --color-hair: #ffd696;
+  --color-peach: #ffecdc;
+  --color-mint: #e6f6ee;
+  --color-sand: #fff4e6;
+  --color-lotus: #fde8f0;
+  --color-yellow: #fff6d6;
+  --color-sky: #e3f2fd;
+  --color-good: #2f8f55;
+  --color-oops: #d9534f;
+  --font-sans: "Nunito", ui-rounded, "Trebuchet MS", sans-serif;
+  --font-head: "Baloo 2", "Nunito", ui-rounded, sans-serif;
+}
+
+html {
+  color-scheme: light;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--color-ink);
+  background: var(--color-page);
+  overscroll-behavior-y: none;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .head {
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--color-head);
+  line-height: 1.15;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .card {
+    background: #fff;
+    border: 2px solid var(--color-hair);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 28px rgba(150, 96, 48, 0.08);
+  }
+  .box {
+    border: 1.5px solid #ffd6a0;
+    border-radius: 1.25rem;
+  }
+}
+
+.safe-bottom {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+.bob { animation: bob 2.8s ease-in-out infinite; }
+.glow { animation: glow 2.4s ease-in-out infinite; }
+.shake { animation: shake 0.32s linear; }
+.story-in { animation: story-in 0.35s ease-out; }
+.float-slow { animation: float-slow 3.4s ease-in-out infinite; }
+.firefly-bob { animation: firefly-bob 2.6s ease-in-out infinite; }
+.twinkle { animation: twinkle 2.2s ease-in-out infinite; }
+.rocket-blast { animation: rocket-blast 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+.spark-burst { animation: spark-burst 0.7s ease-out forwards; }
+.confetti {
+  position: absolute;
+  top: -12px;
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  animation: confetti 1.3s ease-in forwards;
+}
+
+/* 3D card flip for Memory Lanterns */
+.flip-scene { perspective: 900px; }
+.flip-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flip-card.is-flipped { transform: rotateY(180deg); }
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.flip-back { transform: rotateY(180deg); }
+
+@keyframes bob { 50% { transform: translateY(-5px); } }
+@keyframes glow { 50% { opacity: 0.55; } }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes story-in { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes confetti { to { transform: translateY(70vh) rotate(220deg); opacity: 0.15; } }
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+  50% { transform: translateY(-10px) rotate(1.5deg); }
+}
+@keyframes firefly-bob {
+  0%, 100% { transform: translate(0px, 0px); }
+  33% { transform: translate(6px, -8px); }
+  66% { transform: translate(-5px, -4px); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+@keyframes rocket-blast {
+  0% { transform: translateY(0) scale(1); }
+  20% { transform: translateY(4px) scale(1.04); }
+  100% { transform: translateY(-160px) scale(0.85); opacity: 0.2; }
+}
+@keyframes spark-burst {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bob, .glow, .shake, .story-in, .confetti, .float-slow, .firefly-bob, .twinkle, .rocket-blast, .spark-burst {
+    animation: none !important;
+  }
+}

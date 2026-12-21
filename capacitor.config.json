@@ -1,0 +1,8 @@
+{
+  "appId": "com.lanternlane.app",
+  "appName": "Lantern Lane",
+  "webDir": "out",
+  "server": {
+    "androidScheme": "https"
+  }
+}

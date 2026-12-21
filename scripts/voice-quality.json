@@ -1,0 +1,618 @@
+{
+ "108gq1t": {
+  "text": "Add & Subtract Within 20",
+  "duration": 2.712,
+  "peak_db": -2.5,
+  "bytes": 16508,
+  "flags": []
+ },
+ "12oprn6": {
+  "text": "How Thing  Belong Together",
+  "duration": 2.664,
+  "peak_db": -7.8,
+  "bytes": 16220,
+  "flags": []
+ },
+ "13kum2q": {
+  "text": "Spot on!",
+  "duration": 1.176,
+  "peak_db": -11.4,
+  "bytes": 7292,
+  "flags": []
+ },
+ "14kwdu1": {
+  "text": "Money & Telling Time",
+  "duration": 1.728,
+  "peak_db": -7.5,
+  "bytes": 10604,
+  "flags": []
+ },
+ "14pxms1": {
+  "text": "Fir t, Next, Then, La t",
+  "duration": 4.536,
+  "peak_db": -5.3,
+  "bytes": 27452,
+  "flags": []
+ },
+ "14ujtyn": {
+  "text": "Sight Word  & Short Sentence",
+  "duration": 2.064,
+  "peak_db": -7.7,
+  "bytes": 12620,
+  "flags": []
+ },
+ "15y1oq5": {
+  "text": "Great job!",
+  "duration": 0.696,
+  "peak_db": -5.1,
+  "bytes": 4412,
+  "flags": []
+ },
+ "15yuxct": {
+  "text": "Counting & Adding to 10",
+  "duration": 2.4,
+  "peak_db": -6.4,
+  "bytes": 14636,
+  "flags": []
+ },
+ "16dx7o": {
+  "text": "Sequencing & Story Order",
+  "duration": 2.112,
+  "peak_db": -8.2,
+  "bytes": 12908,
+  "flags": []
+ },
+ "17idipz": {
+  "text": "Fact Familie  Link Multiply & Divide",
+  "duration": 3.096,
+  "peak_db": -1.1,
+  "bytes": 18812,
+  "flags": []
+ },
+ "1abqrh6": {
+  "text": "Prefixe , Suffixe  & Root",
+  "duration": 3.12,
+  "peak_db": -4.9,
+  "bytes": 18956,
+  "flags": []
+ },
+ "1arlvz6": {
+  "text": "Main Idea & Deep Inference",
+  "duration": 3.192,
+  "peak_db": -7.1,
+  "bytes": 19388,
+  "flags": []
+ },
+ "1bcgr0f": {
+  "text": "Multiplication & Divi ion Fact",
+  "duration": 3.72,
+  "peak_db": -8.8,
+  "bytes": 22556,
+  "flags": []
+ },
+ "1c0jiyk": {
+  "text": "Two Letter , One Team",
+  "duration": 3.072,
+  "peak_db": -6.6,
+  "bytes": 18668,
+  "flags": []
+ },
+ "1cwruoh": {
+  "text": "Finding the Main Idea",
+  "duration": 2.544,
+  "peak_db": -3.3,
+  "bytes": 15500,
+  "flags": []
+ },
+ "1dmuuaj": {
+  "text": "You got it!",
+  "duration": 0.696,
+  "peak_db": -5.5,
+  "bytes": 4412,
+  "flags": []
+ },
+ "1f3pelh": {
+  "text": "Way to go!",
+  "duration": 0.792,
+  "peak_db": -4.7,
+  "bytes": 4988,
+  "flags": []
+ },
+ "1fz9eo7": {
+  "text": "Putting Two Group  Together",
+  "duration": 2.328,
+  "peak_db": -6.3,
+  "bytes": 14204,
+  "flags": []
+ },
+ "1ghbtk1": {
+  "text": "Be a Story Detective",
+  "duration": 1.824,
+  "peak_db": -7.3,
+  "bytes": 11180,
+  "flags": []
+ },
+ "1gk0e0f": {
+  "text": "Find the Jump Between Neighbor",
+  "duration": 3.312,
+  "peak_db": -5.3,
+  "bytes": 20108,
+  "flags": []
+ },
+ "1gp3194": {
+  "text": "Story Comprehen ion & Moral",
+  "duration": 2.664,
+  "peak_db": -3.0,
+  "bytes": 16220,
+  "flags": []
+ },
+ "1hckahx": {
+  "text": "Ten  on the Left, One  on the Right",
+  "duration": 2.064,
+  "peak_db": -7.1,
+  "bytes": 12620,
+  "flags": []
+ },
+ "1j8qwh8": {
+  "text": "Super thinking!",
+  "duration": 1.056,
+  "peak_db": -7.6,
+  "bytes": 6572,
+  "flags": []
+ },
+ "1k1qemy": {
+  "text": "Multi-Step Logic Puzzle",
+  "duration": 1.8,
+  "peak_db": -4.6,
+  "bytes": 11036,
+  "flags": []
+ },
+ "1kom3f2": {
+  "text": "Keep Both Side  Balanced",
+  "duration": 2.28,
+  "peak_db": -5.8,
+  "bytes": 13916,
+  "flags": []
+ },
+ "1l0r8wq": {
+  "text": "Advanced Verbal Rea oning",
+  "duration": 2.52,
+  "peak_db": -6.3,
+  "bytes": 15356,
+  "flags": []
+ },
+ "1l97bx8": {
+  "text": "Spotting the Secret Rule",
+  "duration": 1.776,
+  "peak_db": -4.2,
+  "bytes": 10892,
+  "flags": []
+ },
+ "1nlocbp": {
+  "text": "Coin Value  & Minute",
+  "duration": 1.776,
+  "peak_db": -5.9,
+  "bytes": 10892,
+  "flags": []
+ },
+ "1o47m3": {
+  "text": "Reading Comprehen ion & Evidence",
+  "duration": 3.288,
+  "peak_db": -6.9,
+  "bytes": 19964,
+  "flags": []
+ },
+ "1o5md96": {
+  "text": "CogAT Quantitative Logic",
+  "duration": 1.992,
+  "peak_db": -6.9,
+  "bytes": 12188,
+  "flags": []
+ },
+ "1pcjk9b": {
+  "text": "Grammar & Sentence Craft",
+  "duration": 2.256,
+  "peak_db": -6.1,
+  "bytes": 13772,
+  "flags": []
+ },
+ "1plctei": {
+  "text": "One  Fir t, Then Ten !",
+  "duration": 2.856,
+  "peak_db": -3.2,
+  "bytes": 17372,
+  "flags": []
+ },
+ "1qc1owr": {
+  "text": "Word Part  Are Secret Key",
+  "duration": 3.096,
+  "peak_db": -5.6,
+  "bytes": 18812,
+  "flags": []
+ },
+ "1qfgwi5": {
+  "text": "Shape  & Vi ual Pattern",
+  "duration": 4.728,
+  "peak_db": -6.8,
+  "bytes": 28604,
+  "flags": []
+ },
+ "1r0vfx0": {
+  "text": "Partial Product  Make Big Multiplication Ea y",
+  "duration": 4.776,
+  "peak_db": -5.0,
+  "bytes": 28892,
+  "flags": []
+ },
+ "1rexsbd": {
+  "text": "Joining Clau e  Cleanly",
+  "duration": 3.312,
+  "peak_db": -5.2,
+  "bytes": 20108,
+  "flags": []
+ },
+ "1sj0j2o": {
+  "text": "Intro to Fraction",
+  "duration": 1.56,
+  "peak_db": -4.1,
+  "bytes": 9596,
+  "flags": []
+ },
+ "1snaaec": {
+  "text": "How Do the Fir t Two Word  Connect?",
+  "duration": 3.768,
+  "peak_db": -5.7,
+  "bytes": 22844,
+  "flags": []
+ },
+ "1sq47to": {
+  "text": "Sorting & Odd One Out",
+  "duration": 1.896,
+  "peak_db": -5.6,
+  "bytes": 11612,
+  "flags": []
+ },
+ "1ssket7": {
+  "text": "Figurative Language & Craft",
+  "duration": 2.4,
+  "peak_db": -4.2,
+  "bytes": 14636,
+  "flags": []
+ },
+ "1wcdqx7": {
+  "text": "Short Story Comprehen ion",
+  "duration": 2.304,
+  "peak_db": -6.8,
+  "bytes": 14060,
+  "flags": []
+ },
+ "1wdpn76": {
+  "text": "Finding the Repeating Rule",
+  "duration": 1.464,
+  "peak_db": -5.2,
+  "bytes": 9020,
+  "flags": []
+ },
+ "1wm61bo": {
+  "text": "Amazing round! You lit up the  ky!",
+  "duration": 2.568,
+  "peak_db": -4.3,
+  "bytes": 15644,
+  "flags": []
+ },
+ "1x7hf87": {
+  "text": "Telling Time & Counting On",
+  "duration": 2.184,
+  "peak_db": -8.5,
+  "bytes": 13340,
+  "flags": []
+ },
+ "1xej30v": {
+  "text": "Cro  Out What Cannot Be True",
+  "duration": 2.832,
+  "peak_db": -5.8,
+  "bytes": 17228,
+  "flags": []
+ },
+ "1ynr602": {
+  "text": "Prove It with Text Evidence",
+  "duration": 1.992,
+  "peak_db": -5.0,
+  "bytes": 12188,
+  "flags": []
+ },
+ "1yobtaj": {
+  "text": "Preci ion in Verbal Logic",
+  "duration": 2.4,
+  "peak_db": -6.7,
+  "bytes": 14636,
+  "flags": []
+ },
+ "1ypnh48": {
+  "text": "Multi-Digit Multiply & Divide",
+  "duration": 2.928,
+  "peak_db": -3.7,
+  "bytes": 17804,
+  "flags": []
+ },
+ "2iyer7": {
+  "text": "Ye ! Well done!",
+  "duration": 1.752,
+  "peak_db": -3.4,
+  "bytes": 10748,
+  "flags": []
+ },
+ "2sk2bx": {
+  "text": "Input-Output Machine",
+  "duration": 2.184,
+  "peak_db": -3.8,
+  "bytes": 13340,
+  "flags": []
+ },
+ "3k8wx8": {
+  "text": "Number Pattern  & Skip Counting",
+  "duration": 3.048,
+  "peak_db": -7.4,
+  "bytes": 18524,
+  "flags": []
+ },
+ "4245c4": {
+  "text": "Pick a game to play and earn  tar !",
+  "duration": 2.688,
+  "peak_db": -3.4,
+  "bytes": 16364,
+  "flags": []
+ },
+ "56bhp0": {
+  "text": "Verbal Analogie  & Word Power",
+  "duration": 3.36,
+  "peak_db": -4.6,
+  "bytes": 20396,
+  "flags": []
+ },
+ "5r3oos": {
+  "text": "PEMDAS & Volume  equal   L  time   W  time   H",
+  "duration": 5.568,
+  "peak_db": -8.1,
+  "bytes": 33644,
+  "flags": []
+ },
+ "6lj7t9": {
+  "text": "Vocabulary & Context Clue",
+  "duration": 2.616,
+  "peak_db": -5.9,
+  "bytes": 15932,
+  "flags": []
+ },
+ "7971s7": {
+  "text": "Painting Picture  with Word",
+  "duration": 1.872,
+  "peak_db": -8.3,
+  "bytes": 11468,
+  "flags": []
+ },
+ "7msikx": {
+  "text": "Phonic  & Short Vowel",
+  "duration": 2.376,
+  "peak_db": -4.7,
+  "bytes": 14492,
+  "flags": []
+ },
+ "7my9i3": {
+  "text": "2-Digit Add & Subtract",
+  "duration": 2.52,
+  "peak_db": -6.0,
+  "bytes": 15356,
+  "flags": []
+ },
+ "c48tj": {
+  "text": "Number Matrice  & Function Rule",
+  "duration": 3.6,
+  "peak_db": -5.2,
+  "bytes": 21836,
+  "flags": []
+ },
+ "d3o07d": {
+  "text": "Keep  hining!",
+  "duration": 0.696,
+  "peak_db": -3.3,
+  "bytes": 4412,
+  "flags": []
+ },
+ "d5b08l": {
+  "text": "You lit the lantern! Wonderful work.",
+  "duration": 3.072,
+  "peak_db": -2.7,
+  "bytes": 18668,
+  "flags": []
+ },
+ "e9p3j3": {
+  "text": "Sight Word  Help U  Read Smoothly",
+  "duration": 3.552,
+  "peak_db": -3.6,
+  "bytes": 21548,
+  "flags": []
+ },
+ "fol6ym": {
+  "text": "You nailed it!",
+  "duration": 1.056,
+  "peak_db": -7.4,
+  "bytes": 6572,
+  "flags": []
+ },
+ "i5sv1y": {
+  "text": "Fraction  & Decimal",
+  "duration": 2.352,
+  "peak_db": -6.4,
+  "bytes": 14348,
+  "flags": []
+ },
+ "jbdrbd": {
+  "text": "Check Acro  AND Down",
+  "duration": 2.28,
+  "peak_db": -3.8,
+  "bytes": 13916,
+  "flags": []
+ },
+ "l0n3gp": {
+  "text": "Advanced Quantitative Rea oning",
+  "duration": 3.216,
+  "peak_db": -6.5,
+  "bytes": 19532,
+  "flags": []
+ },
+ "lik6f3": {
+  "text": "Short Vowel Sound",
+  "duration": 2.328,
+  "peak_db": -5.8,
+  "bytes": 14204,
+  "flags": []
+ },
+ "llvnxi": {
+  "text": "Decimal  Are Fraction  in Di gui e",
+  "duration": 4.128,
+  "peak_db": -3.7,
+  "bytes": 25004,
+  "flags": []
+ },
+ "n1rlvz": {
+  "text": "Welcome to Lantern Lane! Let'  learn and play together.",
+  "duration": 4.608,
+  "peak_db": -2.1,
+  "bytes": 27884,
+  "flags": []
+ },
+ "o7lvaf": {
+  "text": "Not quite. Here i  a hint.",
+  "duration": 2.136,
+  "peak_db": -3.1,
+  "bytes": 13052,
+  "flags": []
+ },
+ "p8asac": {
+  "text": "Figural & Matrix Logic",
+  "duration": 3.072,
+  "peak_db": -3.9,
+  "bytes": 18668,
+  "flags": []
+ },
+ "prud40": {
+  "text": "Let'  learn the big idea fir t, then practice together.",
+  "duration": 6.264,
+  "peak_db": -4.0,
+  "bytes": 37820,
+  "flags": []
+ },
+ "pxjm3i": {
+  "text": "Build a Bridge Sentence",
+  "duration": 2.232,
+  "peak_db": -2.7,
+  "bytes": 13628,
+  "flags": []
+ },
+ "rfollo": {
+  "text": "Make 10 to Add Ea ily",
+  "duration": 3.36,
+  "peak_db": -7.5,
+  "bytes": 20396,
+  "flags": []
+ },
+ "s2wwx1": {
+  "text": "Clue  Live Next Door",
+  "duration": 1.608,
+  "peak_db": -8.1,
+  "bytes": 9884,
+  "flags": []
+ },
+ "s9efg0": {
+  "text": "Place Value: Ten  & One",
+  "duration": 3.504,
+  "peak_db": -6.9,
+  "bytes": 21260,
+  "flags": []
+ },
+ "twtfsy": {
+  "text": "Numerator & Denominator",
+  "duration": 2.208,
+  "peak_db": -4.2,
+  "bytes": 13484,
+  "flags": []
+ },
+ "u6lsyl": {
+  "text": "Simple Verbal Analogie",
+  "duration": 2.112,
+  "peak_db": -4.2,
+  "bytes": 12908,
+  "flags": []
+ },
+ "u8y03r": {
+  "text": "Order of Operation  & Volume",
+  "duration": 2.304,
+  "peak_db": -3.9,
+  "bytes": 14060,
+  "flags": []
+ },
+ "uf4p9c": {
+  "text": "Reading O'Clock Time",
+  "duration": 2.328,
+  "peak_db": -7.3,
+  "bytes": 14204,
+  "flags": []
+ },
+ "wgwayc": {
+  "text": "Awe ome work!",
+  "duration": 1.992,
+  "peak_db": -3.1,
+  "bytes": 12188,
+  "flags": []
+ },
+ "x89xb": {
+  "text": "Inference  equal   Text Clue   plu   What You Know",
+  "duration": 4.608,
+  "peak_db": -5.6,
+  "bytes": 27884,
+  "flags": []
+ },
+ "xh5so7": {
+  "text": "Blend  & Digraph",
+  "duration": 1.56,
+  "peak_db": -5.3,
+  "bytes": 9596,
+  "flags": []
+ },
+ "xu196d": {
+  "text": "Symbol  Stand for Unknown Number",
+  "duration": 2.88,
+  "peak_db": -4.8,
+  "bytes": 17516,
+  "flags": []
+ },
+ "y2tv4o": {
+  "text": "Brilliant!",
+  "duration": 0.768,
+  "peak_db": -2.9,
+  "bytes": 4844,
+  "flags": []
+ },
+ "yle59b": {
+  "text": "Find a Common Denominator Fir t",
+  "duration": 3.504,
+  "peak_db": -5.9,
+  "bytes": 21260,
+  "flags": []
+ },
+ "za2kcn": {
+  "text": "Fraction & Decimal Operation",
+  "duration": 2.688,
+  "peak_db": -4.0,
+  "bytes": 16364,
+  "flags": []
+ },
+ "zp024r": {
+  "text": "Growing Pattern  & Clue",
+  "duration": 1.776,
+  "peak_db": -3.2,
+  "bytes": 10892,
+  "flags": []
+ }
+}
