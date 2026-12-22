@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Gamepad2, Sparkles, Star, Store, Volume2 } from "lucide-react";
+import { ArrowRight, Gamepad2, Home, Sparkles, Star, Store, Volume2 } from "lucide-react";
 import { useState } from "react";
 import { LESSONS, lessonsForGrade, type Lesson } from "@/content/lantern";
 import {
@@ -8,12 +8,13 @@ import {
   LANDMARKS,
   NEIGHBORHOODS,
   SHOP_ITEMS,
+  STREET_TAP_SPOKEN,
   streetNudge,
   type StreetLandmark,
 } from "@/content/street";
 import { GRADES, type ChildProfile, type GradeId } from "@/lib/accounts";
 import { cn } from "@/lib/cn";
-import { playPop } from "@/lib/sfx";
+import { playBounce, playPop, playSparkle, playTwinkle } from "@/lib/sfx";
 import { say } from "@/lib/speech";
 import { Buddy, BuddyPet } from "./Buddy";
 
@@ -42,6 +43,7 @@ export function LivingStreet({
   onOpenLesson,
   onOpenRotliKitchen,
   onOpenShop,
+  onOpenRoom,
 }: {
   child: ChildProfile;
   browseGrade: GradeId;
@@ -49,6 +51,7 @@ export function LivingStreet({
   onOpenLesson: (lessonId: string) => void;
   onOpenRotliKitchen: () => void;
   onOpenShop: () => void;
+  onOpenRoom: () => void;
 }) {
   const streetLessons: Lesson[] = lessonsForGrade(browseGrade);
   const litLessons = streetLessons.filter((l) => (child.lessonStars[l.id] ?? 0) > 0);
@@ -59,6 +62,12 @@ export function LivingStreet({
   const activeStopIndex = nextIndex >= 0 ? nextIndex : Math.max(0, totalCount - 1);
 
   const [selectedNeighborId, setSelectedNeighborId] = useState<string | null>(null);
+  const [tapReaction, setTapReaction] = useState<{ emoji: string; text: string } | null>(null);
+  const [shootingStar, setShootingStar] = useState(false);
+  const [moonWink, setMoonWink] = useState(false);
+  const [fireflyBurst, setFireflyBurst] = useState(false);
+  const [buddyBounce, setBuddyBounce] = useState(false);
+  const [bouncedHouse, setBouncedHouse] = useState<string | null>(null);
 
   const streetInfo = GRADE_STREETS[browseGrade];
   const nudge = streetNudge(litCount, totalCount);
@@ -66,7 +75,6 @@ export function LivingStreet({
   const colors = houseColors(equipped.paint);
   const bakeryLit = litLessons.some((l) => LANDMARKS[l.id]?.opensGame === "rotli-kitchen");
 
-  // Neighbor to spotlight: either tapped by the child, or the most recently lit landmark
   const spotlightLesson =
     (selectedNeighborId && litLessons.find((l) => l.id === selectedNeighborId)) ||
     litLessons[litLessons.length - 1] ||
@@ -75,6 +83,44 @@ export function LivingStreet({
 
   const buddyX = STOPS[activeStopIndex]?.x ?? 256;
   const buddyPercent = Math.max(10, Math.min(82, (buddyX / 600) * 100));
+
+  const triggerReaction = (emoji: string, text: string, spoken: string) => {
+    setTapReaction({ emoji, text });
+    void say(spoken);
+  };
+
+  const handleMoonTap = () => {
+    playSparkle();
+    setMoonWink(true);
+    triggerReaction("🌙", "The crescent moon winks at you!", STREET_TAP_SPOKEN.moon);
+    setTimeout(() => setMoonWink(false), 1100);
+  };
+
+  const handleStarTap = () => {
+    playTwinkle();
+    setShootingStar(true);
+    triggerReaction("🌠", "Make a wish! A shooting star zoomed across the sky!", STREET_TAP_SPOKEN.stars);
+    setTimeout(() => setShootingStar(false), 1100);
+  };
+
+  const handleFireflySurprise = () => {
+    playSparkle();
+    setFireflyBurst(true);
+    triggerReaction("✨", "Surprise! You found the secret fireflies hiding by the lane!", STREET_TAP_SPOKEN.fireflies);
+    setTimeout(() => setFireflyBurst(false), 1400);
+  };
+
+  const handleBuddyTap = () => {
+    playBounce();
+    setBuddyBounce(true);
+    triggerReaction("👋", "Hi friend! Tap the pulsing lantern and let's go learn!", STREET_TAP_SPOKEN.buddy);
+    setTimeout(() => setBuddyBounce(false), 800);
+  };
+
+  const handlePetTap = () => {
+    playBounce();
+    triggerReaction("💛", "Your pet is so happy to walk the lane with you!", STREET_TAP_SPOKEN.pet);
+  };
 
   const speakStreet = () => {
     playPop();
@@ -100,6 +146,7 @@ export function LivingStreet({
               onClick={() => {
                 playPop();
                 setSelectedNeighborId(null);
+                setTapReaction(null);
                 onSelectGrade(g.id);
               }}
               className={cn(
@@ -118,7 +165,7 @@ export function LivingStreet({
         })}
       </div>
 
-      {/* HERO: Living Night Street Scene (inspired by concept sketch) */}
+      {/* HERO: Tap-Anything Living Night Street Scene */}
       <div
         data-testid="living-street"
         data-paint={equipped.paint ?? "default"}
@@ -132,7 +179,7 @@ export function LivingStreet({
           <div>
             <h2 className="head text-lg leading-tight text-white sm:text-xl">{streetInfo.name}</h2>
             <p className="text-[11px] font-bold text-amber-200/90">
-              Math Corner • Reading Row • Logic Bridge
+              Tap the moon, stars, houses, or lanterns!
               {paintName ? ` • ${paintName}` : ""}
             </p>
           </div>
@@ -156,7 +203,12 @@ export function LivingStreet({
 
         {/* Interactive Street SVG */}
         <div className="relative w-full">
-          <svg viewBox="0 0 600 265" className="block h-auto w-full select-none" role="img" aria-label={`${streetInfo.name} with ${litCount} of ${totalCount} lanterns lit`}>
+          <svg
+            viewBox="0 0 600 265"
+            className="block h-auto w-full select-none"
+            role="img"
+            aria-label={`${streetInfo.name} with ${litCount} of ${totalCount} lanterns lit`}
+          >
             <defs>
               <radialGradient id="lanternHalo" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stopColor="#FFE17D" stopOpacity="0.85" />
@@ -170,30 +222,78 @@ export function LivingStreet({
               </radialGradient>
             </defs>
 
-            {/* Starry Night Sky */}
-            {[
-              [42, 26], [96, 48], [134, 20], [188, 38], [232, 18], [286, 44], [338, 22],
-              [395, 36], [442, 18], [492, 42], [538, 24], [574, 52], [72, 74], [268, 66], [468, 64],
-            ].map(([cx, cy], i) => (
-              <circle
-                key={i}
-                cx={cx}
-                cy={cy}
-                r={i % 3 === 0 ? 2.1 : 1.4}
-                fill="#FFF4C2"
-                opacity={i % 2 === 0 ? 0.9 : 0.6}
-                className="twinkle"
-                style={{ animationDelay: `${(i % 5) * 0.4}s` }}
-              />
-            ))}
+            {/* Tappable Starry Night Sky */}
+            <g
+              role="button"
+              tabIndex={0}
+              data-tap-target="stars"
+              aria-label="Tap the starry sky for a shooting star"
+              onClick={handleStarTap}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleStarTap();
+                }
+              }}
+              className="cursor-pointer"
+            >
+              <rect x="0" y="0" width="510" height="88" fill="transparent" />
+              {[
+                [42, 26], [96, 48], [134, 20], [188, 38], [232, 18], [286, 44], [338, 22],
+                [395, 36], [442, 18], [492, 42], [72, 74], [268, 66], [468, 64],
+              ].map(([cx, cy], i) => (
+                <circle
+                  key={i}
+                  cx={cx}
+                  cy={cy}
+                  r={i % 3 === 0 ? 2.4 : 1.5}
+                  fill="#FFF4C2"
+                  opacity={i % 2 === 0 ? 0.92 : 0.65}
+                  className="twinkle"
+                  style={{ animationDelay: `${(i % 5) * 0.4}s` }}
+                />
+              ))}
+              {shootingStar && (
+                <g data-testid="shooting-star">
+                  <line x1="80" y1="26" x2="260" y2="62" stroke="#FFF4B8" strokeWidth="3.5" strokeLinecap="round" />
+                  <circle cx="260" cy="62" r="6" fill="#FFE88A" />
+                </g>
+              )}
+            </g>
 
-            {/* Warm Crescent Moon */}
-            <circle cx="548" cy="36" r="15" fill="#FFE8A3" opacity="0.92" />
-            <circle cx="554" cy="32" r="13" fill="#211C4F" />
+            {/* Tappable Crescent Moon */}
+            <g
+              role="button"
+              tabIndex={0}
+              data-tap-target="moon"
+              aria-label="Tap the crescent moon"
+              onClick={handleMoonTap}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleMoonTap();
+                }
+              }}
+              className="cursor-pointer"
+            >
+              <circle cx="548" cy="36" r="24" fill="transparent" />
+              <circle cx="548" cy="36" r={moonWink ? "18" : "15"} fill="#FFE8A3" opacity="0.95" />
+              <circle cx="554" cy="32" r="13" fill="#211C4F" />
+              {moonWink && (
+                <text x="536" y="42" fontSize="12" fill="#FFF7D6">✨</text>
+              )}
+            </g>
 
             {/* Equipped Festival Lights: String Lights */}
             {equipped.lights === "lights-string" && (
-              <g data-equipped-visual="lights-string">
+              <g
+                data-equipped-visual="lights-string"
+                onClick={() => {
+                  playTwinkle();
+                  triggerReaction("✨", "Your twinkle lights shimmer across the lane!", STREET_TAP_SPOKEN.lights);
+                }}
+                className="cursor-pointer"
+              >
                 <path d="M0 54 Q150 92 300 58 Q450 92 600 54" stroke="#E2B96F" strokeWidth="1.8" fill="none" opacity="0.8" />
                 {[40, 90, 145, 200, 255, 315, 370, 425, 480, 540].map((lx, i) => (
                   <g key={lx}>
@@ -206,7 +306,14 @@ export function LivingStreet({
 
             {/* Equipped Festival Lights: Floating Sky Lanterns */}
             {equipped.lights === "lights-sky" && (
-              <g data-equipped-visual="lights-sky">
+              <g
+                data-equipped-visual="lights-sky"
+                onClick={() => {
+                  playSparkle();
+                  triggerReaction("🏮", "Floating sky lanterns drift gently among the stars!", STREET_TAP_SPOKEN.lights);
+                }}
+                className="cursor-pointer"
+              >
                 {[
                   [118, 42], [292, 34], [430, 46], [510, 28],
                 ].map(([sx, sy], i) => (
@@ -223,9 +330,45 @@ export function LivingStreet({
             <path d="M0 175 Q150 144 300 162 Q450 180 600 156 L600 265 L0 265 Z" fill="#1A453E" />
             <path d="M0 194 Q170 168 350 182 Q490 192 600 176 L600 265 L0 265 Z" fill="#143631" />
 
+            {/* Hidden Surprise: Secret Firefly Bush on the hillside */}
+            <g
+              role="button"
+              tabIndex={0}
+              data-tap-target="surprise-firefly"
+              aria-label="Hidden firefly bush surprise"
+              onClick={handleFireflySurprise}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleFireflySurprise();
+                }
+              }}
+              className="cursor-pointer"
+            >
+              <circle cx="578" cy="244" r="18" fill="#1E5C4B" />
+              <circle cx="566" cy="250" r="12" fill="#246B56" />
+              <circle cx="574" cy="240" r="2.5" fill="#E8FF7A" className="twinkle" />
+              <circle cx="585" cy="246" r="2" fill="#FFE66D" className="twinkle" />
+              {fireflyBurst && (
+                <g data-testid="firefly-burst">
+                  <circle cx="560" cy="218" r="4" fill="#E8FF7A" />
+                  <circle cx="576" cy="210" r="3.5" fill="#FFF282" />
+                  <circle cx="548" cy="228" r="3" fill="#B7FF8A" />
+                  <circle cx="588" cy="222" r="3.5" fill="#FFE875" />
+                </g>
+              )}
+            </g>
+
             {/* Equipped Garden: Lotus Pond */}
             {equipped.garden === "garden-lotus" && (
-              <g data-equipped-visual="garden-lotus">
+              <g
+                data-equipped-visual="garden-lotus"
+                onClick={() => {
+                  playSparkle();
+                  triggerReaction("🪷", "The lotus pond shimmers with gentle ripples!", STREET_TAP_SPOKEN.garden);
+                }}
+                className="cursor-pointer"
+              >
                 <ellipse cx="305" cy="242" rx="46" ry="12" fill="#298096" opacity="0.85" />
                 <ellipse cx="290" cy="241" rx="8" ry="3.5" fill="#4BB57D" />
                 <circle cx="290" cy="239" r="3.5" fill="#FF9EB5" />
@@ -236,7 +379,14 @@ export function LivingStreet({
 
             {/* Equipped Garden: Mango Tree */}
             {equipped.garden === "garden-mango" && (
-              <g data-equipped-visual="garden-mango">
+              <g
+                data-equipped-visual="garden-mango"
+                onClick={() => {
+                  playBounce();
+                  triggerReaction("🥭", "Sweet golden mangoes rustle in the evening breeze!", STREET_TAP_SPOKEN.garden);
+                }}
+                className="cursor-pointer"
+              >
                 <rect x="14" y="132" width="9" height="44" rx="3" fill="#7D4E2D" />
                 <circle cx="18" cy="120" r="22" fill="#2B7A54" />
                 <circle cx="30" cy="128" r="16" fill="#236646" />
@@ -262,7 +412,14 @@ export function LivingStreet({
 
             {/* Equipped Garden: Marigold Pots */}
             {equipped.garden === "garden-marigold" && (
-              <g data-equipped-visual="garden-marigold">
+              <g
+                data-equipped-visual="garden-marigold"
+                onClick={() => {
+                  playSparkle();
+                  triggerReaction("🌼", "Your bright marigold pots glow along the lane!", STREET_TAP_SPOKEN.garden);
+                }}
+                className="cursor-pointer"
+              >
                 {[98, 206, 405, 500].map((mx) => (
                   <g key={mx}>
                     <rect x={mx - 6} y="232" width="12" height="9" rx="2" fill="#C46234" />
@@ -274,9 +431,16 @@ export function LivingStreet({
               </g>
             )}
 
-            {/* Equipped Festival Lights: Clay Diyas along the lane */}
+            {/* Equipped Festival Lights: Clay Diyas */}
             {equipped.lights === "lights-diyas" && (
-              <g data-equipped-visual="lights-diyas">
+              <g
+                data-equipped-visual="lights-diyas"
+                onClick={() => {
+                  playSparkle();
+                  triggerReaction("🪔", "Warm clay diyas flicker all along the path!", STREET_TAP_SPOKEN.lights);
+                }}
+                className="cursor-pointer"
+              >
                 {[42, 128, 218, 312, 408, 498, 568].map((dx) => (
                   <g key={dx}>
                     <circle cx={dx} cy="240" r="8" fill="#FFE17D" opacity="0.32" />
@@ -296,12 +460,40 @@ export function LivingStreet({
               const lm = LANDMARKS[lesson.id];
               const wallColor = idx % 2 === 0 ? colors.wall : colors.wallAlt;
               const isBridge = lm?.buildingKind === "bridge";
+              const isHouseBouncing = bouncedHouse === lesson.id;
+
+              const onHouseTap = () => {
+                playBounce();
+                setBouncedHouse(lesson.id);
+                setTimeout(() => setBouncedHouse(null), 600);
+                if (isLit) {
+                  setSelectedNeighborId(lesson.id);
+                  triggerReaction(
+                    lm?.neighborEmoji ?? "🏡",
+                    `${lm?.neighborName ?? "Your neighbor"} waves from ${lm?.buildingName ?? "the house"}!`,
+                    STREET_TAP_SPOKEN.houseLit,
+                  );
+                } else {
+                  triggerReaction(
+                    "🏮",
+                    `Tap the glowing lantern to open ${lm?.buildingName ?? "this house"}!`,
+                    STREET_TAP_SPOKEN.houseUnlit,
+                  );
+                }
+              };
 
               return (
                 <g key={lesson.id}>
-                  {/* Building or Bridge Silhouette */}
+                  {/* Building or Bridge */}
                   {isBridge ? (
-                    <g opacity={isLit ? 1 : 0.55}>
+                    <g
+                      role="button"
+                      tabIndex={0}
+                      data-tap-target={`house-${idx}`}
+                      onClick={onHouseTap}
+                      opacity={isLit ? 1 : 0.6}
+                      className="cursor-pointer"
+                    >
                       <path
                         d={`M${stop.x - 36} ${stop.houseY + 26} Q${stop.x} ${stop.houseY - 6} ${stop.x + 36} ${stop.houseY + 26}`}
                         stroke={isLit ? "#F0B95B" : "#565382"}
@@ -325,28 +517,19 @@ export function LivingStreet({
                     </g>
                   ) : (
                     <g
-                      onClick={() => {
-                        playPop();
-                        if (isLit) setSelectedNeighborId(lesson.id);
-                        else onOpenLesson(lesson.id);
-                      }}
-                      className="cursor-pointer"
+                      role="button"
+                      tabIndex={0}
+                      data-tap-target={`house-${idx}`}
+                      aria-label={`Tap ${lm?.buildingName ?? "house"}`}
+                      onClick={onHouseTap}
+                      transform={isHouseBouncing ? `translate(0, -6)` : undefined}
+                      className="cursor-pointer transition-transform"
                     >
-                      {/* House walls */}
-                      <rect
-                        x={stop.x - 28}
-                        y={stop.houseY - 18}
-                        width="56"
-                        height="44"
-                        rx="3"
-                        fill={isLit ? wallColor : "#474470"}
-                      />
-                      {/* Roof */}
+                      <rect x={stop.x - 28} y={stop.houseY - 18} width="56" height="44" rx="3" fill={isLit ? wallColor : "#474470"} />
                       <polygon
                         points={`${stop.x - 34},${stop.houseY - 16} ${stop.x},${stop.houseY - 42} ${stop.x + 34},${stop.houseY - 16}`}
                         fill={isLit ? colors.roof : "#3A3761"}
                       />
-                      {/* Bakery awning / smoke when lit */}
                       {isLit && lm?.buildingKind === "bakery" && (
                         <>
                           <rect x={stop.x + 14} y={stop.houseY - 38} width="7" height="14" rx="1.5" fill="#A64E27" />
@@ -354,32 +537,9 @@ export function LivingStreet({
                           <circle cx={stop.x + 22} cy={stop.houseY - 52} r="5.5" fill="#FFF7DF" opacity="0.35" />
                         </>
                       )}
-                      {/* Windows */}
-                      <rect
-                        x={stop.x - 20}
-                        y={stop.houseY - 8}
-                        width="13"
-                        height="12"
-                        rx="2"
-                        fill={isLit ? "#FFE066" : "#2D2A50"}
-                      />
-                      <rect
-                        x={stop.x + 7}
-                        y={stop.houseY - 8}
-                        width="13"
-                        height="12"
-                        rx="2"
-                        fill={isLit ? "#FFE066" : "#2D2A50"}
-                      />
-                      {/* Door */}
-                      <rect
-                        x={stop.x - 6}
-                        y={stop.houseY + 8}
-                        width="12"
-                        height="18"
-                        rx="2"
-                        fill={isLit ? colors.door : "#322F57"}
-                      />
+                      <rect x={stop.x - 20} y={stop.houseY - 8} width="13" height="12" rx="2" fill={isLit ? "#FFE066" : "#2D2A50"} />
+                      <rect x={stop.x + 7} y={stop.houseY - 8} width="13" height="12" rx="2" fill={isLit ? "#FFE066" : "#2D2A50"} />
+                      <rect x={stop.x - 6} y={stop.houseY + 8} width="12" height="18" rx="2" fill={isLit ? colors.door : "#322F57"} />
                     </g>
                   )}
 
@@ -403,13 +563,9 @@ export function LivingStreet({
                     }}
                     className="cursor-pointer focus:outline-none"
                   >
-                    {/* Invisible larger hit target for little fingers */}
                     <circle cx={stop.x} cy={stop.lanternY} r="28" fill="transparent" />
-
-                    {/* Lantern post */}
                     <rect x={stop.x - 2} y={stop.lanternY + 8} width="4" height="16" rx="2" fill={isLit || isNext ? "#9C6934" : "#3E3B63"} />
 
-                    {/* Halo when lit or pulsing next */}
                     {isLit && <circle cx={stop.x} cy={stop.lanternY} r={stars === 3 ? 28 : 22} fill="url(#lanternHalo)" className="glow" />}
                     {isNext && (
                       <>
@@ -424,10 +580,13 @@ export function LivingStreet({
                           strokeDasharray="5 4"
                           className="lantern-pulse"
                         />
+                        {/* Guided bouncing arrow for 6-year-olds */}
+                        <text x={stop.x} y={stop.lanternY - 26} textAnchor="middle" fontSize="16" className="bob">
+                          👇
+                        </text>
                       </>
                     )}
 
-                    {/* Lantern body */}
                     <rect
                       x={stop.x - 10}
                       y={stop.lanternY - 12}
@@ -438,15 +597,12 @@ export function LivingStreet({
                       stroke={isLit ? "#FFE699" : isNext ? "#FFF3B0" : "#656194"}
                       strokeWidth="2"
                     />
-                    {/* Lantern cap */}
                     <rect x={stop.x - 7} y={stop.lanternY - 15} width="14" height="4" rx="2" fill={isLit || isNext ? "#B8661A" : "#38355E"} />
 
-                    {/* Inner glow */}
                     {(isLit || isNext) && (
                       <ellipse cx={stop.x} cy={stop.lanternY} rx="5" ry="7" fill="#FFF7D6" opacity={isLit ? 0.92 : 0.78} />
                     )}
 
-                    {/* Tiny stars under lit lanterns */}
                     {isLit && (
                       <text x={stop.x} y={stop.lanternY + 34} textAnchor="middle" fontSize="10" fill="#FFE066">
                         {"★".repeat(stars)}
@@ -463,33 +619,78 @@ export function LivingStreet({
             })}
           </svg>
 
-          {/* Buddy walking along the lane + speech bubble */}
+          {/* Tap-Reaction Pop-up Toast right on the street! */}
+          {tapReaction && (
+            <div
+              data-testid="street-tap-reaction"
+              className="story-in mx-3 mb-2 flex items-center justify-between gap-2 rounded-2xl border border-amber-300/60 bg-white/95 px-3.5 py-2 text-xs font-extrabold text-ink shadow-md sm:mx-5"
+            >
+              <span className="flex items-center gap-2">
+                <span className="text-base">{tapReaction.emoji}</span>
+                <span>{tapReaction.text}</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setTapReaction(null)}
+                className="rounded-full bg-sand px-2 py-0.5 text-[11px] font-black text-soft"
+                aria-label="Close reaction"
+              >
+                ✕
+              </button>
+            </div>
+          )}
+
+          {/* Buddy walking along the lane + speech bubble with built-in replay speaker */}
           <div className="relative z-10 -mt-2 flex items-end gap-2 px-3 pb-3.5 sm:-mt-4 sm:px-5">
             <div
               className="flex items-end gap-1 transition-all duration-500"
-              style={{ marginLeft: `min(${Math.max(0, buddyPercent - 18)}%, 28%)` }}
+              style={{ marginLeft: `min(${Math.max(0, buddyPercent - 18)}%, 22%)` }}
             >
-              <Buddy
-                avatar={child.avatar}
-                wearable={equipped.wearable}
-                mood={litCount === totalCount && totalCount > 0 ? "celebrating" : "happy"}
-                walking
-                className="h-16 w-16 shrink-0 drop-shadow-md sm:h-20 sm:w-20"
-              />
+              <button
+                type="button"
+                data-tap-target="buddy"
+                aria-label="Tap your buddy on the lane"
+                onClick={handleBuddyTap}
+                className={cn("transition-transform active:scale-95", buddyBounce && "-translate-y-2 scale-110")}
+              >
+                <Buddy
+                  avatar={child.avatar}
+                  wearable={equipped.wearable}
+                  mood={buddyBounce || (litCount === totalCount && totalCount > 0) ? "celebrating" : "happy"}
+                  walking
+                  className="h-16 w-16 shrink-0 drop-shadow-md sm:h-20 sm:w-20"
+                />
+              </button>
               {equipped.pet && (
-                <BuddyPet petId={equipped.pet} className="mb-1 h-10 w-12 shrink-0 drop-shadow-sm" />
+                <button
+                  type="button"
+                  data-tap-target="pet"
+                  aria-label="Tap your pet on the lane"
+                  onClick={handlePetTap}
+                  className="transition-transform active:scale-95"
+                >
+                  <BuddyPet petId={equipped.pet} className="mb-1 h-10 w-12 shrink-0 drop-shadow-sm" />
+                </button>
               )}
             </div>
             <div className="mb-1.5 flex-1">
-              <div className="inline-flex max-w-full items-center gap-2 rounded-2xl rounded-bl-sm bg-white px-3.5 py-2 text-xs font-extrabold text-ink shadow-md sm:text-sm">
+              <div className="inline-flex max-w-full items-center gap-2 rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-xs font-extrabold text-ink shadow-md sm:text-sm">
                 <span>{nudge.display}</span>
+                <button
+                  type="button"
+                  onClick={speakStreet}
+                  aria-label="Replay buddy voice"
+                  className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-yellow text-head"
+                >
+                  <Volume2 className="h-3.5 w-3.5" />
+                </button>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-      {/* BIG ICON-FIRST NEXT LANTERN CARD (for a 6-year-old without reading) */}
+      {/* BIG ICON-FIRST NEXT LANTERN CARD (guided path for 6-year-olds without reading) */}
       {nextLesson && (
         <div
           onClick={() => {
@@ -535,7 +736,7 @@ export function LivingStreet({
         </div>
       )}
 
-      {/* LIT NEIGHBOR STORY CARD */}
+      {/* LIT NEIGHBOR STORY CARD + QUICK ROOM/GAME SHORTCUTS */}
       {spotlightLandmark && spotlightLesson && (
         <div
           data-testid="neighbor-story"
@@ -565,6 +766,16 @@ export function LivingStreet({
                 <Gamepad2 className="h-4 w-4" /> Play Rotli Kitchen
               </button>
             )}
+            <button
+              type="button"
+              onClick={() => {
+                playPop();
+                onOpenRoom();
+              }}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border-2 border-edge bg-white px-3 text-xs font-extrabold text-head"
+            >
+              <Home className="h-4 w-4" /> Buddy Room
+            </button>
             <button
               type="button"
               onClick={() => {

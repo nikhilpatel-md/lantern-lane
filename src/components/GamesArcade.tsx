@@ -19,6 +19,7 @@ import { cn } from "@/lib/cn";
 import { playChime, playFanfare, playFlip, playMiss, playPop, playRocket } from "@/lib/sfx";
 import { say, sayAll } from "@/lib/speech";
 import { RotliKitchen } from "./RotliKitchen";
+import { BridgeBuilderHandsOn, FireflyCatchHandsOn, LanternFloatHandsOn, MathRocketHandsOn } from "./HandsOnGames";
 
 interface GamesArcadeProps {
   child: ChildProfile;
@@ -67,16 +68,16 @@ export function GamesArcade({ child, onFinishGame, initialGame = null, onConsume
           <RotliKitchen child={{ ...child, grade }} onComplete={(score, xp) => onFinishGame("rotli-kitchen", score, xp)} onExit={() => setActiveGame(null)} />
         )}
         {activeGame === "lantern-float" && (
-          <LanternFloatGame grade={grade} onDone={(score, xp) => onFinishGame("lantern-float", score, xp)} onExit={() => setActiveGame(null)} />
+          <LanternFloatHandsOn child={child} grade={grade} onDone={(score, xp) => onFinishGame("lantern-float", score, xp)} onExit={() => setActiveGame(null)} />
         )}
         {activeGame === "firefly-catch" && (
-          <FireflyCatchGame grade={grade} onDone={(score, xp) => onFinishGame("firefly-catch", score, xp)} onExit={() => setActiveGame(null)} />
+          <FireflyCatchHandsOn child={child} grade={grade} onDone={(score, xp) => onFinishGame("firefly-catch", score, xp)} onExit={() => setActiveGame(null)} />
         )}
         {activeGame === "bridge-builder" && (
-          <BridgeBuilderGame grade={grade} onDone={(score, xp) => onFinishGame("bridge-builder", score, xp)} onExit={() => setActiveGame(null)} />
+          <BridgeBuilderHandsOn child={child} grade={grade} onDone={(score, xp) => onFinishGame("bridge-builder", score, xp)} onExit={() => setActiveGame(null)} />
         )}
         {activeGame === "math-rocket" && (
-          <MathRocketGame grade={grade} onDone={(score, xp) => onFinishGame("math-rocket", score, xp)} onExit={() => setActiveGame(null)} />
+          <MathRocketHandsOn child={child} grade={grade} onDone={(score, xp) => onFinishGame("math-rocket", score, xp)} onExit={() => setActiveGame(null)} />
         )}
         {activeGame === "memory-lanterns" && (
           <MemoryLanternsGame grade={grade} onDone={(score, xp) => onFinishGame("memory-lanterns", score, xp)} onExit={() => setActiveGame(null)} />

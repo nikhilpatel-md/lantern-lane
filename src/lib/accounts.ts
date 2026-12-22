@@ -51,6 +51,8 @@ export interface ChildProfile {
   ownedItems?: string[];
   /** Optional equipped street/buddy choices (v6; undefined on v5.2 profiles). */
   equipped?: EquippedItems;
+  /** Optional Buddy Room item placements in % coordinates (v7). */
+  roomLayout?: Record<string, { x: number; y: number }>;
   createdAt: string;
 }
 
@@ -276,6 +278,30 @@ export function equipShopItem(state: LanternState, childId: string, slot: ShopSl
   };
 }
 
+export function saveRoomPlacement(
+  state: LanternState,
+  childId: string,
+  itemId: string,
+  pos: { x: number; y: number } | null,
+): LanternState {
+  return {
+    ...state,
+    children: state.children.map((c) => {
+      if (c.id !== childId) return c;
+      const next = { ...(c.roomLayout ?? {}) };
+      if (pos) {
+        next[itemId] = {
+          x: Math.max(8, Math.min(92, Math.round(pos.x))),
+          y: Math.max(16, Math.min(88, Math.round(pos.y))),
+        };
+      } else {
+        delete next[itemId];
+      }
+      return { ...c, roomLayout: next };
+    }),
+  };
+}
+
 export function verifyPin(account: FamilyAccount | null, pin: string): boolean {
   if (!account?.pinHash) return true;
   return simpleHash(pin.trim()) === account.pinHash;
@@ -343,6 +369,7 @@ export function importTransferCode(code: string): LanternState | null {
       gameBest: c.gameBest && typeof c.gameBest === "object" ? c.gameBest : {},
       ownedItems: Array.isArray(c.ownedItems) ? c.ownedItems.filter((x): x is string => typeof x === "string") : [],
       equipped: c.equipped && typeof c.equipped === "object" ? c.equipped : {},
+      roomLayout: c.roomLayout && typeof c.roomLayout === "object" ? c.roomLayout : {},
       createdAt: typeof c.createdAt === "string" ? c.createdAt : new Date().toISOString(),
     }));
     const activeChildId = children.some((c) => c.id === parsed.activeChildId)

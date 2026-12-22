@@ -1,7 +1,6 @@
 /**
- * Lightweight Web Audio synthesizer for Lantern Lane animated games & lessons.
- * Produces warm chimes, pops, whooshes, rocket launches, and celebration fanfares
- * with zero external audio downloads and instant mobile responsiveness.
+ * Lightweight Web Audio synthesizer for Lantern Lane interactive scenes, games & celebrations.
+ * Produces warm marimba/bell chimes, pops, twinkles, bounces, ticket-fly plinks, and fanfares.
  */
 
 let ctx: AudioContext | null = null;
@@ -50,6 +49,40 @@ function tone(freq: number, dur: number, type: OscillatorType = "sine", vol = 0.
 
 export function playPop(): void {
   tone(520, 0.09, "triangle", 0.14, 0, 760);
+}
+
+export function playBounce(): void {
+  tone(330, 0.12, "sine", 0.14, 0, 660);
+  tone(660, 0.14, "triangle", 0.11, 0.09, 520);
+}
+
+export function playSparkle(): void {
+  const notes = [587.33, 739.99, 880, 1174.66];
+  notes.forEach((f, i) => tone(f, 0.2, "sine", 0.11, i * 0.065));
+}
+
+export function playTwinkle(): void {
+  const notes = [783.99, 987.77, 1174.66, 1567.98, 1318.51];
+  notes.forEach((f, i) => tone(f, 0.16, "triangle", 0.1, i * 0.055));
+}
+
+export function playTicketFly(): void {
+  const notes = [659.25, 783.99, 987.77, 1318.51];
+  notes.forEach((f, i) => tone(f, 0.11, "sine", 0.12, i * 0.06));
+}
+
+export function playChantMelody(): void {
+  // Warm pentatonic marimba jingle (C5 D5 E5 G5 A5 G5 C6)
+  const melody: [number, number][] = [
+    [523.25, 0],
+    [587.33, 0.12],
+    [659.25, 0.24],
+    [783.99, 0.36],
+    [880.0, 0.5],
+    [783.99, 0.64],
+    [1046.5, 0.78],
+  ];
+  melody.forEach(([f, d]) => tone(f, 0.22, "triangle", 0.12, d));
 }
 
 export function playChime(combo = 1): void {

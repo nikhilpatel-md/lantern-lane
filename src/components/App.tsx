@@ -7,6 +7,7 @@ import {
   Copy,
   Flame,
   Gamepad2,
+  Home,
   Lightbulb,
   Plus,
   RotateCcw,
@@ -44,6 +45,7 @@ import {
   loadState,
   recordGameResult,
   recordLessonResult,
+  saveRoomPlacement,
   saveState,
   totalStars,
   type ChildProfile,
@@ -52,12 +54,15 @@ import {
   type LanternState,
 } from "@/lib/accounts";
 import { cn } from "@/lib/cn";
-import { playChime, playFanfare, playMiss, playPop, setSfxMuted } from "@/lib/sfx";
+import { playChantMelody, playChime, playFanfare, playMiss, playPop, setSfxMuted } from "@/lib/sfx";
+import { pickChant } from "@/content/street";
 import { say, sayAll, stopVoice, voice } from "@/lib/speech";
 import { Buddy } from "./Buddy";
 import { GamesArcade } from "./GamesArcade";
 import { LivingStreet } from "./LivingStreet";
 import { Mascot } from "./Mascot";
+import { BuddyRoom } from "./BuddyRoom";
+import { FlyingRewards, type FlyingBurst } from "./FlyingRewards";
 import { StarShop } from "./StarShop";
 import { buddySkillPraise } from "@/lib/buddy";
 import { SpeakButton, useAutoSpeak } from "./Speak";
@@ -65,7 +70,7 @@ import { VisualView } from "./Visuals";
 import { hintForMiss, hintSpeech } from "@/lib/hints";
 import { LESSON_BONUS, starsForFirstTry, xpForQuestion } from "@/lib/rewards";
 
-type Tab = "street" | "games" | "shop";
+type Tab = "street" | "games" | "room" | "shop";
 type View =
   | { name: "welcome"; mode: "choose" | "create" | "device" | "signin" }
   | { name: "home" }
@@ -79,6 +84,7 @@ export function App() {
   const [tab, setTab] = useState<Tab>("street");
   const [browseGrade, setBrowseGrade] = useState<GradeId>("K");
   const [launchGame, setLaunchGame] = useState<GameId | null>(null);
+  const [burst, setBurst] = useState<FlyingBurst | null>(null);
 
   useEffect(() => {
     const saved = loadState();
@@ -178,6 +184,7 @@ export function App() {
         }}
         onComplete={(starsEarned, xpEarned) => {
           updateState((prev) => recordLessonResult(prev, activeChild.id, lesson.id, starsEarned, xpEarned));
+          setBurst({ id: Date.now(), label: `+${starsEarned} ★ & +${xpEarned} XP!`, count: starsEarned + 3 });
         }}
       />
     );
@@ -292,8 +299,10 @@ export function App() {
         </div>
       </section>
 
+      <FlyingRewards burst={burst} onDone={() => setBurst(null)} />
+
       {/* Main Navigation Tabs */}
-      <nav className="mt-3.5 grid grid-cols-3 gap-2" aria-label="Main sections">
+      <nav className="mt-3.5 grid grid-cols-4 gap-1.5" aria-label="Main sections">
         <button
           type="button"
           onClick={() => {
@@ -301,13 +310,13 @@ export function App() {
             setTab("street");
           }}
           className={cn(
-            "flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border-2 px-2 text-sm font-extrabold transition sm:text-base",
+            "flex min-h-11 items-center justify-center gap-1 rounded-2xl border-2 px-1.5 text-xs font-extrabold transition sm:text-sm",
             tab === "street"
               ? "border-head bg-marigold text-ink shadow-[0_4px_0_#D68224]"
               : "border-hair bg-white text-soft hover:bg-sand",
           )}
         >
-          <Sparkles className="h-4 w-4 shrink-0" /> My Street
+          <Sparkles className="h-4 w-4 shrink-0" /> Street
         </button>
         <button
           type="button"
@@ -316,7 +325,7 @@ export function App() {
             setTab("games");
           }}
           className={cn(
-            "flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border-2 px-2 text-sm font-extrabold transition sm:text-base",
+            "flex min-h-11 items-center justify-center gap-1 rounded-2xl border-2 px-1.5 text-xs font-extrabold transition sm:text-sm",
             tab === "games"
               ? "border-head bg-marigold text-ink shadow-[0_4px_0_#D68224]"
               : "border-hair bg-white text-soft hover:bg-sand",
@@ -328,16 +337,31 @@ export function App() {
           type="button"
           onClick={() => {
             playPop();
+            setTab("room");
+          }}
+          className={cn(
+            "flex min-h-11 items-center justify-center gap-1 rounded-2xl border-2 px-1.5 text-xs font-extrabold transition sm:text-sm",
+            tab === "room"
+              ? "border-head bg-marigold text-ink shadow-[0_4px_0_#D68224]"
+              : "border-hair bg-white text-soft hover:bg-sand",
+          )}
+        >
+          <Home className="h-4 w-4 shrink-0" /> Room
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            playPop();
             setTab("shop");
           }}
           className={cn(
-            "flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border-2 px-2 text-sm font-extrabold transition sm:text-base",
+            "flex min-h-11 items-center justify-center gap-1 rounded-2xl border-2 px-1.5 text-xs font-extrabold transition sm:text-sm",
             tab === "shop"
               ? "border-head bg-marigold text-ink shadow-[0_4px_0_#D68224]"
               : "border-hair bg-white text-soft hover:bg-sand",
           )}
         >
-          <Store className="h-4 w-4 shrink-0" /> Star Shop
+          <Store className="h-4 w-4 shrink-0" /> Shop
         </button>
       </nav>
 
@@ -354,6 +378,13 @@ export function App() {
               setTab("games");
             }}
             onOpenShop={() => setTab("shop")}
+            onOpenRoom={() => setTab("room")}
+          />
+        ) : tab === "room" ? (
+          <BuddyRoom
+            child={activeChild}
+            onPlaceItem={(itemId, pos) => updateState((prev) => saveRoomPlacement(prev, activeChild.id, itemId, pos))}
+            onOpenShop={() => setTab("shop")}
           />
         ) : tab === "shop" ? (
           <StarShop
@@ -368,6 +399,7 @@ export function App() {
             onConsumedInitialGame={() => setLaunchGame(null)}
             onFinishGame={(gameId: GameId, score: number, xpEarned: number) => {
               updateState((prev) => recordGameResult(prev, activeChild.id, gameId, score, xpEarned));
+              if (xpEarned > 0) setBurst({ id: Date.now(), label: `+${xpEarned} XP!`, count: 5 });
             }}
           />
         )}
@@ -734,8 +766,13 @@ function LessonPlayer({
       const earnedStars = starsForFirstTry(firstTryRight, nQ);
       const xpEarned = questionXp + LESSON_BONUS;
       onComplete(earnedStars, xpEarned);
-      playFanfare();
-      void say(RESULT_LINES[earnedStars].message);
+      if (earnedStars === 3) {
+        playChantMelody();
+        void say(pickChant(xpEarned));
+      } else {
+        playFanfare();
+        void say(RESULT_LINES[earnedStars].message);
+      }
       setPhase("done");
     }
   };

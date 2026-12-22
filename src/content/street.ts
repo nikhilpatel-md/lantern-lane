@@ -453,3 +453,37 @@ export function streetNudge(litCount: number, totalCount: number): { display: st
   }
   return { display: "Tap the pulsing lantern for your next adventure!", spoken: STREET_SPOKEN.startNext };
 }
+
+/** Spoken reactions when kids tap objects & hidden surprises on the living street (v7). */
+export const STREET_TAP_SPOKEN = {
+  moon: "The crescent moon winks at you! Good evening, explorer!",
+  stars: "Make a wish! A shooting star zoomed across the sky!",
+  fireflies: "Surprise! You found the secret fireflies hiding by the lane!",
+  buddy: "Hi friend! Tap the pulsing lantern and let's go learn!",
+  pet: "Your pet is so happy to walk the lane with you!",
+  houseLit: "Welcome, neighbor! Thanks for lighting our lantern!",
+  houseUnlit: "Light this glowing lantern to open the house and meet a new neighbor!",
+  garden: "The flowers shimmer in the warm lantern glow!",
+  lights: "Twinkle, twinkle! Your festival lights make the whole street glow!",
+  roomWelcome: "Welcome to your Buddy Room! Drag your lanterns, pets, and gifts anywhere you like.",
+  roomPlaced: "Nice spot! Your Buddy Room looks so cozy!",
+} as const;
+
+/** Short, rhythmic, natural sing-song celebration chants (Chirp 3 HD Sulafat + marimba jingle). */
+export const CELEBRATION_CHANTS = [
+  "One, two, three, shine so bright! You lit up the lane tonight!",
+  "Way to go, way to grow! Watch your golden lantern glow!",
+  "Tap, clap, hooray! You solved it your own way!",
+  "Hooray, hooray! You earned a star today!",
+] as const;
+
+export function pickChant(seed = Date.now()): string {
+  return CELEBRATION_CHANTS[Math.abs(seed) % CELEBRATION_CHANTS.length];
+}
+
+/** Starter items every child can drag around their Buddy Room even before buying from the Star Shop. */
+export const ROOM_STARTER_ITEMS: { id: string; name: string; emoji: string; defaultX: number; defaultY: number }[] = [
+  { id: "starter-lamp", name: "Paper Lantern", emoji: "🏮", defaultX: 22, defaultY: 36 },
+  { id: "starter-books", name: "Story Books", emoji: "📚", defaultX: 78, defaultY: 66 },
+  { id: "starter-plant", name: "Window Plant", emoji: "🪴", defaultX: 20, defaultY: 72 },
+];

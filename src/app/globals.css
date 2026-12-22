@@ -110,6 +110,12 @@ button, a {
 .flip-back { transform: rotateY(180deg); }
 
 .lantern-pulse { animation: lantern-pulse 1.9s ease-in-out infinite; }
+.fly-star { animation: fly-star 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes fly-star {
+  0% { transform: translateY(0) scale(0.6) rotate(0deg); opacity: 0; }
+  20% { opacity: 1; transform: translateY(-24px) scale(1.25) rotate(15deg); }
+  100% { transform: translateY(-48vh) scale(0.55) rotate(180deg); opacity: 0; }
+}
 @keyframes lantern-pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.72; transform: scale(1.06); }
@@ -143,7 +149,7 @@ button, a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bob, .glow, .lantern-pulse, .shake, .story-in, .confetti, .float-slow, .firefly-bob, .twinkle, .rocket-blast, .spark-burst {
+  .bob, .glow, .lantern-pulse, .fly-star, .shake, .story-in, .confetti, .float-slow, .firefly-bob, .twinkle, .rocket-blast, .spark-burst {
     animation: none !important;
   }
 }

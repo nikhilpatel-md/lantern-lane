@@ -6,7 +6,8 @@ import type { GradeId } from "@/lib/accounts";
 import { LESSONS_K2 } from "./curriculum-k2";
 import { LESSONS_35 } from "./curriculum-35";
 import { MATH_GAME_HINTS } from "./games";
-import { STREET_SPOKEN } from "./street";
+import { CELEBRATION_CHANTS, STREET_SPOKEN, STREET_TAP_SPOKEN } from "./street";
+import { HANDSON_GAMES_ALL_SPOKEN } from "./hands-on-games";
 import { ROTLI_ALL_SPOKEN } from "./rotli-kitchen";
 import { BUDDY_ALL_SPOKEN } from "@/lib/buddy";
 
@@ -202,6 +203,9 @@ export function allSpoken(): string[] {
     RESULT_LINES[1].message,
     ...MATH_GAME_HINTS,
     ...Object.values(STREET_SPOKEN),
+    ...Object.values(STREET_TAP_SPOKEN),
+    ...CELEBRATION_CHANTS,
+    ...HANDSON_GAMES_ALL_SPOKEN,
     ...BUDDY_ALL_SPOKEN,
     ...ROTLI_ALL_SPOKEN,
   ];
