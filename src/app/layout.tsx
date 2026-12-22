@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="antialiased">
         {children}
         <Script id="sw-register" strategy="afterInteractive">
-          {"if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/lantern-lane/sw.js').catch(() => {})); }"}
+          {`if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/sw.js').catch(() => {})); }`}
         </Script>
       </body>
     </html>

@@ -22,6 +22,10 @@ import {
   LESSON_DONE,
   SUBJECTS,
   TRY_AGAIN,
+  choiceOrder,
+  hintSay,
+  promptSay,
+  teachSay,
   WELCOME_LINE,
   lessonById,
   lessonsForGrade,
@@ -49,10 +53,10 @@ import {
 } from "@/lib/accounts";
 import { cn } from "@/lib/cn";
 import { playChime, playFanfare, playMiss, playPop, setSfxMuted } from "@/lib/sfx";
-import { say, stopVoice, voice } from "@/lib/speech";
+import { say, sayAll, stopVoice, voice } from "@/lib/speech";
 import { GamesArcade } from "./GamesArcade";
 import { Mascot } from "./Mascot";
-import { SpeakButton } from "./Speak";
+import { SpeakButton, useAutoSpeak } from "./Speak";
 import { VisualView } from "./Visuals";
 
 type Tab = "lessons" | "games";
@@ -721,8 +725,13 @@ function LessonPlayer({
   const [firstTryRight, setFirstTryRight] = useState(0);
   const [triedWrongOnCurrent, setTriedWrongOnCurrent] = useState(false);
   const [cheer, setCheer] = useState("");
+  const [seed, setSeed] = useState(() => Date.now() % 1_000_000);
 
   const q = lesson.questions[qIdx];
+  const order = useMemo(() => choiceOrder(q, seed), [q, seed]);
+  // Kindergarten to 2nd grade: each question is read aloud by itself. Older grades tap the speaker.
+  const readsAloud = lesson.grade === "K" || lesson.grade === "1" || lesson.grade === "2";
+  useAutoSpeak(promptSay(q), `${phase}-${q.id}-${seed}`, phase === "quiz" && readsAloud);
 
   const handleChoice = (idx: number) => {
     if (solved) return;
@@ -738,7 +747,8 @@ function LessonPlayer({
       setTriedWrongOnCurrent(true);
       setWrongCount((w) => w + 1);
       playMiss();
-      void say(TRY_AGAIN);
+      const hint = hintSay(q);
+      void sayAll(hint ? [TRY_AGAIN, hint] : [TRY_AGAIN]);
     }
   };
 
@@ -763,6 +773,8 @@ function LessonPlayer({
 
   const replay = () => {
     playPop();
+    stopVoice();
+    setSeed((s) => s + 1);
     setPhase("teach");
     setQIdx(0);
     setPicked(null);
@@ -811,7 +823,7 @@ function LessonPlayer({
             <span className="inline-flex items-center gap-1.5 rounded-full bg-yellow px-3 py-1 text-xs font-extrabold text-head">
               <Lightbulb className="h-4 w-4" /> Learn First
             </span>
-            <SpeakButton text={lesson.teach.title} label="Hear title" small />
+            <SpeakButton text={teachSay(lesson)} label="Hear the big idea" small />
           </div>
 
           <h2 className="head mt-3 text-2xl sm:text-3xl">{lesson.teach.title}</h2>
@@ -831,6 +843,7 @@ function LessonPlayer({
             type="button"
             onClick={() => {
               playPop();
+              stopVoice();
               setPhase("quiz");
             }}
             className="mt-5 w-full min-h-14 rounded-2xl bg-marigold px-5 text-lg font-extrabold text-ink shadow-[0_4px_0_#D68224] active:translate-y-0.5"
@@ -851,12 +864,16 @@ function LessonPlayer({
             </span>
           </div>
 
-          <h2 className="head mt-3 text-xl leading-snug text-ink sm:text-2xl">{q.prompt}</h2>
+          <div className="mt-3 flex items-start gap-3">
+            <SpeakButton text={promptSay(q)} label="Hear the question" />
+            <h2 className="head min-w-0 flex-1 text-xl leading-snug text-ink sm:text-2xl">{q.prompt}</h2>
+          </div>
 
           {q.visual ? <div className="mt-4"><VisualView visual={q.visual} /></div> : null}
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {q.choices.map((ch, idx) => {
+            {order.map((idx) => {
+              const ch = q.choices[idx];
               const isPicked = picked === idx;
               const isCorrect = solved && idx === q.answer;
               const isWrongPick = !solved && isPicked && idx !== q.answer;

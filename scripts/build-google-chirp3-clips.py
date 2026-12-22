@@ -133,7 +133,7 @@ def update_service_worker():
     src = open(SW_PATH, encoding="utf-8").read()
     updated = re.sub(
         r'const CACHE = "[^"]+";',
-        'const CACHE = "lantern-shell-v4-chirp3";',
+        lambda m: m.group(0),  # the cache name is bumped by hand with each release
         src,
     )
     if updated != src:

@@ -106,13 +106,47 @@ export function lessonById(id: string): Lesson | undefined {
 /** Normalizes symbols for natural English speech playback. */
 export function voiceLine(text: string): string {
   return text
+    .replace(/_+/g, " blank ")
+    .replace(/\b[A-Z]{2,}\b/g, (w) => (/^[AB]+$/.test(w) ? w : w.toLowerCase()))
+    .replace(/\b4\/4\b/g, "four fourths")
+    .replaceAll("¢", " cents")
+    .replaceAll("≈", " is about ")
     .replaceAll("×", " times ")
     .replaceAll("÷", " divided by ")
     .replaceAll("−", " minus ")
     .replaceAll("+", " plus ")
     .replaceAll("=", " equals ")
-    .replace(/s+/g, " ")
+    .replace(/\s+/g, " ")
+    .replace(/ ([,.?!:;])/g, "$1")
     .trim();
+}
+
+/** False for lines a voice would garble: phoneme marks like /m/, stretched sounds, arrows, or picture symbols. */
+export function speakable(text: string): boolean {
+  return !/[²³]|\/[a-z]+\/|->|→|\b\w-\w-\w\b|([a-z])\1\1|\p{Extended_Pictographic}/u.test(text);
+}
+
+/** The spoken big idea for a lesson: its title, then the summary. */
+export function teachSay(lesson: Lesson): string[] {
+  return [lesson.teach.title, lesson.teach.summary].filter(speakable);
+}
+
+/** The spoken hint, or null when the hint is better read than heard. */
+export function hintSay(q: Question): string | null {
+  return speakable(q.hint) ? q.hint : null;
+}
+
+/** Shuffled choice order, stable for one attempt, so the right answer is not always in the same spot. */
+export function choiceOrder(q: Question, seed: number): number[] {
+  let h = seed >>> 0;
+  for (let i = 0; i < q.id.length; i++) h = Math.imul(h ^ q.id.charCodeAt(i), 16777619) >>> 0;
+  const order = q.choices.map((_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) {
+    h = (Math.imul(h ^ (h >>> 15), 2246822519) + 0x9e3779b9) >>> 0;
+    const j = Math.floor((h / 4294967296) * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return order;
 }
 
 export function promptSay(q: Question): string {
@@ -124,9 +158,8 @@ export function choiceSay(c: Choice): string {
 }
 
 /**
- * Core short voice phrases rendered with Google Chirp 3 HD (keeps new TTS chars
- * compact and well within the $0 free tier while giving warm, non-robotic voice
- * for welcomes, varied praise, hints, lesson completions, and game wins).
+ * Every line rendered with Google Chirp 3 HD: welcomes, praise, lesson big ideas,
+ * all question prompts, and hints (about 30k characters, well within the $0 free tier).
  */
 export function allSpoken(): string[] {
   const lines: string[] = [
@@ -140,7 +173,12 @@ export function allSpoken(): string[] {
   ];
   for (const lesson of LESSONS) {
     lines.push(lesson.title);
-    lines.push(lesson.teach.title);
+    lines.push(...teachSay(lesson));
+    for (const q of lesson.questions) {
+      lines.push(promptSay(q));
+      const hint = hintSay(q);
+      if (hint) lines.push(hint);
+    }
   }
   return lines.map(voiceLine);
 }

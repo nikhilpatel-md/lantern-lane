@@ -1,7 +1,7 @@
 import { createSpeech, type SpeakResult } from "./speech-engine";
 import { voiceLine } from "@/content/lantern";
 
-export const VOICE_BASE = "/lantern-lane/voice/en";
+export const VOICE_BASE = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/voice/en`;
 
 /**
  * Lantern Lane's voice: Google Chirp 3 HD (en-US-Chirp3-HD-Sulafat) clips.
@@ -20,6 +20,13 @@ export function say(text: string): Promise<SpeakResult> {
     }
     return result;
   });
+}
+
+/** Says lines one after another; stops early if something else is played or the voice is stopped. */
+export async function sayAll(lines: string[]): Promise<void> {
+  for (const line of lines) {
+    if ((await say(line)) !== "clip") return;
+  }
 }
 
 export function stopVoice(): void {

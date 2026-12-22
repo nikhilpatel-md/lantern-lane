@@ -4,6 +4,9 @@ import {
   LESSONS,
   SUBJECTS,
   allSpoken,
+  choiceOrder,
+  promptSay,
+  voiceLine,
   lessonsForGrade,
   pickCheer,
 } from "./lantern";
@@ -24,6 +27,8 @@ import {
   totalStars,
 } from "@/lib/accounts";
 import forbidden from "./forbidden.json";
+import { speechKey } from "@/lib/clip-plan";
+import voiceManifest from "../../public/voice/en/manifest.json";
 
 const FAMILY_NAME_RE = new RegExp("\\b(" + ["aa" + "rav", "es" + "haan", "ni" + "khil", "tr" + "upti"].join("|") + ")\\b", "i");
 
@@ -83,6 +88,43 @@ describe("Lantern Lane v5 K-5 curriculum", () => {
         expect(pickCheer(last)).not.toBe(last);
       }
     }
+  });
+});
+
+describe("Lantern Lane v5.1 read-aloud voice", () => {
+  test("voiceLine keeps every letter (the letter s was once stripped out)", () => {
+    expect(voiceLine("Not quite. Here is a hint.")).toBe("Not quite. Here is a hint.");
+    expect(voiceLine("Yes!  Awesome   lessons")).toBe("Yes! Awesome lessons");
+    expect(voiceLine("9 + ___ = 16. Which does NOT fit?")).toBe("9 plus blank equals 16. Which does not fit?");
+  });
+
+  test("every spoken line, including every question, has its own voice clip", () => {
+    const clips = new Set(voiceManifest.clips);
+    const byKey = new Map<string, string>();
+    for (const line of allSpoken()) {
+      const key = speechKey(line);
+      expect(clips.has(key), `No clip: ${line}`).toBe(true);
+      expect(line).not.toMatch(/_|\p{Extended_Pictographic}/u);
+      const seen = byKey.get(key);
+      if (seen) expect(seen.toLowerCase().replace(/[^a-z0-9]/g, "")).toBe(line.toLowerCase().replace(/[^a-z0-9]/g, ""));
+      byKey.set(key, line);
+    }
+    for (const lesson of LESSONS) for (const q of lesson.questions) expect(clips.has(speechKey(voiceLine(promptSay(q)))), q.id).toBe(true);
+  });
+
+  test("answer choices are shuffled so no position gives the answer away", () => {
+    const spots = [0, 0, 0, 0];
+    for (const lesson of LESSONS) {
+      for (const q of lesson.questions) {
+        for (let seed = 0; seed < 20; seed++) {
+          const order = choiceOrder(q, seed);
+          expect([...order].sort()).toEqual([0, 1, 2, 3]);
+          spots[order.indexOf(q.answer)]++;
+        }
+      }
+    }
+    const total = spots.reduce((a, b) => a + b, 0);
+    for (const n of spots) expect(n / total).toBeGreaterThan(0.2);
   });
 });
 

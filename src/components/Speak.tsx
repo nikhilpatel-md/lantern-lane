@@ -3,7 +3,7 @@
 import { Volume2 } from "lucide-react";
 import { useEffect } from "react";
 import { cn } from "@/lib/cn";
-import { say, voice } from "@/lib/speech";
+import { say, sayAll, voice } from "@/lib/speech";
 
 /** Says the text when it appears (after the first tap has unlocked audio on iPhone). */
 export function useAutoSpeak(text: string | undefined, key: string, enabled = true) {
@@ -16,15 +16,15 @@ export function useAutoSpeak(text: string | undefined, key: string, enabled = tr
   }, [key, enabled]);
 }
 
-export function SpeakButton({ text, label = "Hear it", className, big = false, small = false }: { text: string; label?: string; className?: string; big?: boolean; small?: boolean }) {
+export function SpeakButton({ text, label = "Hear it", className, big = false, small = false }: { text: string | string[]; label?: string; className?: string; big?: boolean; small?: boolean }) {
   return (
     <button
       type="button"
       aria-label={label}
-      data-say={text}
+      data-say={typeof text === "string" ? text : text.join(" ")}
       onClick={(event) => {
         event.stopPropagation();
-        void say(text);
+        void (typeof text === "string" ? say(text) : sayAll(text));
       }}
       className={cn(
         "inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-marigold font-bold text-ink shadow-[0_4px_0_#D68224] transition active:translate-y-0.5 touch-manipulation",
