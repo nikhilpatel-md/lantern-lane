@@ -25,6 +25,7 @@ export interface ChildProfile {
   grade: GradeId;
   avatar: string;
   xp: number;
+  /** "Days on the lane": the number of different days the child practiced. It never resets. */
   streak: number;
   lastActiveDay: string | null;
   /** Map of lessonId -> stars earned (1..3) */
@@ -165,10 +166,8 @@ function bumpStreak(child: ChildProfile, now = new Date()): { streak: number; la
   if (child.lastActiveDay === today) {
     return { streak: Math.max(1, child.streak), lastActiveDay: today };
   }
-  if (child.lastActiveDay === yesterdayKey(now)) {
-    return { streak: child.streak + 1, lastActiveDay: today };
-  }
-  return { streak: 1, lastActiveDay: today };
+  // Any new day adds one, even after a break, so the count never resets.
+  return { streak: child.streak + 1, lastActiveDay: today };
 }
 
 export function recordLessonResult(state: LanternState, childId: string, lessonId: string, starsEarned: number, xpEarned: number): LanternState {
@@ -217,26 +216,51 @@ export function verifyPin(account: FamilyAccount | null, pin: string): boolean {
   return simpleHash(pin.trim()) === account.pinHash;
 }
 
-/**
- * Encodes the full family account + child progress into a portable Transfer Code
- * (prefix "LL5:") so families can back up or move progress across devices at $0.
- */
-export function exportTransferCode(state: LanternState): string {
-  const json = JSON.stringify(state);
-  const bytes = new TextEncoder().encode(json);
-  let bin = "";
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return "LL5:" + btoa(bin);
+const CODE_KEY = "lantern-lane-family-transfer";
+
+function xorBytes(bytes: Uint8Array): Uint8Array {
+  const key = new TextEncoder().encode(CODE_KEY);
+  const out = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) out[i] = bytes[i] ^ key[i % key.length] ^ ((i * 31 + 7) & 0xff);
+  return out;
 }
 
+function toB64(bytes: Uint8Array): string {
+  let bin = "";
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function fromB64(text: string): Uint8Array {
+  const bin = atob(text);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+
+/**
+ * Encodes the full family account + child progress into a portable Transfer Code
+ * (prefix "LL5P:") so families can back up or move progress across devices at $0.
+ * The code is scrambled so a child's name and grade are not readable as plain text.
+ * This hides the details from casual reading; it is not strong encryption.
+ */
+export function exportTransferCode(state: LanternState): string {
+  const bytes = new TextEncoder().encode(JSON.stringify(state));
+  return "LL5P:" + toB64(xorBytes(bytes));
+}
+
+/** Reads both the new scrambled codes (LL5P:) and older plain codes (LL5:). */
 export function importTransferCode(code: string): LanternState | null {
   try {
     const trimmed = code.trim();
-    if (!trimmed.startsWith("LL5:")) return null;
-    const bin = atob(trimmed.slice(4));
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    const json = new TextDecoder().decode(bytes);
+    let json: string;
+    if (trimmed.startsWith("LL5P:")) {
+      json = new TextDecoder().decode(xorBytes(fromB64(trimmed.slice(5))));
+    } else if (trimmed.startsWith("LL5:")) {
+      json = new TextDecoder().decode(fromB64(trimmed.slice(4)));
+    } else {
+      return null;
+    }
     const parsed = JSON.parse(json) as Partial<LanternState>;
     if (!parsed || parsed.version !== 5 || !Array.isArray(parsed.children) || parsed.children.length === 0) {
       return null;

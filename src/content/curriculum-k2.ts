@@ -151,10 +151,10 @@ export const LESSONS_K2: Lesson[] = [
     accent: "bg-peach",
     teach: {
       title: "Short Vowel Sounds",
-      summary: "Every word has a vowel sound. Short vowels are a (cat), e (bed), i (pig), o (pot), and u (sun).",
-      example: "In 'sun', the middle letter u says /u/ like umbrella.",
+      summary: "Every word has a vowel sound. Short vowels are a (cat), e (bed), i (pig), o (pot), and u (cup). Words can also start with the same sound or rhyme at the end.",
+      example: "In 'cup', the middle letter u says /u/ like umbrella.",
       tip: "Say the word slowly and stretch the middle sound!",
-      visual: { kind: "word", text: "s - u - n" },
+      visual: { kind: "word", text: "c - u - p" },
     },
     questions: [
       {

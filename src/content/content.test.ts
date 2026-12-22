@@ -171,7 +171,7 @@ describe("Lantern Lane v5 universal child accounts", () => {
     expect(st.children[0].gameBest["lantern-float"]).toBe(125);
 
     const code = exportTransferCode(st);
-    expect(code.startsWith("LL5:")).toBe(true);
+    expect(code.startsWith("LL5P:")).toBe(true);
     const restored = importTransferCode(code);
     expect(restored).not.toBeNull();
     expect(restored!.children[0].name).toBe("Maya");

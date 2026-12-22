@@ -5,6 +5,7 @@
 import type { GradeId } from "@/lib/accounts";
 import { LESSONS_K2 } from "./curriculum-k2";
 import { LESSONS_35 } from "./curriculum-35";
+import { MATH_GAME_HINTS } from "./games";
 
 export type SubjectId = "math" | "reading" | "logic";
 
@@ -45,6 +46,8 @@ export type Question = {
   choices: Choice[];
   answer: number;
   hint: string;
+  /** Optional second-miss help ("closer look"). Without it, a picture question says to look at the picture. */
+  hint2?: string;
   explain: string;
 };
 
@@ -92,6 +95,19 @@ export const LESSON_DONE = "You lit the lantern! Wonderful work.";
 export const GAME_WIN = "Amazing round! You lit up the sky!";
 export const TEACH_READY = "Let's learn the big idea first, then practice together.";
 export const PICK_GAME = "Pick a game to play and earn stars!";
+
+/** Honest results screen and hint lines (v5.2). */
+export const RESULT_LINES = {
+  3: { title: "Lantern Lit!", message: "You lit the lantern! Wonderful thinking!" },
+  2: { title: "Almost Lit!", message: "Good work! You are almost there. Practice once more to light the lantern all the way." },
+  1: { title: "Let's Practice Together", message: "Nice try! Let's look at the big idea again, then practice together." },
+} as const;
+export const HINT_PRAISE = ["Nice work using the hint!", "You used the hint. Great thinking!"] as const;
+export const WORKED_PRAISE = "You kept trying and worked it out!";
+export const SETUP_DEVICE_LINE =
+  "Start on this device. Type your name, choose your grade, and pick an avatar. Then tap Let's Start Learning.";
+export const SETUP_ACCOUNT_LINE =
+  "Create your family account. A grown-up can fill in the family details. Then type the child's name, choose a grade, and pick an avatar.";
 
 export const LESSONS: Lesson[] = [...LESSONS_K2, ...LESSONS_35];
 
@@ -170,6 +186,18 @@ export function allSpoken(): string[] {
     TEACH_READY,
     PICK_GAME,
     ...CHEERS,
+    ...HINT_PRAISE,
+    WORKED_PRAISE,
+    SETUP_DEVICE_LINE,
+    SETUP_ACCOUNT_LINE,
+    "Good try. Let's look closer.",
+    "Let's work it out together.",
+    "Look closely at the picture. It can help you.",
+    "Read the question one more time, slowly. What is it asking you to find?",
+    RESULT_LINES[3].message,
+    RESULT_LINES[2].message,
+    RESULT_LINES[1].message,
+    ...MATH_GAME_HINTS,
   ];
   for (const lesson of LESSONS) {
     lines.push(lesson.title);
@@ -178,6 +206,8 @@ export function allSpoken(): string[] {
       lines.push(promptSay(q));
       const hint = hintSay(q);
       if (hint) lines.push(hint);
+      if (q.hint2 && speakable(q.hint2)) lines.push(q.hint2);
+      if (speakable(q.explain)) lines.push(q.explain);
     }
   }
   return lines.map(voiceLine);

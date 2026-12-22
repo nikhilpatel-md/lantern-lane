@@ -64,6 +64,94 @@
   "text": "Keep shining!"
  },
  {
+  "key": "puhxvv",
+  "text": "Nice work using the hint!"
+ },
+ {
+  "key": "1si2t76",
+  "text": "You used the hint. Great thinking!"
+ },
+ {
+  "key": "1d8ggkb",
+  "text": "You kept trying and worked it out!"
+ },
+ {
+  "key": "1npsi3y",
+  "text": "Start on this device. Type your name, choose your grade, and pick an avatar. Then tap Let's Start Learning."
+ },
+ {
+  "key": "129gxnb",
+  "text": "Create your family account. A grown-up can fill in the family details. Then type the child's name, choose a grade, and pick an avatar."
+ },
+ {
+  "key": "1jqlbp5",
+  "text": "Good try. Let's look closer."
+ },
+ {
+  "key": "sh9ae8",
+  "text": "Let's work it out together."
+ },
+ {
+  "key": "1m9x28y",
+  "text": "Look closely at the picture. It can help you."
+ },
+ {
+  "key": "ves1pz",
+  "text": "Read the question one more time, slowly. What is it asking you to find?"
+ },
+ {
+  "key": "qss6so",
+  "text": "You lit the lantern! Wonderful thinking!"
+ },
+ {
+  "key": "13yv7zs",
+  "text": "Good work! You are almost there. Practice once more to light the lantern all the way."
+ },
+ {
+  "key": "1bhpj1c",
+  "text": "Nice try! Let's look at the big idea again, then practice together."
+ },
+ {
+  "key": "eaqm8t",
+  "text": "Start at the bigger number and count on."
+ },
+ {
+  "key": "7r8n97",
+  "text": "Add the ones first, then add the tens."
+ },
+ {
+  "key": "1jx4jm4",
+  "text": "Count back, or count up from the smaller number."
+ },
+ {
+  "key": "1epvcfl",
+  "text": "Subtract the ones first, then subtract the tens."
+ },
+ {
+  "key": "1c01a5c",
+  "text": "Think of equal groups, and skip count by one of the numbers."
+ },
+ {
+  "key": "8ghf2x",
+  "text": "Think: what number times the divisor equals the total?"
+ },
+ {
+  "key": "1g9vhsy",
+  "text": "Line up the decimal points, then add the tenths."
+ },
+ {
+  "key": "ur6p4g",
+  "text": "Multiply before you add."
+ },
+ {
+  "key": "11j01tx",
+  "text": "Do the part inside the parentheses first."
+ },
+ {
+  "key": "1buiekz",
+  "text": "10 percent is one tenth. 50 percent is one half. 25 percent is one fourth."
+ },
+ {
   "key": "15yuxct",
   "text": "Counting & Adding to 10"
  },
@@ -84,12 +172,20 @@
   "text": "The top row has 5, plus 1 more on the bottom row."
  },
  {
+  "key": "17wvgc9",
+  "text": "5 on the top row and 1 on the bottom makes 6 diyas."
+ },
+ {
   "key": "1smjk2c",
   "text": "Maya places 4 lanterns. Leo adds 3 more. How many lanterns now?"
  },
  {
   "key": "4ucqnm",
   "text": "Start at 4 and count on 3: 5, 6, 7."
+ },
+ {
+  "key": "1fhqwso",
+  "text": "4 plus 3 equals 7 lanterns altogether."
  },
  {
   "key": "1ompri7",
@@ -100,6 +196,10 @@
   "text": "5 and 4 more makes almost 10!"
  },
  {
+  "key": "1q7nnpc",
+  "text": "5 plus 4 equals 9 mangoes in all."
+ },
+ {
   "key": "19r1lrz",
   "text": "There are 8 warm ladoos on a plate. 2 are shared. How many are left?"
  },
@@ -108,12 +208,20 @@
   "text": "Count only the ladoos that are not crossed out."
  },
  {
+  "key": "16kojc5",
+  "text": "8 minus 2 equals 6 ladoos left."
+ },
+ {
   "key": "nrsn79",
   "text": "The ten-frame has 7 stars. How many more stars to make 10?"
  },
  {
   "key": "l454yv",
   "text": "Count the empty boxes in the ten-frame."
+ },
+ {
+  "key": "1dkjsc0",
+  "text": "7 plus 3 equals 10. There are 3 empty boxes."
  },
  {
   "key": "1x7hf87",
@@ -136,12 +244,20 @@
   "text": "Look at the number the short hand points to."
  },
  {
+  "key": "c8so5z",
+  "text": "The short hand points to 5 and the long hand is on 12, so it is 5 o'clock."
+ },
+ {
   "key": "1g6djki",
   "text": "Story time starts at this time. What time is it?"
  },
  {
   "key": "1hjnxti",
   "text": "The short hand is pointing at 8."
+ },
+ {
+  "key": "iao238",
+  "text": "Short hand on 8, long hand on 12 is 8 o'clock."
  },
  {
   "key": "1uf118j",
@@ -152,12 +268,20 @@
   "text": "1 ten, 2 tens, 3 tens, then 4 tens!"
  },
  {
+  "key": "xapku7",
+  "text": "Counting by tens goes 10, 20, 30, 40."
+ },
+ {
   "key": "1jm3s1r",
   "text": "Which number is greater?"
  },
  {
   "key": "f454hf",
   "text": "9 comes after 6 when you count."
+ },
+ {
+  "key": "1fozngb",
+  "text": "9 is greater than 6."
  },
  {
   "key": "1sihjea",
@@ -168,6 +292,10 @@
   "text": "Start at 9 and count back 4."
  },
  {
+  "key": "v36n66",
+  "text": "9 minus 4 equals 5 lotus flowers stay."
+ },
+ {
   "key": "1gbhmdt",
   "text": "Phonics & Short Vowels"
  },
@@ -176,8 +304,8 @@
   "text": "Short Vowel Sounds"
  },
  {
-  "key": "3yt8p7",
-  "text": "Every word has a vowel sound. Short vowels are a (cat), e (bed), i (pig), o (pot), and u (sun)."
+  "key": "ybevxw",
+  "text": "Every word has a vowel sound. Short vowels are a (cat), e (bed), i (pig), o (pot), and u (cup). Words can also start with the same sound or rhyme at the end."
  },
  {
   "key": "1j6g36z",
@@ -192,8 +320,16 @@
   "text": "Rhyming words end with the same '-at' sound."
  },
  {
+  "key": "1rhkmy7",
+  "text": "'Cat' and 'hat' both end in '-at'."
+ },
+ {
   "key": "1b5ox5l",
   "text": "Which letter goes in the middle of the word sun?"
+ },
+ {
+  "key": "n1538k",
+  "text": "The short 'u' spells 'sun'."
  },
  {
   "key": "12oxki3",
@@ -206,6 +342,10 @@
  {
   "key": "cl70vd",
   "text": "Look for a word ending in '-ot'."
+ },
+ {
+  "key": "zpbcom",
+  "text": "'Pot' and 'hot' both end in '-ot'."
  },
  {
   "key": "7ub215",
@@ -228,12 +368,20 @@
   "text": "Read: 'I blank see a red kite.'"
  },
  {
+  "key": "trsbx4",
+  "text": "'I can see a red kite' makes complete sense."
+ },
+ {
   "key": "9idhme",
   "text": "Which word completes the sentence?"
  },
  {
   "key": "1x31ckm",
   "text": "What do kids do in a park?"
+ },
+ {
+  "key": "gyfprt",
+  "text": "'We like to play in the park.'"
  },
  {
   "key": "82o3zk",
@@ -244,6 +392,10 @@
   "text": "Check the last three words of the sentence."
  },
  {
+  "key": "hgdehr",
+  "text": "The sentence says the frog sits 'on a log'."
+ },
+ {
   "key": "qa1gzl",
   "text": "Pick the missing word."
  },
@@ -252,12 +404,20 @@
   "text": "Which small word goes before 'bright lantern'?"
  },
  {
+  "key": "2m9she",
+  "text": "'Look at the bright lantern!'"
+ },
+ {
   "key": "hv3cj1",
   "text": "Read: 'Sam has a big blue hat.' What color is Sam's hat?"
  },
  {
   "key": "1u1wmk3",
   "text": "Look for the color word right before 'hat'."
+ },
+ {
+  "key": "1kfo6wn",
+  "text": "Sam's hat is blue."
  },
  {
   "key": "g5gcye",
@@ -280,12 +440,20 @@
   "text": "Say it out loud: lantern, star, lantern, star, lantern..."
  },
  {
+  "key": "neey6k",
+  "text": "After a lantern comes a star!"
+ },
+ {
   "key": "cbxums",
   "text": "What shape comes next?"
  },
  {
   "key": "uftsf9",
   "text": "The rule is red, blue, yellow."
+ },
+ {
+  "key": "1otrpg0",
+  "text": "Red, blue, yellow repeats — so yellow comes next."
  },
  {
   "key": "14ormlm",
@@ -296,6 +464,10 @@
   "text": "Count the sides on a triangle: 1, 2, 3."
  },
  {
+  "key": "orweo6",
+  "text": "A triangle always has 3 sides and 3 corners."
+ },
+ {
   "key": "zaryek",
   "text": "Complete the garden pattern!"
  },
@@ -304,12 +476,20 @@
   "text": "Each picture appears two times in a row."
  },
  {
+  "key": "12dw6h9",
+  "text": "Two sunflowers, two clovers, two sunflowers — so another sunflower comes next."
+ },
+ {
   "key": "187wkiz",
   "text": "Which shape is completely round with zero corners?"
  },
  {
   "key": "9fjikn",
   "text": "Think of a bicycle wheel or a full moon."
+ },
+ {
+  "key": "1ctjg23",
+  "text": "A circle is smooth and round with 0 corners."
  },
  {
   "key": "1sq47to",
@@ -332,12 +512,20 @@
   "text": "Three of them are sweet fruits you can eat."
  },
  {
+  "key": "kxssqy",
+  "text": "A car is a vehicle, while the other three are fruits."
+ },
+ {
   "key": "1tcav7z",
   "text": "Which one does not live in the water?"
  },
  {
   "key": "xtyboy",
   "text": "Which animal walks on land?"
+ },
+ {
+  "key": "12q8n0h",
+  "text": "An elephant lives on land, while fish, whales, and octopuses live in water."
  },
  {
   "key": "1hxp8zs",
@@ -348,6 +536,10 @@
   "text": "They keep you dry!"
  },
  {
+  "key": "1bepqk6",
+  "text": "We wear raincoats and boots and carry umbrellas on rainy days."
+ },
+ {
   "key": "81yh3c",
   "text": "Which animal is the tallest?"
  },
@@ -356,12 +548,20 @@
   "text": "Think of the animal with a very long neck."
  },
  {
+  "key": "wem9j8",
+  "text": "A giraffe is much taller than a mouse, rabbit, or duck."
+ },
+ {
   "key": "1rk6xct",
   "text": "Which one does not belong?"
  },
  {
   "key": "1nk82j2",
   "text": "Three of these are school supplies."
+ },
+ {
+  "key": "j51dc9",
+  "text": "A banana is a snack; the others are school supplies."
  },
  {
   "key": "108gq1t",
@@ -384,12 +584,20 @@
   "text": "Make 10: 8 plus 2 equals 10, plus 4 more."
  },
  {
+  "key": "nm1g9p",
+  "text": "8 plus 6 equals 14."
+ },
+ {
   "key": "809zyk",
   "text": "Priya has 15 stickers and gives 7 to her friend. How many stickers are left?"
  },
  {
   "key": "rr19yx",
   "text": "15 minus 5 equals 10, then take away 2 more."
+ },
+ {
+  "key": "17yk2wy",
+  "text": "15 minus 7 equals 8 stickers left."
  },
  {
   "key": "31jnp8",
@@ -400,6 +608,10 @@
   "text": "7 plus 7 equals 14, and 8 is just 1 more."
  },
  {
+  "key": "yo9e5x",
+  "text": "7 plus 7 equals 14, plus 1 equals 15."
+ },
+ {
   "key": "r58axn",
   "text": "9 plus blank equals 16. What number is missing?"
  },
@@ -408,12 +620,20 @@
   "text": "From 9 to 10 is 1, and from 10 to 16 is 6."
  },
  {
+  "key": "1rue2sw",
+  "text": "1 plus 6 equals 7, so 9 plus 7 equals 16."
+ },
+ {
   "key": "18b9nn6",
   "text": "There are 18 marigold flowers in a garland. 9 are orange and the rest are yellow. How many are yellow?"
  },
  {
   "key": "ipopu4",
   "text": "Think of the double: 9 plus 9 equals 18."
+ },
+ {
+  "key": "6wm6gf",
+  "text": "18 minus 9 equals 9 yellow marigolds."
  },
  {
   "key": "1x6gudq",
@@ -436,12 +656,20 @@
   "text": "3 tens is 30, plus 8 ones."
  },
  {
+  "key": "d7l64e",
+  "text": "30 plus 8 equals 38."
+ },
+ {
   "key": "18x8703",
   "text": "What is 10 more than 54?"
  },
  {
   "key": "1xlcufs",
   "text": "Only the tens digit goes up by 1."
+ },
+ {
+  "key": "19mbiwv",
+  "text": "5 tens becomes 6 tens, so 54 plus 10 equals 64."
  },
  {
   "key": "18i377h",
@@ -452,6 +680,10 @@
   "text": "Compare the tens digit first: 4, 6, 5, or 3."
  },
  {
+  "key": "o28ixq",
+  "text": "62 has 6 tens, which is the most."
+ },
+ {
   "key": "18qm1sn",
   "text": "In the number 72, what is the value of the digit 7?"
  },
@@ -460,12 +692,20 @@
   "text": "The 7 is in the tens place."
  },
  {
+  "key": "1j8zxe2",
+  "text": "7 tens equals 70."
+ },
+ {
   "key": "yh0sxk",
   "text": "What is 10 less than 86?"
  },
  {
   "key": "klie52",
   "text": "Lower the tens digit from 8 to 7."
+ },
+ {
+  "key": "12p64c6",
+  "text": "86 minus 10 equals 76."
  },
  {
   "key": "9didpj",
@@ -484,12 +724,20 @@
   "text": "Which letters start the word shell?"
  },
  {
+  "key": "1o12pb3",
+  "text": "'Shell' starts with the digraph 'sh'."
+ },
+ {
   "key": "vpmw11",
   "text": "Which word begins with the 'ch' sound?"
  },
  {
   "key": "xxnra",
   "text": "Say each word slowly: ch-air."
+ },
+ {
+  "key": "mfu609",
+  "text": "'Chair' begins with the 'ch' digraph."
  },
  {
   "key": "139pkdq",
@@ -500,6 +748,10 @@
   "text": "Listen to the first two letters of 'frog'."
  },
  {
+  "key": "1gi4to4",
+  "text": "f plus r equals fr, spelling 'frog'."
+ },
+ {
   "key": "75lat1",
   "text": "What happens when silent 'e' joins 'cap' to make 'cape'?"
  },
@@ -508,12 +760,20 @@
   "text": "Say 'cap' and then 'cape'. Hear how 'a' changes!"
  },
  {
+  "key": "cxnilu",
+  "text": "Magic silent 'e' makes the vowel say its long name: /ā/ in 'cape'."
+ },
+ {
   "key": "x9nt1s",
   "text": "Which word ends with the 'th' sound?"
  },
  {
   "key": "y09giv",
   "text": "Look at the last two letters."
+ },
+ {
+  "key": "zflx9i",
+  "text": "'Path' ends with the 'th' digraph."
  },
  {
   "key": "151sgc",
@@ -536,12 +796,20 @@
   "text": "Check the very first sentence."
  },
  {
+  "key": "h6nlpk",
+  "text": "Tara planted sunflower seeds."
+ },
+ {
   "key": "19id1ok",
   "text": "In Tara's story, when did she water the seeds?"
  },
  {
   "key": "hq6ues",
   "text": "Look at the time word in the second sentence."
+ },
+ {
+  "key": "1qr4t9t",
+  "text": "She watered the seeds every morning."
  },
  {
   "key": "1sq43ch",
@@ -552,6 +820,10 @@
   "text": "What do dark clouds usually bring?"
  },
  {
+  "key": "1m09tdq",
+  "text": "Dark clouds mean rain is coming, so Dev kept his kite dry."
+ },
+ {
   "key": "u2qsg6",
   "text": "Read: 'Warm sand tickled Mei's toes as gentle waves splashed nearby.' Where is Mei?"
  },
@@ -560,12 +832,20 @@
   "text": "Sand and splashing waves are clues!"
  },
  {
+  "key": "17w2jkg",
+  "text": "Warm sand and waves tell us Mei is at the beach."
+ },
+ {
   "key": "1g6gvol",
   "text": "Read: 'Omar smiled wide and jumped up when his paper lantern floated high.' How does Omar feel?"
  },
  {
   "key": "1a2ra3o",
   "text": "Smiling wide and jumping up show a joyful feeling."
+ },
+ {
+  "key": "1qyfjlf",
+  "text": "Omar is excited and happy."
  },
  {
   "key": "16dx7o",
@@ -588,12 +868,20 @@
   "text": "You need clean fruit before you can blend or drink it."
  },
  {
+  "key": "1dgzakq",
+  "text": "Washing and chopping the fruit always comes first."
+ },
+ {
   "key": "8kc0ik",
   "text": "Kira is getting ready for school. Which happens last?"
  },
  {
   "key": "1ed85k2",
   "text": "Which step happens after she leaves home?"
+ },
+ {
+  "key": "8ch4wz",
+  "text": "Walking into the classroom is the last step."
  },
  {
   "key": "112e8sm",
@@ -604,6 +892,10 @@
   "text": "Sing the days of the week!"
  },
  {
+  "key": "15l5fgy",
+  "text": "Thursday comes right after Wednesday."
+ },
+ {
   "key": "10cvn5t",
   "text": "Find the missing number: 2, 4, 6, blank, 10."
  },
@@ -612,12 +904,20 @@
   "text": "We are skip-counting by 2s!"
  },
  {
+  "key": "1tstco2",
+  "text": "6 plus 2 equals 8."
+ },
+ {
   "key": "mjgrpm",
   "text": "To mail a thank-you card, what happens right after writing the message?"
  },
  {
   "key": "16t7beo",
   "text": "You protect the card before sending it."
+ },
+ {
+  "key": "wwsv5u",
+  "text": "After writing the card, you place it inside an envelope."
  },
  {
   "key": "9k95ih",
@@ -640,12 +940,20 @@
   "text": "Each step adds 5."
  },
  {
+  "key": "hsfmd4",
+  "text": "20 plus 5 equals 25."
+ },
+ {
   "key": "yfbaqx",
   "text": "I am a number between 10 and 15. I am 1 more than 12. What number am I?"
  },
  {
   "key": "96uktf",
   "text": "Count 1 up from 12."
+ },
+ {
+  "key": "1d782if",
+  "text": "12 plus 1 equals 13, which is between 10 and 15."
  },
  {
   "key": "1cd97vk",
@@ -656,6 +964,10 @@
   "text": "Three of these are types of trees."
  },
  {
+  "key": "98eca7",
+  "text": "A bicycle is not a tree."
+ },
+ {
   "key": "1pi9jdf",
   "text": "What comes next in the pattern?"
  },
@@ -664,12 +976,20 @@
   "text": "The rule is 1 triangle, then 2 squares."
  },
  {
+  "key": "l1ydex",
+  "text": "We only have 1 square after the second triangle, so we need 1 more square!"
+ },
+ {
   "key": "1eo4gc8",
   "text": "Leo is taller than Sam. Maya is taller than Leo. Who is the tallest?"
  },
  {
   "key": "1n0x75s",
   "text": "Put them in order from shortest to tallest: Sam, Leo, Maya."
+ },
+ {
+  "key": "pm3f3w",
+  "text": "Maya is taller than Leo, who is taller than Sam, so Maya is the tallest."
  },
  {
   "key": "7my9i3",
@@ -692,12 +1012,20 @@
   "text": "4 plus 8 equals 12. Write 2 and add 1 ten to 30 plus 20."
  },
  {
+  "key": "3co3dy",
+  "text": "30 plus 20 equals 50, and 4 plus 8 equals 12. 50 plus 12 equals 62."
+ },
+ {
   "key": "icm8j6",
   "text": "Solve 63 minus 27."
  },
  {
   "key": "19lzxc4",
   "text": "Borrow 1 ten from 60: 13 minus 7 equals 6, then 50 minus 20 equals 30."
+ },
+ {
+  "key": "h3iknf",
+  "text": "63 minus 27 equals 36."
  },
  {
   "key": "wdhuyu",
@@ -708,6 +1036,10 @@
   "text": "46 plus 40 equals 86, then subtract 1 because 39 is 1 less than 40."
  },
  {
+  "key": "ibzyn4",
+  "text": "46 plus 39 equals 85 lanterns."
+ },
+ {
   "key": "b04pn5",
   "text": "A library shelf had 80 picture books. Students checked out 34. How many remain?"
  },
@@ -716,12 +1048,20 @@
   "text": "80 minus 30 equals 50, then 50 minus 4 equals 46."
  },
  {
+  "key": "1untwwl",
+  "text": "80 minus 34 equals 46 books remain."
+ },
+ {
   "key": "ddl20x",
   "text": "What number do you add to 65 to make 100?"
  },
  {
   "key": "1jmis14",
   "text": "65 plus 5 equals 70, and 70 plus 30 equals 100."
+ },
+ {
+  "key": "1kgzze7",
+  "text": "5 plus 30 equals 35, so 65 plus 35 equals 100."
  },
  {
   "key": "14kwdu1",
@@ -744,12 +1084,20 @@
   "text": "Two quarters make 50 cents, plus 5 cents more."
  },
  {
+  "key": "14erpml",
+  "text": "25 cents plus 25 cents plus 5 cents equals 55 cents."
+ },
+ {
   "key": "1dn0h5o",
   "text": "A mango smoothie costs 75 cents. How many quarters make 75 cents?"
  },
  {
   "key": "1exjvxv",
   "text": "Skip-count by 25: 25, 50, 75!"
+ },
+ {
+  "key": "o43z2y",
+  "text": "3 quarters equal 75 cents."
  },
  {
   "key": "1tgi7ys",
@@ -760,6 +1108,10 @@
   "text": "Count up from 65 to 100: plus 5 makes 70, plus 30 makes 100."
  },
  {
+  "key": "8ut8s5",
+  "text": "100 cents minus 65 cents equals 35 cents change."
+ },
+ {
   "key": "m7r39g",
   "text": "If the minute hand points to the 3 on a clock, how many minutes past the hour is it?"
  },
@@ -768,12 +1120,20 @@
   "text": "Count by 5s three times: 5, 10, 15."
  },
  {
+  "key": "lvjhog",
+  "text": "3 times 5 equals 15 minutes past the hour."
+ },
+ {
   "key": "e5swgl",
   "text": "Music class starts at 2:00 and lasts 30 minutes. When does it end?"
  },
  {
   "key": "bmzalr",
   "text": "Add 30 minutes to 2:00."
+ },
+ {
+  "key": "1u2ihng",
+  "text": "Music class ends at 2:30."
  },
  {
   "key": "1c494ey",
@@ -796,12 +1156,20 @@
   "text": "Look at the clue: 'needed a rest'."
  },
  {
+  "key": "sn9bbx",
+  "text": "Needing a rest tells us 'exhausted' means very tired."
+ },
+ {
   "key": "1emwtn3",
   "text": "Which word means almost the same as 'cheerful'?"
  },
  {
   "key": "1o3n6sl",
   "text": "Think of a bright, happy word."
+ },
+ {
+  "key": "1rgecst",
+  "text": "'Joyful' is a synonym for 'cheerful'."
  },
  {
   "key": "1l6kmfv",
@@ -812,6 +1180,10 @@
   "text": "Ancient means very, very old."
  },
  {
+  "key": "1mojjzl",
+  "text": "'Modern' (new) is the opposite of 'ancient'."
+ },
+ {
   "key": "2vw4ly",
   "text": "Read: 'The fragile glass vase could break easily if bumped.' What does 'fragile' mean?"
  },
@@ -820,12 +1192,20 @@
   "text": "The sentence says 'could break easily'."
  },
  {
+  "key": "ehhqav",
+  "text": "'Fragile' means delicate or easily broken."
+ },
+ {
   "key": "1itxubq",
   "text": "Which two smaller words make the compound word 'sunflower'?"
  },
  {
   "key": "rbiftg",
   "text": "Split the word right between the two real words."
+ },
+ {
+  "key": "av4uoi",
+  "text": "sun plus flower equals sunflower."
  },
  {
   "key": "uzhvck",
@@ -848,12 +1228,20 @@
   "text": "What do all three sentences talk about?"
  },
  {
+  "key": "1jb4t7h",
+  "text": "Every sentence explains how bees help flowers and gardens grow."
+ },
+ {
   "key": "1vgveck",
   "text": "Read: 'A little squirrel saved acorns all autumn instead of playing all day. When winter snow arrived, she had plenty to eat and shared with her neighbors.' What lesson does this teach?"
  },
  {
   "key": "1pj5hsv",
   "text": "Why did the squirrel have plenty to eat in winter?"
+ },
+ {
+  "key": "343gf4",
+  "text": "Preparing ahead helped the squirrel stay ready for winter."
  },
  {
   "key": "320jii",
@@ -864,6 +1252,10 @@
   "text": "Check the second sentence of the bee passage."
  },
  {
+  "key": "p5b6pw",
+  "text": "Bees carry pollen from bloom to bloom."
+ },
+ {
   "key": "1twbba5",
   "text": "Read: 'Maya zipped her thick coat, pulled on mittens, and saw her breath puff like a cloud.' What season is it most likely?"
  },
@@ -872,12 +1264,20 @@
   "text": "When is the air cold enough to see your breath?"
  },
  {
+  "key": "1wxza0p",
+  "text": "A thick coat, mittens, and visible breath point to winter."
+ },
+ {
   "key": "1fqvc2f",
   "text": "Which sentence is a fact (something you can prove)?"
  },
  {
   "key": "1v176ug",
   "text": "You can count the sides of a hexagon to prove it!"
+ },
+ {
+  "key": "hm4c1k",
+  "text": "A hexagon having six sides is a provable fact; the others are opinions."
  },
  {
   "key": "12duzhx",
@@ -900,12 +1300,20 @@
   "text": "How much is added each time? 14 plus 3 equals 17."
  },
  {
+  "key": "rbyhd0",
+  "text": "The rule is plus 3, so 23 plus 3 equals 26."
+ },
+ {
   "key": "jfflof",
   "text": "Find the missing number: 50, 45, 40, blank, 30."
  },
  {
   "key": "2xlp24",
   "text": "This pattern goes down by 5 each step."
+ },
+ {
+  "key": "1fu5bqx",
+  "text": "40 minus 5 equals 35."
  },
  {
   "key": "g70kmd",
@@ -916,6 +1324,10 @@
   "text": "Each jump adds 10."
  },
  {
+  "key": "1i9ub48",
+  "text": "130 plus 10 equals 140."
+ },
+ {
   "key": "b9ge4z",
   "text": "Look at the doubling pattern: 2, 4, 8, 16, blank."
  },
@@ -924,12 +1336,20 @@
   "text": "Each number doubles: 16 plus 16 equals?"
  },
  {
+  "key": "2w7v4d",
+  "text": "Doubling 16 gives 32."
+ },
+ {
   "key": "15b0nro",
   "text": "Which number is odd?"
  },
  {
   "key": "l3oqwi",
   "text": "Odd numbers end in 1, 3, 5, 7, or 9."
+ },
+ {
+  "key": "cxkhd7",
+  "text": "51 ends in 1, so it is odd."
  },
  {
   "key": "1txurca",
@@ -952,12 +1372,20 @@
   "text": "A glove goes on a hand. What goes on a foot?"
  },
  {
+  "key": "wtta5x",
+  "text": "A sock goes on a foot just as a glove goes on a hand."
+ },
+ {
   "key": "1iq251y",
   "text": "Hot is to Cold as Day is to blank."
  },
  {
   "key": "krdxud",
   "text": "Hot and cold are opposites."
+ },
+ {
+  "key": "ruqyww",
+  "text": "Night is the opposite of day."
  },
  {
   "key": "p7tdvm",
@@ -968,6 +1396,10 @@
   "text": "A puppy grows up to be a dog."
  },
  {
+  "key": "1pxk5jh",
+  "text": "A kitten grows up to be a cat."
+ },
+ {
   "key": "xmtilt",
   "text": "Pencil is to Write as Brush is to blank."
  },
@@ -976,12 +1408,20 @@
   "text": "You use a pencil to write. What do you use a brush to do?"
  },
  {
+  "key": "6sw37p",
+  "text": "You use a brush to paint."
+ },
+ {
   "key": "1xxq2u7",
   "text": "Chapter is to Book as Petal is to blank."
  },
  {
   "key": "zn74s1",
   "text": "A chapter is part of a book. A petal is part of a..."
+ },
+ {
+  "key": "lka4hk",
+  "text": "A petal is part of a flower."
  },
  {
   "key": "1ecl833",
@@ -1000,8 +1440,16 @@
   "text": "There are 7 trays with 6 warm rotlis on each tray. How many rotlis in all?"
  },
  {
-  "key": "1qqz4yy",
-  "text": "7 times 5 equals 35, plus one more group of 7!"
+  "key": "magwew",
+  "text": "Count the trays in the picture. Each tray has 6 rotlis."
+ },
+ {
+  "key": "1b4ncns",
+  "text": "5 trays make 30, and 2 more trays make 12."
+ },
+ {
+  "key": "1o0xfui",
+  "text": "7 times 6 equals 42 rotlis."
  },
  {
   "key": "1e4j4gz",
@@ -1012,8 +1460,16 @@
   "text": "Ask yourself: 4 times blank equals 36."
  },
  {
+  "key": "qufsi3",
+  "text": "36 divided by 4 equals 9 lanterns in each row."
+ },
+ {
   "key": "kvkdjy",
   "text": "What is 8 times 7?"
+ },
+ {
+  "key": "fg4yz8",
+  "text": "8 times 7 equals 56."
  },
  {
   "key": "1kxx3xt",
@@ -1024,12 +1480,24 @@
   "text": "9 times 6 equals 54."
  },
  {
-  "key": "1iyl0rb",
-  "text": "A rectangular garden bed is 8 feet long and 4 feet wide. What is its area?"
+  "key": "gs8ayd",
+  "text": "54 divided by 9 equals 6 marbles each."
  },
  {
-  "key": "1u6p5em",
-  "text": "Area of a rectangle equals length times width."
+  "key": "1jlpnwp",
+  "text": "There are 4 baskets with 8 mangoes in each basket. How many mangoes in all?"
+ },
+ {
+  "key": "1xs6zpg",
+  "text": "4 baskets of 8 is the same as 4 times 8."
+ },
+ {
+  "key": "1und59u",
+  "text": "Skip count by 8: 8, 16, 24, 32."
+ },
+ {
+  "key": "d1911b",
+  "text": "4 times 8 equals 32 mangoes in all."
  },
  {
   "key": "1yj5zkp",
@@ -1052,12 +1520,20 @@
   "text": "Count shaded pieces on top and total equal pieces on bottom."
  },
  {
+  "key": "1xy0oby",
+  "text": "3 out of 6 equal pieces are shaded, which is 3/6 (also equal to 1/2)."
+ },
+ {
   "key": "d3zdiy",
   "text": "Which fraction is greater: 1/3 or 1/6?"
  },
  {
   "key": "uk9w5a",
   "text": "Cutting a pie into 3 pieces makes larger slices than cutting it into 6 pieces."
+ },
+ {
+  "key": "1wgoi2l",
+  "text": "1/3 is twice as large as 1/6."
  },
  {
   "key": "1qdj25b",
@@ -1068,6 +1544,10 @@
   "text": "Half of 8 is 4!"
  },
  {
+  "key": "1b6ftsz",
+  "text": "4 is half of 8, so 4/8 equals 1/2."
+ },
+ {
   "key": "oa1sr",
   "text": "Kira reads 2/5 of her book on Monday and 2/5 on Tuesday. What fraction has she read so far?"
  },
@@ -1076,12 +1556,20 @@
   "text": "Keep the same denominator (5) and add the numerators: 2 plus 2."
  },
  {
+  "key": "12vlb91",
+  "text": "2/5 plus 2/5 equals 4/5 of the book."
+ },
+ {
   "key": "ih473y",
   "text": "How many fourths (1/4 pieces) make 1 whole?"
  },
  {
   "key": "7rbg59",
   "text": "four fourths equals 1 whole."
+ },
+ {
+  "key": "1dzhkai",
+  "text": "Four 1/4 pieces make 1 whole."
  },
  {
   "key": "1by7arm",
@@ -1104,12 +1592,20 @@
   "text": "Check the second sentence after the word 'so'."
  },
  {
+  "key": "7e4a2x",
+  "text": "Kelp acts like an anchor blanket so currents do not drift them away."
+ },
+ {
   "key": "hpsxe0",
   "text": "Read: 'The desert cactus stores water inside its thick stem so it can survive arid months with almost no rain.' What does 'arid' mean?"
  },
  {
   "key": "qscre0",
   "text": "Look at the clue right after 'arid': 'with almost no rain'."
+ },
+ {
+  "key": "tw97rk",
+  "text": "'Arid' means very dry."
  },
  {
   "key": "vr8mr6",
@@ -1120,6 +1616,10 @@
   "text": "Step-by-step diagrams teach how something works."
  },
  {
+  "key": "jhlnpf",
+  "text": "The author's purpose is to inform the reader."
+ },
+ {
   "key": "l3i4sp",
   "text": "Read: 'Priya glanced at the clock, packed her violin fast, and dashed toward the auditorium doors.' What is probably about to happen?"
  },
@@ -1128,12 +1628,20 @@
   "text": "Combine the clues: clock, violin, auditorium."
  },
  {
+  "key": "vixzy8",
+  "text": "Those clues show she is hurrying to a music rehearsal or concert."
+ },
+ {
   "key": "1qaw0us",
   "text": "Which title best fits a paragraph about how windmills pump water, grind grain, and generate clean energy?"
  },
  {
   "key": "6kgj8l",
   "text": "Pick the title that covers all three jobs of windmills."
+ },
+ {
+  "key": "nwytry",
+  "text": "'Many Ways Windmills Help People' captures the entire paragraph."
  },
  {
   "key": "5izfzt",
@@ -1156,12 +1664,20 @@
   "text": "An author creates a book. What does a composer create?"
  },
  {
+  "key": "1uwr3lv",
+  "text": "A composer creates a symphony (piece of music)."
+ },
+ {
   "key": "1xe01q4",
   "text": "Telescope is to Stars as Microscope is to blank."
  },
  {
   "key": "dd0lyt",
   "text": "A telescope helps us see far-away stars. A microscope helps us see tiny..."
+ },
+ {
+  "key": "s3sljc",
+  "text": "A microscope lets us see tiny cells."
  },
  {
   "key": "12u0u8d",
@@ -1172,12 +1688,20 @@
   "text": "All three words are musical instruments."
  },
  {
+  "key": "kp9osd",
+  "text": "Piano is also a musical instrument."
+ },
+ {
   "key": "3vm0je",
   "text": "Which word shows the strongest feeling of happiness?"
  },
  {
   "key": "ioask3",
   "text": "Which word means jumping-for-joy thrilled?"
+ },
+ {
+  "key": "11zkz65",
+  "text": "'Ecstatic' expresses the strongest joy."
  },
  {
   "key": "8hrhs9",
@@ -1188,8 +1712,12 @@
   "text": "An oar powers a rowboat. A pedal powers a..."
  },
  {
-  "key": "1o5md96",
-  "text": "CogAT Quantitative Logic"
+  "key": "uv51q0",
+  "text": "A pedal powers a bicycle."
+ },
+ {
+  "key": "2halar",
+  "text": "Balance the Scales"
  },
  {
   "key": "7z96fx",
@@ -1208,12 +1736,20 @@
   "text": "9 plus 7 equals 16. What plus 10 equals 16?"
  },
  {
+  "key": "crs4kw",
+  "text": "10 plus 6 equals 16, balancing both sides."
+ },
+ {
   "key": "dom555",
   "text": "Find the next number: 3, 6, 12, 24, blank."
  },
  {
   "key": "4q10sb",
   "text": "Each number is multiplied by 2."
+ },
+ {
+  "key": "2rmnt0",
+  "text": "24 times 2 equals 48."
  },
  {
   "key": "5bvahd",
@@ -1224,6 +1760,10 @@
   "text": "Check the jumps: plus 1, plus 2, plus 3, plus 4... what jump is next?"
  },
  {
+  "key": "ga12p0",
+  "text": "The next jump is plus 5, and 12 plus 5 equals 17."
+ },
+ {
   "key": "du44om",
   "text": "Make both sides equal: 4 times 6 equals 3 times blank."
  },
@@ -1232,12 +1772,20 @@
   "text": "4 times 6 equals 24. Now solve 3 times? equals 24."
  },
  {
+  "key": "1r0fw4x",
+  "text": "3 times 8 equals 24."
+ },
+ {
   "key": "1xox15d",
   "text": "A squirrel has 3 baskets. Each basket holds 5 acorns. If she eats 4 acorns, how many are left?"
  },
  {
   "key": "1a8stze",
   "text": "First multiply 3 times 5, then subtract 4."
+ },
+ {
+  "key": "16djgjt",
+  "text": "3 times 5 equals 15, and 15 minus 4 equals 11 acorns left."
  },
  {
   "key": "p8asac",
@@ -1272,12 +1820,20 @@
   "text": "Folding in half creates 2 layers of paper."
  },
  {
+  "key": "1fdmv9u",
+  "text": "1 punch through 2 layers makes 2 symmetric holes."
+ },
+ {
   "key": "1vew5ta",
   "text": "Four kids sit in a line: Sam is first. Maya is right behind Sam. Leo is last. Where is Priya?"
  },
  {
   "key": "1h3jrjm",
   "text": "Line up 1st, 2nd, 3rd, 4th: Sam, Maya, blank, Leo."
+ },
+ {
+  "key": "1dltvmg",
+  "text": "Priya must be in 3rd place, right between Maya and Leo."
  },
  {
   "key": "3d6nwf",
@@ -1308,12 +1864,20 @@
   "text": "(30 times 5) plus (4 times 5) equals 150 plus 20."
  },
  {
+  "key": "g3ieiw",
+  "text": "150 plus 20 equals 170."
+ },
+ {
   "key": "10uh2bj",
   "text": "Solve 15 times 12."
  },
  {
   "key": "1s0gg9c",
   "text": "(15 times 10) plus (15 times 2) equals 150 plus 30."
+ },
+ {
+  "key": "6vgrx8",
+  "text": "150 plus 30 equals 180."
  },
  {
   "key": "1eevhvv",
@@ -1324,6 +1888,10 @@
   "text": "Split 96 into 80 plus 16: (80 divided by 4) plus (16 divided by 4)."
  },
  {
+  "key": "wmgbfz",
+  "text": "20 plus 4 equals 24 lanterns per box."
+ },
+ {
   "key": "1l8wekv",
   "text": "29 apples are shared equally into bags of 4. How many full bags, and how many left over?"
  },
@@ -1332,12 +1900,20 @@
   "text": "4 times 7 equals 28, and 29 minus 28 equals 1."
  },
  {
+  "key": "1ghmby4",
+  "text": "29 divided by 4 equals 7 remainder 1."
+ },
+ {
   "key": "2edzzx",
   "text": "Which number is a prime number (only divisible by 1 and itself)?"
  },
  {
   "key": "9qd572",
   "text": "15, 21, and 27 are all divisible by 3!"
+ },
+ {
+  "key": "n54gav",
+  "text": "23 has only two factors: 1 and 23, so it is prime."
  },
  {
   "key": "1hbw6b6",
@@ -1360,12 +1936,20 @@
   "text": "Tenths go in the first spot right after the decimal point."
  },
  {
+  "key": "18fukmq",
+  "text": "7/10 equals 0.7."
+ },
+ {
   "key": "896if0",
   "text": "Which decimal is greater: 0.6 or 0.48?"
  },
  {
   "key": "9wuvkz",
   "text": "Write 0.6 as 0.60 and compare 60 hundredths to 48 hundredths!"
+ },
+ {
+  "key": "bi7391",
+  "text": "0.60 > 0.48, so 0.6 is greater."
  },
  {
   "key": "1wt0aoi",
@@ -1376,6 +1960,10 @@
   "text": "Multiply both top and bottom by 3 because 4 times 3 equals 12."
  },
  {
+  "key": "139m9xv",
+  "text": "(3 times 3) / (4 times 3) equals 9/12."
+ },
+ {
   "key": "1d6lt79",
   "text": "A trail snack mix has 1.4 cups of almonds and 0.8 cups of raisins. How many cups in all?"
  },
@@ -1384,12 +1972,20 @@
   "text": "14 tenths plus 8 tenths equals 22 tenths equals 2.2."
  },
  {
+  "key": "1siepvm",
+  "text": "1.4 plus 0.8 equals 2.2 cups."
+ },
+ {
   "key": "1liou8p",
   "text": "Convert the improper fraction 11/4 into a mixed number."
  },
  {
   "key": "1w6pygk",
   "text": "4 goes into 11 two times (8), with 3 fourths left over."
+ },
+ {
+  "key": "ph425p",
+  "text": "11/4 equals 8/4 plus 3/4 equals 2 3/4."
  },
  {
   "key": "1arlvz6",
@@ -1412,12 +2008,20 @@
   "text": "Slow breaths show calming nerves; index cards show preparation."
  },
  {
+  "key": "uct0jm",
+  "text": "Dev feels a little nervous, so he calms himself and relies on his preparation."
+ },
+ {
   "key": "pbt6l9",
   "text": "In a story, a young inventor's paper bridge collapses three times. Each time, she studies why it bent, folds stronger triangles, and finally builds one that holds 20 books. What is the theme?"
  },
  {
   "key": "1h7qx1n",
   "text": "How did she succeed in the end?"
+ },
+ {
+  "key": "1nkuub0",
+  "text": "Learning from failures and persisting led to success."
  },
  {
   "key": "abif3p",
@@ -1428,6 +2032,10 @@
   "text": "'Both' shows similarities; 'unlike' and 'in contrast' show differences."
  },
  {
+  "key": "kxyp0h",
+  "text": "Those signal words belong to compare and contrast."
+ },
+ {
   "key": "1kpt4nl",
   "text": "Read: 'Although the canyon looked tranquil at dawn, afternoon winds soon turned the trail noisy and wild.' What does 'tranquil' mean?"
  },
@@ -1436,12 +2044,20 @@
   "text": "'Although' signals an opposite contrast with 'noisy and wild'!"
  },
  {
+  "key": "1bcv00j",
+  "text": "The contrast tells us 'tranquil' means peaceful and calm."
+ },
+ {
   "key": "1p4wngg",
   "text": "Read: 'I adjusted my binoculars and spotted a bright peacock perched on the garden wall.' Which point of view is this?"
  },
  {
   "key": "1llsqsq",
   "text": "Notice the pronouns 'I' and 'my'."
+ },
+ {
+  "key": "1xrbitz",
+  "text": "Pronouns like 'I' and 'my' signal first-person point of view."
  },
  {
   "key": "vqwv9l",
@@ -1464,12 +2080,20 @@
   "text": "pre (before) plus view (look at)."
  },
  {
+  "key": "gmrzv4",
+  "text": "'Preview' means to look at something beforehand."
+ },
+ {
   "key": "k6hp08",
   "text": "The Greek root 'tele' means 'far away'. Which word means a tool for hearing voices from far away?"
  },
  {
   "key": "1xsgtzk",
   "text": "'phon' means sound or voice!"
+ },
+ {
+  "key": "1xckwfs",
+  "text": "tele (far) plus phone (sound) equals telephone."
  },
  {
   "key": "1s7b81n",
@@ -1480,6 +2104,10 @@
   "text": "Combine 'fear' plus 'without'."
  },
  {
+  "key": "1ml2zza",
+  "text": "'Fearless' means without fear."
+ },
+ {
   "key": "1cqlmdr",
   "text": "The Latin root 'aqua' means 'water'. What is an 'aquarium'?"
  },
@@ -1488,12 +2116,20 @@
   "text": "Think of 'aqua' equals water."
  },
  {
+  "key": "1szfihk",
+  "text": "An aquarium is a water tank or habitat for aquatic life."
+ },
+ {
   "key": "hgzpqo",
   "text": "Which prefix means 'wrongly' or 'badly', as in blank understand?"
  },
  {
   "key": "x0l0gp",
   "text": "When someone gets the wrong idea, they blank understand."
+ },
+ {
+  "key": "1t38znd",
+  "text": "'mis-' means wrongly, forming 'misunderstand'."
  },
  {
   "key": "39ohlx",
@@ -1516,12 +2152,20 @@
   "text": "Multiply 5 times 3 first, then add 1."
  },
  {
+  "key": "1jf1t1q",
+  "text": "(5 times 3) plus 1 equals 15 plus 1 equals 16."
+ },
+ {
   "key": "v1xvp8",
   "text": "In each row, the first two numbers add to the third number. Find '?'."
  },
  {
   "key": "1i5qeue",
   "text": "35 plus? equals 60."
+ },
+ {
+  "key": "dksdvj",
+  "text": "60 minus 35 equals 25."
  },
  {
   "key": "wq63cp",
@@ -1532,6 +2176,10 @@
   "text": "9 times? equals 63."
  },
  {
+  "key": "1mmv00r",
+  "text": "9 times 7 equals 63."
+ },
+ {
   "key": "p7wtth",
   "text": "What comes next: 1, 4, 9, 16, 25, blank?"
  },
@@ -1540,12 +2188,20 @@
   "text": "These are square numbers: 1 times 1, 2 times 2, 3 times 3, 4 times 4, 5 times 5..."
  },
  {
+  "key": "1l2ffhf",
+  "text": "6 times 6 equals 36."
+ },
+ {
   "key": "18q9pz2",
   "text": "In a magic row, all three numbers sum to 30. The row has 9, blank, and 13. What is the middle number?"
  },
  {
   "key": "1kkavw6",
   "text": "9 plus 13 equals 22. How much more to reach 30?"
+ },
+ {
+  "key": "1k43d2f",
+  "text": "30 minus 22 equals 8."
  },
  {
   "key": "1s86hfv",
@@ -1568,12 +2224,20 @@
   "text": "Popcorn is taken by Mei, and Sam does not have pretzels."
  },
  {
+  "key": "5usi40",
+  "text": "Only mango is left for Sam!"
+ },
+ {
   "key": "3tyjbu",
   "text": "In a club of 20 kids, 12 play chess and 10 play robotics. If 4 kids do both, how many kids do chess only?"
  },
  {
   "key": "1tnsoom",
   "text": "Subtract the 4 who do both from the 12 chess players."
+ },
+ {
+  "key": "1dqllf4",
+  "text": "12 minus 4 equals 8 kids play chess only."
  },
  {
   "key": "11e3jx0",
@@ -1584,6 +2248,10 @@
   "text": "Test Tara equals 8: then Noah equals 12, and 8 plus 12 equals 20!"
  },
  {
+  "key": "1e7dtjf",
+  "text": "Tara is 8 and Noah is 12 (8 plus 12 equals 20)."
+ },
+ {
   "key": "4s1u01",
   "text": "All lanterns on Oak Street are gold. Dipa hangs a new lantern on Oak Street. What must be true?"
  },
@@ -1592,12 +2260,20 @@
   "text": "Follow the rule strictly without adding extra guesses."
  },
  {
+  "key": "1w71i6x",
+  "text": "Since every lantern on Oak Street is gold, Dipa's lantern must be gold."
+ },
+ {
   "key": "u87ddj",
   "text": "If today is Tuesday, what day of the week will it be 10 days from today?"
  },
  {
   "key": "1dbjl3g",
   "text": "7 days from Tuesday is Tuesday again, then count 3 more days!"
+ },
+ {
+  "key": "nabe1t",
+  "text": "Tuesday plus 7 equals Tuesday; plus 3 days equals Friday."
  },
  {
   "key": "88cnq4",
@@ -1620,12 +2296,20 @@
   "text": "Use 12 as the common denominator: 4/12 plus 3/12."
  },
  {
+  "key": "4mczrg",
+  "text": "4/12 plus 3/12 equals 7/12."
+ },
+ {
   "key": "127w6ts",
   "text": "What is 2/3 times 3/5 (simplified)?"
  },
  {
   "key": "5ewiqv",
   "text": "Multiply across to get 6/15, then divide top and bottom by 3."
+ },
+ {
+  "key": "ddrl5q",
+  "text": "6/15 simplifies to 2/5."
  },
  {
   "key": "1j6if0g",
@@ -1636,6 +2320,10 @@
   "text": "4 times 6 equals 24, and there are 2 total decimal places."
  },
  {
+  "key": "baahp6",
+  "text": "0.4 times 0.6 equals 0.24."
+ },
+ {
   "key": "1wj1e5q",
   "text": "Solve 5/6 minus 1/2 (simplified)."
  },
@@ -1644,12 +2332,20 @@
   "text": "Rewrite 1/2 as 3/6: 5/6 minus 3/6 equals 2/6."
  },
  {
+  "key": "qokt1p",
+  "text": "2/6 simplifies to 1/3."
+ },
+ {
   "key": "65juqf",
   "text": "A ribbon is 4.5 meters long and cut into 3 equal pieces. How long is each piece?"
  },
  {
   "key": "1qmhl5q",
   "text": "45 tenths divided by 3 equals 15 tenths."
+ },
+ {
+  "key": "p85yok",
+  "text": "4.5 divided by 3 equals 1.5 meters."
  },
  {
   "key": "1p4x086",
@@ -1672,12 +2368,20 @@
   "text": "Multiply 6 times 3 first!"
  },
  {
+  "key": "14rqnjr",
+  "text": "6 times 3 equals 18, and 4 plus 18 equals 22."
+ },
+ {
   "key": "98crui",
   "text": "Evaluate: (8 plus 4) divided by 3 plus 5."
  },
  {
   "key": "n687fl",
   "text": "Parentheses first: 8 plus 4 equals 12. Then 12 divided by 3 equals 4. Then plus 5."
+ },
+ {
+  "key": "1q9zopm",
+  "text": "12 divided by 3 equals 4, and 4 plus 5 equals 9."
  },
  {
   "key": "1q51slb",
@@ -1688,8 +2392,16 @@
   "text": "Multiply 5 times 4 times 3."
  },
  {
+  "key": "z222iw",
+  "text": "5 times 4 equals 20, and 20 times 3 equals 60 cubic feet."
+ },
+ {
   "key": "1o9hfua",
   "text": "What is 2 to the third power, plus 10?"
+ },
+ {
+  "key": "cl6ip8",
+  "text": "8 plus 10 equals 18."
  },
  {
   "key": "1kyth9m",
@@ -1698,6 +2410,10 @@
  {
   "key": "hmrm5r",
   "text": "Remember: crawl across (x) before you climb up (y)!"
+ },
+ {
+  "key": "1bbwe2h",
+  "text": "x equals 4 and y equals 6 gives (4, 6)."
  },
  {
   "key": "1ssket7",
@@ -1720,12 +2436,20 @@
   "text": "Notice the comparison word 'like'!"
  },
  {
+  "key": "1w3w4kj",
+  "text": "Comparing lanterns to fireflies using 'like' is a simile."
+ },
+ {
   "key": "rcrp3z",
   "text": "'The old oak branches danced in the cool autumn breeze.' Which device is used?"
  },
  {
   "key": "i1ecnz",
   "text": "Dancing is a human action given to tree branches."
+ },
+ {
+  "key": "888v47",
+  "text": "Giving branches the human action of dancing is personification."
  },
  {
   "key": "loh3gi",
@@ -1736,6 +2460,10 @@
   "text": "It directly states that time is a river without using 'like' or 'as'."
  },
  {
+  "key": "q85vot",
+  "text": "A direct comparison without 'like' or 'as' is a metaphor."
+ },
+ {
   "key": "z0vste",
   "text": "Read: 'Solving the final puzzle was a piece of cake for Sana.' What does the idiom 'a piece of cake' mean?"
  },
@@ -1744,12 +2472,20 @@
   "text": "An idiom's meaning is different from its literal words."
  },
  {
+  "key": "a9zzhn",
+  "text": "'A piece of cake' is an idiom meaning very easy."
+ },
+ {
   "key": "1bq0pbl",
   "text": "Which sentence uses hyperbole (extreme exaggeration for effect)?"
  },
  {
   "key": "ih4134",
   "text": "Which claim is wildly exaggerated?"
+ },
+ {
+  "key": "1qhgo4q",
+  "text": "Weighing 'a million tons' is classic hyperbole."
  },
  {
   "key": "1pcjk9b",
@@ -1772,12 +2508,20 @@
   "text": "The second half contrasts with the first half."
  },
  {
+  "key": "1mbs0es",
+  "text": "'but' shows contrast between wanting to stargaze and cloudy skies."
+ },
+ {
   "key": "zu8bia",
   "text": "Pick the verb that agrees: 'Neither Maya nor her cousins blank late for the parade.'"
  },
  {
   "key": "1o6ei3v",
   "text": "With 'neither...nor', match the verb to the closer subject ('cousins' equals plural)."
+ },
+ {
+  "key": "swlb4q",
+  "text": "'Cousins' is plural, so 'were' is correct."
  },
  {
   "key": "1a1240g",
@@ -1788,6 +2532,10 @@
   "text": "Which word shows ownership (belonging to them)?"
  },
  {
+  "key": "1fig8pr",
+  "text": "'their' is the possessive pronoun."
+ },
+ {
   "key": "1ulj43w",
   "text": "Which sentence uses an introductory comma correctly?"
  },
@@ -1796,12 +2544,20 @@
   "text": "Put the comma right after the introductory phrase 'After the concert ended'."
  },
  {
+  "key": "10v90gh",
+  "text": "An introductory dependent clause is followed by a comma."
+ },
+ {
   "key": "tlak3q",
   "text": "In 'The lantern glowed brightly above the path', what part of speech is 'brightly'?"
  },
  {
   "key": "15btrbp",
   "text": "'brightly' describes how the lantern glowed (a verb)."
+ },
+ {
+  "key": "1wullj1",
+  "text": "Words that modify verbs (often ending in -ly) are adverbs."
  },
  {
   "key": "18xp5r5",
@@ -1824,12 +2580,20 @@
   "text": "An architect designs a blueprint plan. A chef creates or follows a..."
  },
  {
+  "key": "ft7xx0",
+  "text": "A recipe is the written plan for a chef, just as a blueprint is for an architect."
+ },
+ {
   "key": "1n7nggm",
   "text": "Generous is to Stingy as Humble is to blank."
  },
  {
   "key": "13cpdv7",
   "text": "Generous and stingy are direct opposites."
+ },
+ {
+  "key": "1eece8p",
+  "text": "'Arrogant' is the opposite of 'humble'."
  },
  {
   "key": "1gku9c1",
@@ -1840,6 +2604,10 @@
   "text": "If A is inside B, and B is inside C, then A is inside C!"
  },
  {
+  "key": "1j12yia",
+  "text": "Since every square is a rectangle, every square must have 4 right angles."
+ },
+ {
   "key": "19gdsfy",
   "text": "Compass is to Direction as Thermometer is to blank."
  },
@@ -1848,12 +2616,20 @@
   "text": "A compass measures direction. What does a thermometer measure?"
  },
  {
+  "key": "515dnr",
+  "text": "A thermometer measures temperature."
+ },
+ {
   "key": "1p7e8dx",
   "text": "Which word is always a necessary part of a 'harvest'?"
  },
  {
   "key": "r90ki5",
   "text": "Can you have a harvest by hand without a tractor or barn? Yes! Without crops? No!"
+ },
+ {
+  "key": "14ijlja",
+  "text": "You cannot have a harvest without crops."
  },
  {
   "key": "a24pvm",
@@ -1876,12 +2652,20 @@
   "text": "Subtract 4 from 25 to get 21, then divide by 3."
  },
  {
+  "key": "1xjj68a",
+  "text": "3n equals 21, so n equals 7."
+ },
+ {
   "key": "d06wo3",
   "text": "A smoothie recipe uses 2 cups of mango for every 3 cups of yogurt. If you use 8 cups of mango, how many cups of yogurt do you need?"
  },
  {
   "key": "1044c65",
   "text": "2 times 4 equals 8, so multiply 3 times 4 as well!"
+ },
+ {
+  "key": "au6loo",
+  "text": "3 times 4 equals 12 cups of yogurt."
  },
  {
   "key": "9a1d74",
@@ -1892,6 +2676,10 @@
   "text": "Add the last two numbers: 13 plus 21."
  },
  {
+  "key": "q7t6zo",
+  "text": "13 plus 21 equals 34."
+ },
+ {
   "key": "60dhvc",
   "text": "A $40 board game is 25% off. What is the sale price?"
  },
@@ -1900,11 +2688,19 @@
   "text": "25% is one-fourth (1/4). One-fourth of $40 is $10 off."
  },
  {
+  "key": "j2rynw",
+  "text": "$40 minus $10 equals $30."
+ },
+ {
   "key": "op1k39",
   "text": "If lantern plus lantern plus star equals 22, and star equals 6, what is one lantern?"
  },
  {
   "key": "ifn85e",
   "text": "Subtract 6 from 22 to get 16, then divide by 2."
+ },
+ {
+  "key": "88gsp2",
+  "text": "22 minus 6 equals 16, and 16 divided by 2 equals 8."
  }
 ]

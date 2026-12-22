@@ -19,11 +19,13 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  LESSON_DONE,
+  HINT_PRAISE,
+  RESULT_LINES,
+  WORKED_PRAISE,
+  SETUP_ACCOUNT_LINE,
+  SETUP_DEVICE_LINE,
   SUBJECTS,
-  TRY_AGAIN,
   choiceOrder,
-  hintSay,
   promptSay,
   teachSay,
   WELCOME_LINE,
@@ -58,6 +60,8 @@ import { GamesArcade } from "./GamesArcade";
 import { Mascot } from "./Mascot";
 import { SpeakButton, useAutoSpeak } from "./Speak";
 import { VisualView } from "./Visuals";
+import { hintForMiss, hintSpeech } from "@/lib/hints";
+import { LESSON_BONUS, starsForFirstTry, xpForQuestion } from "@/lib/rewards";
 
 type Tab = "lessons" | "games";
 type View =
@@ -165,6 +169,7 @@ export function App() {
       <LessonPlayer
         lesson={lesson}
         child={activeChild}
+        replayStart={(activeChild.lessonStars[lesson.id] ?? 0) > 0}
         onBack={() => {
           stopVoice();
           setView({ name: "home" });
@@ -270,7 +275,7 @@ export function App() {
         </div>
         <div className="card flex items-center justify-center gap-1.5 px-3 py-2.5 text-center">
           <Flame className="h-4 w-4 text-orange-500" />
-          <span className="text-sm font-extrabold">{activeChild.streak}d Streak</span>
+          <span className="text-sm font-extrabold">{activeChild.streak} {activeChild.streak === 1 ? "day" : "days"} on the lane</span>
         </div>
       </section>
 
@@ -469,7 +474,7 @@ function WelcomeScreen({
   const submitTransfer = () => {
     const imported = importTransferCode(codeInput);
     if (!imported) {
-      setError("That transfer code did not look right. Double-check the full LL5: code.");
+      setError("That transfer code did not look right. Double-check the full transfer code.");
       return;
     }
     setError("");
@@ -541,6 +546,14 @@ function WelcomeScreen({
             <h2 className="head text-xl">
               {mode === "create" ? "Create Your Family Account" : "Start on This Device"}
             </h2>
+            <div className="-mt-2 flex items-center gap-2">
+              <SpeakButton
+                text={mode === "create" ? SETUP_ACCOUNT_LINE : SETUP_DEVICE_LINE}
+                label="Hear how to start"
+                small
+              />
+              <span className="text-xs font-extrabold text-soft">Hear how to start</span>
+            </div>
 
             {mode === "create" && (
               <div className="space-y-3 rounded-2xl bg-sand p-3.5">
@@ -677,7 +690,7 @@ function WelcomeScreen({
 
             <div>
               <label htmlFor="transfer-code-input" className="block text-xs font-extrabold text-soft">
-                Paste a Family Transfer Code (starts with LL5:)
+                Paste a Family Transfer Code
               </label>
               <textarea
                 id="transfer-code-input"
@@ -711,23 +724,32 @@ function LessonPlayer({
   child,
   onBack,
   onComplete,
+  replayStart = false,
 }: {
   lesson: Lesson;
   child: ChildProfile;
   onBack: () => void;
   onComplete: (stars: number, xp: number) => void;
+  replayStart?: boolean;
 }) {
   const [phase, setPhase] = useState<"teach" | "quiz" | "done">("teach");
+  // Practice Again starts on a different question: the order turns by one or more places.
+  const [rotation, setRotation] = useState(() =>
+    replayStart && lesson.questions.length > 1 ? 1 + Math.floor(Math.random() * (lesson.questions.length - 1)) : 0,
+  );
   const [qIdx, setQIdx] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [solved, setSolved] = useState(false);
   const [wrongCount, setWrongCount] = useState(0);
   const [firstTryRight, setFirstTryRight] = useState(0);
   const [triedWrongOnCurrent, setTriedWrongOnCurrent] = useState(false);
+  const [missesNow, setMissesNow] = useState(0);
+  const [questionXp, setQuestionXp] = useState(0);
+  const nQ = lesson.questions.length;
   const [cheer, setCheer] = useState("");
   const [seed, setSeed] = useState(() => Date.now() % 1_000_000);
 
-  const q = lesson.questions[qIdx];
+  const q = lesson.questions[(qIdx + rotation) % nQ];
   const order = useMemo(() => choiceOrder(q, seed), [q, seed]);
   // Kindergarten to 2nd grade: each question is read aloud by itself. Older grades tap the speaker.
   const readsAloud = lesson.grade === "K" || lesson.grade === "1" || lesson.grade === "2";
@@ -739,34 +761,39 @@ function LessonPlayer({
     if (idx === q.answer) {
       setSolved(true);
       if (!triedWrongOnCurrent) setFirstTryRight((n) => n + 1);
+      setQuestionXp((x) => x + xpForQuestion(missesNow));
       playChime(qIdx + 1);
-      const nextCheer = pickCheer(cheer);
+      let nextCheer: string;
+      if (missesNow === 0) nextCheer = pickCheer(cheer);
+      else if (missesNow < 3) nextCheer = HINT_PRAISE.find((h) => h !== cheer) ?? HINT_PRAISE[0];
+      else nextCheer = WORKED_PRAISE;
       setCheer(nextCheer);
       void say(nextCheer);
     } else {
+      const misses = missesNow + 1;
+      setMissesNow(misses);
       setTriedWrongOnCurrent(true);
       setWrongCount((w) => w + 1);
       playMiss();
-      const hint = hintSay(q);
-      void sayAll(hint ? [TRY_AGAIN, hint] : [TRY_AGAIN]);
+      void sayAll(hintSpeech(q, misses));
     }
   };
 
   const handleContinue = () => {
     playPop();
     stopVoice();
-    if (qIdx + 1 < lesson.questions.length) {
+    if (qIdx + 1 < nQ) {
       setQIdx((i) => i + 1);
       setPicked(null);
       setSolved(false);
       setTriedWrongOnCurrent(false);
+      setMissesNow(0);
     } else {
-      const ratio = firstTryRight / lesson.questions.length;
-      const earnedStars = ratio >= 0.8 ? 3 : ratio >= 0.5 ? 2 : 1;
-      const xpEarned = 30 + earnedStars * 10;
+      const earnedStars = starsForFirstTry(firstTryRight, nQ);
+      const xpEarned = questionXp + LESSON_BONUS;
       onComplete(earnedStars, xpEarned);
       playFanfare();
-      void say(LESSON_DONE);
+      void say(RESULT_LINES[earnedStars].message);
       setPhase("done");
     }
   };
@@ -774,7 +801,8 @@ function LessonPlayer({
   const replay = () => {
     playPop();
     stopVoice();
-    setSeed((s) => s + 1);
+    setSeed((v) => v + 1);
+    if (nQ > 1) setRotation((r) => (r + 1 + Math.floor(Math.random() * (nQ - 1))) % nQ);
     setPhase("teach");
     setQIdx(0);
     setPicked(null);
@@ -782,10 +810,13 @@ function LessonPlayer({
     setWrongCount(0);
     setFirstTryRight(0);
     setTriedWrongOnCurrent(false);
+    setMissesNow(0);
+    setQuestionXp(0);
   };
 
-  const ratio = firstTryRight / lesson.questions.length;
-  const finalStars = ratio >= 0.8 ? 3 : ratio >= 0.5 ? 2 : 1;
+  const finalStars = starsForFirstTry(firstTryRight, nQ);
+  const totalXp = questionXp + LESSON_BONUS;
+  const help = hintForMiss(q ?? lesson.questions[0], missesNow);
 
   return (
     <main className="safe-bottom mx-auto min-h-dvh w-full max-w-2xl px-4 pt-4">
@@ -809,10 +840,10 @@ function LessonPlayer({
           style={{
             width:
               phase === "teach"
-                ? "12%"
+                ? "0%"
                 : phase === "done"
                   ? "100%"
-                  : `${Math.round(((qIdx + (solved ? 1 : 0)) / lesson.questions.length) * 100)}%`,
+                  : `${Math.round(((qIdx + (solved ? 1 : 0)) / nQ) * 100)}%`,
           }}
         />
       </div>
@@ -848,7 +879,7 @@ function LessonPlayer({
             }}
             className="mt-5 w-full min-h-14 rounded-2xl bg-marigold px-5 text-lg font-extrabold text-ink shadow-[0_4px_0_#D68224] active:translate-y-0.5"
           >
-            Start Practice ({lesson.questions.length} Questions) →
+            Start Practice ({nQ} Questions) →
           </button>
         </section>
       )}
@@ -869,7 +900,16 @@ function LessonPlayer({
             <h2 className="head min-w-0 flex-1 text-xl leading-snug text-ink sm:text-2xl">{q.prompt}</h2>
           </div>
 
-          {q.visual ? <div className="mt-4"><VisualView visual={q.visual} /></div> : null}
+          {q.visual ? (
+            <div
+              className={cn(
+                "mt-4 rounded-3xl transition",
+                !solved && missesNow === 2 && "ring-4 ring-marigold ring-offset-2 ring-offset-page",
+              )}
+            >
+              <VisualView visual={q.visual} />
+            </div>
+          ) : null}
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2">
             {order.map((idx) => {
@@ -877,12 +917,14 @@ function LessonPlayer({
               const isPicked = picked === idx;
               const isCorrect = solved && idx === q.answer;
               const isWrongPick = !solved && isPicked && idx !== q.answer;
+              const pictureOnly = Boolean(ch.emoji && ch.text.trim() === ch.emoji.trim());
               return (
                 <button
                   key={idx}
                   type="button"
                   disabled={solved}
                   onClick={() => handleChoice(idx)}
+                  aria-label={pictureOnly ? (ch.say ?? "Picture choice") : undefined}
                   className={cn(
                     "flex min-h-14 items-center justify-center gap-2 rounded-2xl border-2 px-4 py-3 text-base font-extrabold transition active:scale-[0.98]",
                     isCorrect
@@ -892,17 +934,28 @@ function LessonPlayer({
                         : "border-hair bg-white text-ink hover:border-edge hover:bg-sand",
                   )}
                 >
-                  {ch.emoji ? <span className="text-xl">{ch.emoji}</span> : null}
-                  <span>{ch.text}</span>
+                  {ch.emoji ? (
+                    <span aria-hidden={pictureOnly ? true : undefined} className={pictureOnly ? "text-5xl leading-none sm:text-6xl" : "text-xl"}>
+                      {ch.emoji}
+                    </span>
+                  ) : null}
+                  {pictureOnly ? null : <span>{ch.text}</span>}
                 </button>
               );
             })}
           </div>
 
-          {!solved && picked !== null && picked !== q.answer ? (
-            <div className="mt-4 rounded-2xl border-2 border-edge bg-yellow p-3.5 text-sm font-bold text-ink">
-              <span className="font-extrabold text-head">Hint: </span>
-              {q.hint}
+          {!solved && missesNow > 0 && picked !== null && picked !== q.answer ? (
+            <div
+              key={missesNow}
+              data-hint-step={help.step}
+              className={cn(
+                "story-in mt-4 rounded-2xl border-2 p-3.5 text-sm font-bold text-ink",
+                help.step === 3 ? "border-good bg-mint" : "border-edge bg-yellow",
+              )}
+            >
+              <span className="font-extrabold text-head">{help.label}: </span>
+              {help.text}
             </div>
           ) : null}
 
@@ -917,7 +970,7 @@ function LessonPlayer({
                 onClick={handleContinue}
                 className="w-full min-h-12 rounded-2xl bg-marigold px-5 text-base font-extrabold text-ink shadow-[0_4px_0_#D68224] active:translate-y-0.5"
               >
-                {qIdx + 1 < lesson.questions.length ? "Continue →" : "Finish Lesson ✨"}
+                {qIdx + 1 < nQ ? "Continue →" : "Finish Lesson ✨"}
               </button>
             </div>
           ) : null}
@@ -925,14 +978,12 @@ function LessonPlayer({
       )}
 
       {phase === "done" && (
-        <section className="card story-in mt-4 p-6 text-center">
+        <section className="card story-in mt-4 p-6 text-center" data-stars={finalStars}>
           <Mascot className="mx-auto h-24 w-20 bob" />
-          <h2 className="head mt-2 text-3xl">Lantern Lit!</h2>
-          <p className="mt-1 text-base font-bold text-soft">
-            Awesome job on {lesson.title}, {child.name}!
-          </p>
+          <h2 className="head mt-2 text-3xl">{RESULT_LINES[finalStars].title}</h2>
+          <p className="mt-1 text-base font-bold text-soft">{RESULT_LINES[finalStars].message}</p>
 
-          <div className="mt-4 flex justify-center gap-2">
+          <div className="mt-4 flex justify-center gap-2" aria-label={finalStars + " of 3 stars"}>
             {[1, 2, 3].map((n) => (
               <Star
                 key={n}
@@ -942,24 +993,61 @@ function LessonPlayer({
           </div>
 
           <p className="mt-2 text-sm font-extrabold text-soft">
-            +{30 + finalStars * 10} XP earned • {wrongCount === 0 ? "Perfect accuracy!" : "Great persistence!"}
+            {firstTryRight} of {nQ} right on the first try
+          </p>
+          <p className="mt-1 text-sm font-extrabold text-soft">
+            +{totalXp} XP earned{wrongCount === 0 ? " • Perfect first try!" : ""}
           </p>
 
           <div className="mt-5 flex flex-wrap justify-center gap-3">
-            <button
-              type="button"
-              onClick={onBack}
-              className="min-h-12 rounded-2xl bg-marigold px-6 text-base font-extrabold text-ink shadow-[0_4px_0_#D68224]"
-            >
-              Back to Lessons
-            </button>
-            <button
-              type="button"
-              onClick={replay}
-              className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl border-2 border-hair bg-white px-5 text-base font-extrabold text-ink"
-            >
-              <RotateCcw className="h-4 w-4" /> Practice Again
-            </button>
+            {finalStars === 3 ? (
+              <>
+                <button type="button" onClick={onBack} className="min-h-12 rounded-2xl bg-marigold px-6 text-base font-extrabold text-ink shadow-[0_4px_0_#D68224]">
+                  Back to Lessons
+                </button>
+                <button
+                  type="button"
+                  onClick={replay}
+                  className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl border-2 border-hair bg-white px-5 text-base font-extrabold text-ink"
+                >
+                  <RotateCcw className="h-4 w-4" /> Practice Again
+                </button>
+              </>
+            ) : finalStars === 2 ? (
+              <>
+                <button
+                  type="button"
+                  onClick={replay}
+                  className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl bg-marigold px-6 text-base font-extrabold text-ink shadow-[0_4px_0_#D68224]"
+                >
+                  <RotateCcw className="h-4 w-4" /> Practice Again
+                </button>
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="min-h-12 rounded-2xl border-2 border-hair bg-white px-5 text-base font-extrabold text-ink"
+                >
+                  Back to Lessons
+                </button>
+              </>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={replay}
+                  className="inline-flex min-h-12 items-center gap-1.5 rounded-2xl bg-marigold px-6 text-base font-extrabold text-ink shadow-[0_4px_0_#D68224]"
+                >
+                  <BookOpen className="h-4 w-4" /> Learn It Again
+                </button>
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="min-h-12 rounded-2xl border-2 border-hair bg-white px-5 text-base font-extrabold text-ink"
+                >
+                  Back to Lessons
+                </button>
+              </>
+            )}
           </div>
         </section>
       )}

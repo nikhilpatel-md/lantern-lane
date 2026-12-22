@@ -142,3 +142,9 @@ button, a {
     animation: none !important;
   }
 }
+
+/* The Netlify free-plan badge covers content and leads kids away from the app. */
+#nl-badge-frame,
+iframe[id^="nl-badge"] {
+  display: none !important;
+}

@@ -12,11 +12,12 @@ import {
   type FireflyRound,
   type MathRound,
 } from "@/content/games";
-import { GAME_WIN, pickCheer } from "@/content/lantern";
+import { GAME_WIN, TRY_AGAIN, pickCheer } from "@/content/lantern";
+import { xpForQuestion } from "@/lib/rewards";
 import { GRADES, type ChildProfile, type GameId, type GradeId } from "@/lib/accounts";
 import { cn } from "@/lib/cn";
 import { playChime, playFanfare, playFlip, playMiss, playPop, playRocket } from "@/lib/sfx";
-import { say } from "@/lib/speech";
+import { say, sayAll } from "@/lib/speech";
 
 interface GamesArcadeProps {
   child: ChildProfile;
@@ -53,19 +54,19 @@ export function GamesArcade({ child, onFinishGame }: GamesArcadeProps) {
         </div>
 
         {activeGame === "lantern-float" && (
-          <LanternFloatGame grade={grade} onDone={(score) => onFinishGame("lantern-float", score, Math.max(20, score))} onExit={() => setActiveGame(null)} />
+          <LanternFloatGame grade={grade} onDone={(score, xp) => onFinishGame("lantern-float", score, xp)} onExit={() => setActiveGame(null)} />
         )}
         {activeGame === "firefly-catch" && (
-          <FireflyCatchGame grade={grade} onDone={(score) => onFinishGame("firefly-catch", score, Math.max(20, score))} onExit={() => setActiveGame(null)} />
+          <FireflyCatchGame grade={grade} onDone={(score, xp) => onFinishGame("firefly-catch", score, xp)} onExit={() => setActiveGame(null)} />
         )}
         {activeGame === "bridge-builder" && (
-          <BridgeBuilderGame grade={grade} onDone={(score) => onFinishGame("bridge-builder", score, Math.max(20, score))} onExit={() => setActiveGame(null)} />
+          <BridgeBuilderGame grade={grade} onDone={(score, xp) => onFinishGame("bridge-builder", score, xp)} onExit={() => setActiveGame(null)} />
         )}
         {activeGame === "math-rocket" && (
-          <MathRocketGame grade={grade} onDone={(score) => onFinishGame("math-rocket", score, Math.max(25, score))} onExit={() => setActiveGame(null)} />
+          <MathRocketGame grade={grade} onDone={(score, xp) => onFinishGame("math-rocket", score, xp)} onExit={() => setActiveGame(null)} />
         )}
         {activeGame === "memory-lanterns" && (
-          <MemoryLanternsGame grade={grade} onDone={(score) => onFinishGame("memory-lanterns", score, Math.max(25, score))} onExit={() => setActiveGame(null)} />
+          <MemoryLanternsGame grade={grade} onDone={(score, xp) => onFinishGame("memory-lanterns", score, xp)} onExit={() => setActiveGame(null)} />
         )}
       </div>
     );
@@ -189,7 +190,7 @@ function GameWinCard({
 }
 
 /* ==================== 1. LANTERN FLOAT (Math) ==================== */
-function LanternFloatGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s: number) => void; onExit: () => void }) {
+function LanternFloatGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s: number, xp: number) => void; onExit: () => void }) {
   const [roundNum, setRoundNum] = useState(1);
   const [round, setRound] = useState<MathRound>(() => generateMathRound(grade));
   const [score, setScore] = useState(0);
@@ -197,6 +198,8 @@ function LanternFloatGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (
   const [status, setStatus] = useState<"playing" | "correct" | "wrong" | "done">("playing");
   const [lastCheer, setLastCheer] = useState("");
   const [sparkIdx, setSparkIdx] = useState<number | null>(null);
+  const [misses, setMisses] = useState(0);
+  const [xp, setXp] = useState(0);
 
   const reset = useCallback(() => {
     setRoundNum(1);
@@ -205,6 +208,8 @@ function LanternFloatGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (
     setCombo(0);
     setStatus("playing");
     setSparkIdx(null);
+    setMisses(0);
+    setXp(0);
   }, [grade]);
 
   const handleTap = (idx: number) => {
@@ -217,6 +222,9 @@ function LanternFloatGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (
       setScore(nextScore);
       setSparkIdx(idx);
       setStatus("correct");
+      const nextXp = xp + xpForQuestion(misses);
+      setXp(nextXp);
+      setMisses(0);
       playChime(nextCombo);
       const cheer = pickCheer(lastCheer);
       setLastCheer(cheer);
@@ -225,12 +233,13 @@ function LanternFloatGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (
         setTimeout(() => {
           playFanfare();
           void say(GAME_WIN);
-          onDone(nextScore);
+          onDone(nextScore, nextXp);
           setStatus("done");
         }, 700);
       }
     } else {
       setCombo(0);
+      setMisses((m) => m + 1);
       setStatus("wrong");
       playMiss();
       setTimeout(() => setStatus("playing"), 550);
@@ -242,6 +251,7 @@ function LanternFloatGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (
     setRoundNum((r) => r + 1);
     setRound(generateMathRound(grade));
     setSparkIdx(null);
+    setMisses(0);
     setStatus("playing");
   };
 
@@ -319,13 +329,15 @@ function LanternFloatGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (
 }
 
 /* ==================== 2. FIREFLY WORD CATCH (Reading) ==================== */
-function FireflyCatchGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s: number) => void; onExit: () => void }) {
+function FireflyCatchGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s: number, xp: number) => void; onExit: () => void }) {
   const [roundNum, setRoundNum] = useState(1);
   const [round, setRound] = useState<FireflyRound>(() => generateFireflyRound(grade));
   const [score, setScore] = useState(0);
   const [caughtIdx, setCaughtIdx] = useState<number | null>(null);
   const [status, setStatus] = useState<"playing" | "correct" | "wrong" | "done">("playing");
   const [lastCheer, setLastCheer] = useState("");
+  const [misses, setMisses] = useState(0);
+  const [xp, setXp] = useState(0);
 
   const reset = useCallback(() => {
     setRoundNum(1);
@@ -333,6 +345,8 @@ function FireflyCatchGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (
     setScore(0);
     setCaughtIdx(null);
     setStatus("playing");
+    setMisses(0);
+    setXp(0);
   }, [grade]);
 
   const handleCatch = (idx: number) => {
@@ -342,6 +356,9 @@ function FireflyCatchGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (
       setScore(nextScore);
       setCaughtIdx(idx);
       setStatus("correct");
+      const nextXp = xp + xpForQuestion(misses);
+      setXp(nextXp);
+      setMisses(0);
       playChime(roundNum);
       const cheer = pickCheer(lastCheer);
       setLastCheer(cheer);
@@ -350,11 +367,12 @@ function FireflyCatchGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (
         setTimeout(() => {
           playFanfare();
           void say(GAME_WIN);
-          onDone(nextScore);
+          onDone(nextScore, nextXp);
           setStatus("done");
         }, 700);
       }
     } else {
+      setMisses((m) => m + 1);
       setStatus("wrong");
       playMiss();
       setTimeout(() => setStatus("playing"), 550);
@@ -434,18 +452,22 @@ function FireflyCatchGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (
 }
 
 /* ==================== 3. BRIDGE BUILDER (Logic) ==================== */
-function BridgeBuilderGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s: number) => void; onExit: () => void }) {
+function BridgeBuilderGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s: number, xp: number) => void; onExit: () => void }) {
   const [step, setStep] = useState(0); // 0..TOTAL_ROUNDS
   const [round, setRound] = useState<BridgeRound>(() => generateBridgeRound(grade));
   const [score, setScore] = useState(0);
   const [status, setStatus] = useState<"playing" | "correct" | "wrong" | "done">("playing");
   const [lastCheer, setLastCheer] = useState("");
+  const [misses, setMisses] = useState(0);
+  const [xp, setXp] = useState(0);
 
   const reset = useCallback(() => {
     setStep(0);
     setRound(generateBridgeRound(grade));
     setScore(0);
     setStatus("playing");
+    setMisses(0);
+    setXp(0);
   }, [grade]);
 
   const handlePick = (idx: number) => {
@@ -456,6 +478,9 @@ function BridgeBuilderGame({ grade, onDone, onExit }: { grade: GradeId; onDone: 
       setStep(nextStep);
       setScore(nextScore);
       setStatus("correct");
+      const nextXp = xp + xpForQuestion(misses);
+      setXp(nextXp);
+      setMisses(0);
       playChime(nextStep);
       const cheer = pickCheer(lastCheer);
       setLastCheer(cheer);
@@ -464,11 +489,12 @@ function BridgeBuilderGame({ grade, onDone, onExit }: { grade: GradeId; onDone: 
         setTimeout(() => {
           playFanfare();
           void say(GAME_WIN);
-          onDone(nextScore);
+          onDone(nextScore, nextXp);
           setStatus("done");
         }, 700);
       }
     } else {
+      setMisses((m) => m + 1);
       setStatus("wrong");
       playMiss();
       setTimeout(() => setStatus("playing"), 550);
@@ -566,13 +592,16 @@ function BridgeBuilderGame({ grade, onDone, onExit }: { grade: GradeId; onDone: 
 }
 
 /* ==================== 4. MATH ROCKET (Math Fluency) ==================== */
-function MathRocketGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s: number) => void; onExit: () => void }) {
+function MathRocketGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s: number, xp: number) => void; onExit: () => void }) {
   const [fuel, setFuel] = useState(0); // 0, 20, 40, 60, 80, 100
   const [round, setRound] = useState<MathRound>(() => generateMathRound(grade));
   const [score, setScore] = useState(0);
   const [launched, setLaunched] = useState(false);
   const [done, setDone] = useState(false);
   const [wrong, setWrong] = useState(false);
+  const [misses, setMisses] = useState(0);
+  const [xp, setXp] = useState(0);
+  const [showHint, setShowHint] = useState(false);
 
   const reset = useCallback(() => {
     setFuel(0);
@@ -581,6 +610,9 @@ function MathRocketGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s:
     setLaunched(false);
     setDone(false);
     setWrong(false);
+    setMisses(0);
+    setXp(0);
+    setShowHint(false);
   }, [grade]);
 
   const handleAnswer = (idx: number) => {
@@ -590,12 +622,16 @@ function MathRocketGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s:
       const nextScore = score + 25;
       setFuel(nextFuel);
       setScore(nextScore);
+      const nextXp = xp + xpForQuestion(misses);
+      setXp(nextXp);
+      setMisses(0);
+      setShowHint(false);
       if (nextFuel >= 100) {
         setLaunched(true);
         playRocket();
         void say(GAME_WIN);
         setTimeout(() => {
-          onDone(nextScore + 25);
+          onDone(nextScore + 25, nextXp);
           setDone(true);
         }, 1250);
       } else {
@@ -604,7 +640,10 @@ function MathRocketGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s:
       }
     } else {
       setWrong(true);
+      setMisses((m) => m + 1);
+      setShowHint(true);
       playMiss();
+      void sayAll([TRY_AGAIN, round.hint]);
       setTimeout(() => setWrong(false), 450);
     }
   };
@@ -648,6 +687,13 @@ function MathRocketGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s:
         </div>
       </div>
 
+      {showHint ? (
+        <div className="story-in mt-4 rounded-2xl border-2 border-amber-300/70 bg-amber-100 px-4 py-3 text-sm font-bold text-slate-900" data-rocket-hint>
+          <span className="font-extrabold">💡 Hint: </span>
+          {round.hint}
+        </div>
+      ) : null}
+
       <div className={cn("mt-4 grid grid-cols-2 gap-3", wrong && "shake")}>
         {round.choices.map((ch, i) => (
           <button
@@ -685,7 +731,7 @@ function buildDeck(grade: GradeId): MemCard[] {
   return cards;
 }
 
-function MemoryLanternsGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s: number) => void; onExit: () => void }) {
+function MemoryLanternsGame({ grade, onDone, onExit }: { grade: GradeId; onDone: (s: number, xp: number) => void; onExit: () => void }) {
   const [deck, setDeck] = useState<MemCard[]>(() => buildDeck(grade));
   const [flipped, setFlipped] = useState<string[]>([]);
   const [matched, setMatched] = useState<string[]>([]);
@@ -723,10 +769,11 @@ function MemoryLanternsGame({ grade, onDone, onExit }: { grade: GradeId; onDone:
         playChime(nextMatched.length);
         if (nextMatched.length === totalPairs) {
           const finalScore = Math.max(60, 160 - nextMoves * 8);
+          const finalXp = Math.max(8, 10 * totalPairs - 2 * Math.max(0, nextMoves - totalPairs));
           setTimeout(() => {
             playFanfare();
             void say(GAME_WIN);
-            onDone(finalScore);
+            onDone(finalScore, finalXp);
             setDone(true);
           }, 550);
         }
@@ -787,7 +834,7 @@ function MemoryLanternsGame({ grade, onDone, onExit }: { grade: GradeId; onDone:
                     isDone ? "border-emerald-300 bg-emerald-100 text-emerald-950" : "border-amber-200 bg-page text-ink",
                   )}
                 >
-                  {card.label}
+                  {isOpen ? card.label : null}
                 </div>
               </div>
             </button>

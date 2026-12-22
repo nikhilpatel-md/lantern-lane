@@ -60,7 +60,24 @@ export interface MathRound {
   prompt: string;
   choices: string[];
   answerIndex: number;
+  /** A short strategy hint shown (and spoken) after a wrong answer. */
+  hint: string;
 }
+
+export const MATH_HINT = {
+  add: "Start at the bigger number and count on.",
+  addBig: "Add the ones first, then add the tens.",
+  sub: "Count back, or count up from the smaller number.",
+  subBig: "Subtract the ones first, then subtract the tens.",
+  mult: "Think of equal groups, and skip count by one of the numbers.",
+  div: "Think: what number times the divisor equals the total?",
+  decimal: "Line up the decimal points, then add the tenths.",
+  order: "Multiply before you add.",
+  parens: "Do the part inside the parentheses first.",
+  percent: "10 percent is one tenth. 50 percent is one half. 25 percent is one fourth.",
+} as const;
+
+export const MATH_GAME_HINTS: string[] = Object.values(MATH_HINT);
 
 export interface FireflyRound {
   prompt: string;
@@ -116,12 +133,12 @@ export function generateMathRound(grade: GradeId): MathRound {
       const a = randInt(1, 5);
       const b = randInt(1, 5);
       const { choices, answerIndex } = makeNumericChoices(a + b, 3, 1);
-      return { prompt: `${a} + ${b} = ?`, choices, answerIndex };
+      return { prompt: `${a} + ${b} = ?`, choices, answerIndex, hint: MATH_HINT.add, };
     }
     const a = randInt(4, 10);
     const b = randInt(1, a - 1);
     const { choices, answerIndex } = makeNumericChoices(a - b, 3, 0);
-    return { prompt: `${a} − ${b} = ?`, choices, answerIndex };
+    return { prompt: `${a} − ${b} = ?`, choices, answerIndex, hint: MATH_HINT.sub, };
   }
 
   if (grade === "1") {
@@ -130,12 +147,12 @@ export function generateMathRound(grade: GradeId): MathRound {
       const a = randInt(4, 12);
       const b = randInt(3, 8);
       const { choices, answerIndex } = makeNumericChoices(a + b, 4, 2);
-      return { prompt: `${a} + ${b} = ?`, choices, answerIndex };
+      return { prompt: `${a} + ${b} = ?`, choices, answerIndex, hint: MATH_HINT.add, };
     }
     const a = randInt(11, 20);
     const b = randInt(3, 9);
     const { choices, answerIndex } = makeNumericChoices(a - b, 4, 1);
-    return { prompt: `${a} − ${b} = ?`, choices, answerIndex };
+    return { prompt: `${a} − ${b} = ?`, choices, answerIndex, hint: MATH_HINT.sub, };
   }
 
   if (grade === "2") {
@@ -144,12 +161,12 @@ export function generateMathRound(grade: GradeId): MathRound {
       const a = randInt(18, 55);
       const b = randInt(12, 39);
       const { choices, answerIndex } = makeNumericChoices(a + b, 8, 10);
-      return { prompt: `${a} + ${b} = ?`, choices, answerIndex };
+      return { prompt: `${a} + ${b} = ?`, choices, answerIndex, hint: MATH_HINT.addBig, };
     }
     const a = randInt(42, 95);
     const b = randInt(14, 38);
     const { choices, answerIndex } = makeNumericChoices(a - b, 8, 2);
-    return { prompt: `${a} − ${b} = ?`, choices, answerIndex };
+    return { prompt: `${a} − ${b} = ?`, choices, answerIndex, hint: MATH_HINT.subBig, };
   }
 
   if (grade === "3") {
@@ -158,12 +175,12 @@ export function generateMathRound(grade: GradeId): MathRound {
       const a = randInt(3, 9);
       const b = randInt(3, 9);
       const { choices, answerIndex } = makeNumericChoices(a * b, 9, 6);
-      return { prompt: `${a} × ${b} = ?`, choices, answerIndex };
+      return { prompt: `${a} × ${b} = ?`, choices, answerIndex, hint: MATH_HINT.mult, };
     }
     const b = randInt(3, 9);
     const ans = randInt(3, 9);
     const { choices, answerIndex } = makeNumericChoices(ans, 3, 2);
-    return { prompt: `${b * ans} ÷ ${b} = ?`, choices, answerIndex };
+    return { prompt: `${b * ans} ÷ ${b} = ?`, choices, answerIndex, hint: MATH_HINT.div, };
   }
 
   if (grade === "4") {
@@ -172,13 +189,13 @@ export function generateMathRound(grade: GradeId): MathRound {
       const a = randInt(12, 25);
       const b = randInt(3, 8);
       const { choices, answerIndex } = makeNumericChoices(a * b, 12, 20);
-      return { prompt: `${a} × ${b} = ?`, choices, answerIndex };
+      return { prompt: `${a} × ${b} = ?`, choices, answerIndex, hint: MATH_HINT.mult, };
     }
     if (mode === 1) {
       const b = randInt(4, 9);
       const ans = randInt(11, 19);
       const { choices, answerIndex } = makeNumericChoices(ans, 5, 5);
-      return { prompt: `${b * ans} ÷ ${b} = ?`, choices, answerIndex };
+      return { prompt: `${b * ans} ÷ ${b} = ?`, choices, answerIndex, hint: MATH_HINT.div, };
     }
     const a = randInt(11, 35);
     const b = randInt(11, 25);
@@ -186,7 +203,7 @@ export function generateMathRound(grade: GradeId): MathRound {
     const wrong = [sum + 0.2, sum - 0.2, sum + 0.5].map((x) => x.toFixed(1));
     const ans = sum.toFixed(1);
     const choices = shuffleArr([ans, ...wrong]);
-    return { prompt: `${(a / 10).toFixed(1)} + ${(b / 10).toFixed(1)} = ?`, choices, answerIndex: choices.indexOf(ans) };
+    return { prompt: `${(a / 10).toFixed(1)} + ${(b / 10).toFixed(1)} = ?`, choices, answerIndex: choices.indexOf(ans), hint: MATH_HINT.decimal, };
   }
 
   // Grade 5: PEMDAS, squares, and mental percentages
@@ -197,7 +214,7 @@ export function generateMathRound(grade: GradeId): MathRound {
     const c = randInt(2, 6);
     const ans = a + b * c;
     const { choices, answerIndex } = makeNumericChoices(ans, 8, 5);
-    return { prompt: `${a} + ${b} × ${c} = ?`, choices, answerIndex };
+    return { prompt: `${a} + ${b} × ${c} = ?`, choices, answerIndex, hint: MATH_HINT.order, };
   }
   if (mode === 1) {
     const a = randInt(4, 9);
@@ -205,13 +222,13 @@ export function generateMathRound(grade: GradeId): MathRound {
     const c = randInt(3, 7);
     const ans = (a + b) * c;
     const { choices, answerIndex } = makeNumericChoices(ans, 10, 10);
-    return { prompt: `(${a} + ${b}) × ${c} = ?`, choices, answerIndex };
+    return { prompt: `(${a} + ${b}) × ${c} = ?`, choices, answerIndex, hint: MATH_HINT.parens, };
   }
   const base = randInt(4, 12) * 10;
   const pct = [10, 20, 25, 50][randInt(0, 3)];
   const ans = (base * pct) / 100;
   const { choices, answerIndex } = makeNumericChoices(ans, 6, 2);
-  return { prompt: `${pct}% of ${base} = ?`, choices, answerIndex };
+  return { prompt: `${pct}% of ${base} = ?`, choices, answerIndex, hint: MATH_HINT.percent, };
 }
 
 const FIREFLY_BANKS: Record<GradeId, { prompt: string; correct: string; distractors: string[] }[]> = {
