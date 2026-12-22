@@ -1,8 +1,9 @@
 /**
- * Universal child accounts & progress store for Lantern Lane v5.
+ * Universal child accounts & progress store for Lantern Lane v5/v6.
  * Stored cleanly in localStorage with portable Backup / Transfer Codes
  * so families can move progress across devices at $0 without a server.
  */
+import { SHOP_ITEMS, type ShopSlot } from "@/content/street";
 
 export type GradeId = "K" | "1" | "2" | "3" | "4" | "5";
 
@@ -17,7 +18,21 @@ export const GRADES: { id: GradeId; label: string; short: string; ages: string }
 
 export const AVATARS = ["🦊", "🦉", "🐢", "🐼", "🦁", "🦋", "🚀", "🌟", "🎨", "🧭", "🐘", "🦚"] as const;
 
-export type GameId = "lantern-float" | "firefly-catch" | "bridge-builder" | "math-rocket" | "memory-lanterns";
+export type GameId =
+  | "rotli-kitchen"
+  | "lantern-float"
+  | "firefly-catch"
+  | "bridge-builder"
+  | "math-rocket"
+  | "memory-lanterns";
+
+export interface EquippedItems {
+  wearable?: string;
+  paint?: string;
+  garden?: string;
+  pet?: string;
+  lights?: string;
+}
 
 export interface ChildProfile {
   id: string;
@@ -32,6 +47,10 @@ export interface ChildProfile {
   lessonStars: Record<string, number>;
   /** Map of gameId -> best score */
   gameBest: Partial<Record<GameId, number>>;
+  /** Optional Star Shop items owned (v6; undefined on v5.2 profiles). */
+  ownedItems?: string[];
+  /** Optional equipped street/buddy choices (v6; undefined on v5.2 profiles). */
+  equipped?: EquippedItems;
   createdAt: string;
 }
 
@@ -103,6 +122,8 @@ export function createChildProfile(input: { name: string; grade: GradeId; avatar
     lastActiveDay: null,
     lessonStars: {},
     gameBest: {},
+    ownedItems: [],
+    equipped: {},
     createdAt: new Date().toISOString(),
   };
 }
@@ -211,6 +232,50 @@ export function totalStars(child: ChildProfile): number {
   return Object.values(child.lessonStars).reduce((sum, s) => sum + s, 0);
 }
 
+const ITEM_COST_MAP = new Map(SHOP_ITEMS.map((i) => [i.id, i.cost]));
+
+export function spentStars(child: ChildProfile): number {
+  return (child.ownedItems ?? []).reduce((sum, id) => sum + (ITEM_COST_MAP.get(id) ?? 0), 0);
+}
+
+export function availableStars(child: ChildProfile): number {
+  return Math.max(0, totalStars(child) - spentStars(child));
+}
+
+export function buyShopItem(state: LanternState, childId: string, itemId: string): LanternState {
+  const item = SHOP_ITEMS.find((i) => i.id === itemId);
+  if (!item) return state;
+  return {
+    ...state,
+    children: state.children.map((c) => {
+      if (c.id !== childId) return c;
+      const owned = c.ownedItems ?? [];
+      if (owned.includes(item.id)) return c;
+      if (availableStars(c) < item.cost) return c;
+      return {
+        ...c,
+        ownedItems: [...owned, item.id],
+        equipped: { ...(c.equipped ?? {}), [item.slot]: item.id },
+      };
+    }),
+  };
+}
+
+export function equipShopItem(state: LanternState, childId: string, slot: ShopSlot, itemId: string | undefined): LanternState {
+  return {
+    ...state,
+    children: state.children.map((c) => {
+      if (c.id !== childId) return c;
+      const owned = c.ownedItems ?? [];
+      if (itemId && !owned.includes(itemId)) return c;
+      const nextEq: EquippedItems = { ...(c.equipped ?? {}) };
+      if (itemId) nextEq[slot] = itemId;
+      else delete nextEq[slot];
+      return { ...c, equipped: nextEq };
+    }),
+  };
+}
+
 export function verifyPin(account: FamilyAccount | null, pin: string): boolean {
   if (!account?.pinHash) return true;
   return simpleHash(pin.trim()) === account.pinHash;
@@ -276,6 +341,8 @@ export function importTransferCode(code: string): LanternState | null {
       lastActiveDay: typeof c.lastActiveDay === "string" ? c.lastActiveDay : null,
       lessonStars: c.lessonStars && typeof c.lessonStars === "object" ? c.lessonStars : {},
       gameBest: c.gameBest && typeof c.gameBest === "object" ? c.gameBest : {},
+      ownedItems: Array.isArray(c.ownedItems) ? c.ownedItems.filter((x): x is string => typeof x === "string") : [],
+      equipped: c.equipped && typeof c.equipped === "object" ? c.equipped : {},
       createdAt: typeof c.createdAt === "string" ? c.createdAt : new Date().toISOString(),
     }));
     const activeChildId = children.some((c) => c.id === parsed.activeChildId)

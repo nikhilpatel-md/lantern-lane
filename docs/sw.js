@@ -1,4 +1,4 @@
-const CACHE = "lantern-shell-v5.2-honest";
+const CACHE = "lantern-shell-v6-street";
 const BASE = new URL("./", self.location.href).pathname;
 const SHELL = [BASE, BASE + "manifest.webmanifest"];
 

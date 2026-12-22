@@ -12,6 +12,7 @@ import {
   RotateCcw,
   Sparkles,
   Star,
+  Store,
   Upload,
   Users,
   Volume2,
@@ -19,26 +20,23 @@ import {
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
-  HINT_PRAISE,
   RESULT_LINES,
-  WORKED_PRAISE,
   SETUP_ACCOUNT_LINE,
   SETUP_DEVICE_LINE,
-  SUBJECTS,
   choiceOrder,
   promptSay,
   teachSay,
   WELCOME_LINE,
   lessonById,
-  lessonsForGrade,
-  pickCheer,
   type Lesson,
-  type SubjectId,
 } from "@/content/lantern";
 import {
   AVATARS,
   GRADES,
+  availableStars,
+  buyShopItem,
   createAccountState,
+  equipShopItem,
   createChildProfile,
   emptyState,
   exportTransferCode,
@@ -56,14 +54,18 @@ import {
 import { cn } from "@/lib/cn";
 import { playChime, playFanfare, playMiss, playPop, setSfxMuted } from "@/lib/sfx";
 import { say, sayAll, stopVoice, voice } from "@/lib/speech";
+import { Buddy } from "./Buddy";
 import { GamesArcade } from "./GamesArcade";
+import { LivingStreet } from "./LivingStreet";
 import { Mascot } from "./Mascot";
+import { StarShop } from "./StarShop";
+import { buddySkillPraise } from "@/lib/buddy";
 import { SpeakButton, useAutoSpeak } from "./Speak";
 import { VisualView } from "./Visuals";
 import { hintForMiss, hintSpeech } from "@/lib/hints";
 import { LESSON_BONUS, starsForFirstTry, xpForQuestion } from "@/lib/rewards";
 
-type Tab = "lessons" | "games";
+type Tab = "street" | "games" | "shop";
 type View =
   | { name: "welcome"; mode: "choose" | "create" | "device" | "signin" }
   | { name: "home" }
@@ -74,9 +76,9 @@ export function App() {
   const [ready, setReady] = useState(false);
   const [state, setState] = useState<LanternState>(() => emptyState());
   const [view, setView] = useState<View>({ name: "welcome", mode: "choose" });
-  const [tab, setTab] = useState<Tab>("lessons");
+  const [tab, setTab] = useState<Tab>("street");
   const [browseGrade, setBrowseGrade] = useState<GradeId>("K");
-  const [subjectFilter, setSubjectFilter] = useState<SubjectId | "all">("all");
+  const [launchGame, setLaunchGame] = useState<GameId | null>(null);
 
   useEffect(() => {
     const saved = loadState();
@@ -147,7 +149,7 @@ export function App() {
           setState(next);
           const child = next.children.find((c) => c.id === next.activeChildId) ?? next.children[0];
           if (child) setBrowseGrade(child.grade);
-          setTab("lessons");
+          setTab("street");
           setView({ name: "home" });
           playFanfare();
         }}
@@ -222,8 +224,8 @@ export function App() {
     );
   }
 
-  const visibleLessons = lessonsForGrade(browseGrade, subjectFilter === "all" ? undefined : subjectFilter);
   const childStars = totalStars(activeChild);
+  const spendableStars = availableStars(activeChild);
 
   return (
     <main className="safe-bottom mx-auto min-h-dvh w-full max-w-3xl px-4 pt-4">
@@ -233,7 +235,7 @@ export function App() {
           <Mascot className="h-12 w-10 shrink-0 bob" />
           <div>
             <h1 className="head text-xl leading-none">Lantern Lane</h1>
-            <p className="mt-0.5 text-xs font-bold text-soft">K-5 Learning & Games</p>
+            <p className="mt-0.5 text-xs font-bold text-soft">Light Your Street • K-5</p>
           </div>
         </div>
 
@@ -265,36 +267,47 @@ export function App() {
 
       {/* Child Stats Strip */}
       <section className="mt-3 grid grid-cols-3 gap-2.5">
-        <div className="card flex items-center justify-center gap-1.5 px-3 py-2.5 text-center">
-          <Star className="h-4 w-4 fill-marigold text-head" />
-          <span className="text-sm font-extrabold">{childStars} Stars</span>
-        </div>
-        <div className="card flex items-center justify-center gap-1.5 px-3 py-2.5 text-center">
-          <Sparkles className="h-4 w-4 text-head" />
-          <span className="text-sm font-extrabold">{activeChild.xp} XP</span>
-        </div>
-        <div className="card flex items-center justify-center gap-1.5 px-3 py-2.5 text-center">
-          <Flame className="h-4 w-4 text-orange-500" />
-          <span className="text-sm font-extrabold">{activeChild.streak} {activeChild.streak === 1 ? "day" : "days"} on the lane</span>
-        </div>
-      </section>
-
-      {/* Main Navigation Tabs */}
-      <nav className="mt-4 grid grid-cols-2 gap-2.5" aria-label="Main sections">
         <button
           type="button"
           onClick={() => {
             playPop();
-            setTab("lessons");
+            setTab("shop");
+          }}
+          className="card flex items-center justify-center gap-1.5 px-2.5 py-2.5 text-center transition hover:border-edge"
+        >
+          <Star className="h-4 w-4 shrink-0 fill-marigold text-head" />
+          <span className="text-xs font-extrabold sm:text-sm">
+            {spendableStars === childStars ? `${childStars} Stars` : `${spendableStars} / ${childStars} ★`}
+          </span>
+        </button>
+        <div className="card flex items-center justify-center gap-1.5 px-2.5 py-2.5 text-center">
+          <Sparkles className="h-4 w-4 shrink-0 text-head" />
+          <span className="text-xs font-extrabold sm:text-sm">{activeChild.xp} XP</span>
+        </div>
+        <div className="card flex items-center justify-center gap-1.5 px-2.5 py-2.5 text-center">
+          <Flame className="h-4 w-4 shrink-0 text-orange-500" />
+          <span className="text-xs font-extrabold sm:text-sm">
+            {activeChild.streak} {activeChild.streak === 1 ? "day" : "days"} on the lane
+          </span>
+        </div>
+      </section>
+
+      {/* Main Navigation Tabs */}
+      <nav className="mt-3.5 grid grid-cols-3 gap-2" aria-label="Main sections">
+        <button
+          type="button"
+          onClick={() => {
+            playPop();
+            setTab("street");
           }}
           className={cn(
-            "flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 text-base font-extrabold transition",
-            tab === "lessons"
+            "flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border-2 px-2 text-sm font-extrabold transition sm:text-base",
+            tab === "street"
               ? "border-head bg-marigold text-ink shadow-[0_4px_0_#D68224]"
               : "border-hair bg-white text-soft hover:bg-sand",
           )}
         >
-          <BookOpen className="h-5 w-5" /> Lessons (K-5)
+          <Sparkles className="h-4 w-4 shrink-0" /> My Street
         </button>
         <button
           type="button"
@@ -303,124 +316,56 @@ export function App() {
             setTab("games");
           }}
           className={cn(
-            "flex min-h-12 items-center justify-center gap-2 rounded-2xl border-2 text-base font-extrabold transition",
+            "flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border-2 px-2 text-sm font-extrabold transition sm:text-base",
             tab === "games"
               ? "border-head bg-marigold text-ink shadow-[0_4px_0_#D68224]"
               : "border-hair bg-white text-soft hover:bg-sand",
           )}
         >
-          <Gamepad2 className="h-5 w-5" /> Games Arcade
+          <Gamepad2 className="h-4 w-4 shrink-0" /> Games
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            playPop();
+            setTab("shop");
+          }}
+          className={cn(
+            "flex min-h-11 items-center justify-center gap-1.5 rounded-2xl border-2 px-2 text-sm font-extrabold transition sm:text-base",
+            tab === "shop"
+              ? "border-head bg-marigold text-ink shadow-[0_4px_0_#D68224]"
+              : "border-hair bg-white text-soft hover:bg-sand",
+          )}
+        >
+          <Store className="h-4 w-4 shrink-0" /> Star Shop
         </button>
       </nav>
 
       {/* Content */}
-      <div className="mt-4">
-        {tab === "lessons" ? (
-          <div className="space-y-4">
-            {/* Grade & Subject Controls */}
-            <div className="card space-y-3 p-4">
-              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Select grade">
-                <span className="mr-1 text-xs font-extrabold uppercase tracking-wider text-soft">Grade:</span>
-                {GRADES.map((g) => (
-                  <button
-                    key={g.id}
-                    type="button"
-                    onClick={() => {
-                      playPop();
-                      setBrowseGrade(g.id);
-                    }}
-                    className={cn(
-                      "min-h-9 rounded-full border-2 px-3 text-xs font-extrabold transition",
-                      browseGrade === g.id ? "border-head bg-marigold text-ink shadow-xs" : "border-hair bg-sand text-soft hover:bg-peach",
-                    )}
-                  >
-                    {g.short}
-                  </button>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter by subject">
-                <button
-                  type="button"
-                  onClick={() => {
-                    playPop();
-                    setSubjectFilter("all");
-                  }}
-                  className={cn(
-                    "min-h-9 rounded-full border-2 px-3.5 text-xs font-extrabold",
-                    subjectFilter === "all" ? "border-ink bg-ink text-white" : "border-hair bg-white text-soft",
-                  )}
-                >
-                  All Subjects
-                </button>
-                {SUBJECTS.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => {
-                      playPop();
-                      setSubjectFilter(s.id);
-                    }}
-                    className={cn(
-                      "min-h-9 rounded-full border-2 px-3.5 text-xs font-extrabold",
-                      subjectFilter === s.id ? "border-head bg-peach text-head" : "border-hair bg-white text-soft",
-                    )}
-                  >
-                    {s.emoji} {s.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Lesson Grid */}
-            <div className="grid gap-3.5 sm:grid-cols-2">
-              {visibleLessons.map((lesson) => {
-                const earned = activeChild.lessonStars[lesson.id] ?? 0;
-                const subj = SUBJECTS.find((s) => s.id === lesson.subject);
-                return (
-                  <button
-                    key={lesson.id}
-                    type="button"
-                    onClick={() => {
-                      playPop();
-                      setView({ name: "lesson", id: lesson.id });
-                    }}
-                    className="card group flex flex-col justify-between p-4 text-left transition hover:border-edge active:translate-y-0.5"
-                  >
-                    <div>
-                      <div className="flex items-start justify-between gap-2">
-                        <span className={cn("grid h-12 w-12 place-items-center rounded-2xl text-2xl", lesson.accent)}>
-                          {lesson.emoji}
-                        </span>
-                        <span className={cn("rounded-full px-2.5 py-1 text-xs font-extrabold", subj?.pill)}>
-                          {subj?.emoji} {subj?.label}
-                        </span>
-                      </div>
-                      <h3 className="head mt-3 text-xl text-ink">{lesson.title}</h3>
-                      <p className="mt-1 text-sm font-semibold text-soft">{lesson.subtitle}</p>
-                    </div>
-
-                    <div className="mt-4 flex items-center justify-between border-t border-hair/70 pt-3">
-                      <div className="flex items-center gap-0.5" aria-label={`${earned} of 3 stars`}>
-                        {[1, 2, 3].map((n) => (
-                          <Star
-                            key={n}
-                            className={cn("h-4 w-4", n <= earned ? "fill-marigold text-head" : "text-hair")}
-                          />
-                        ))}
-                      </div>
-                      <span className="rounded-full bg-marigold px-3.5 py-1 text-xs font-extrabold text-ink shadow-[0_2px_0_#D68224]">
-                        {earned > 0 ? "Practice Again" : "Start Lesson"}
-                      </span>
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+      <div className="mt-3">
+        {tab === "street" ? (
+          <LivingStreet
+            child={activeChild}
+            browseGrade={browseGrade}
+            onSelectGrade={setBrowseGrade}
+            onOpenLesson={(lessonId) => setView({ name: "lesson", id: lessonId })}
+            onOpenRotliKitchen={() => {
+              setLaunchGame("rotli-kitchen");
+              setTab("games");
+            }}
+            onOpenShop={() => setTab("shop")}
+          />
+        ) : tab === "shop" ? (
+          <StarShop
+            child={activeChild}
+            onBuy={(itemId) => updateState((prev) => buyShopItem(prev, activeChild.id, itemId))}
+            onEquip={(slot, itemId) => updateState((prev) => equipShopItem(prev, activeChild.id, slot, itemId))}
+          />
         ) : (
           <GamesArcade
             child={activeChild}
+            initialGame={launchGame}
+            onConsumedInitialGame={() => setLaunchGame(null)}
             onFinishGame={(gameId: GameId, score: number, xpEarned: number) => {
               updateState((prev) => recordGameResult(prev, activeChild.id, gameId, score, xpEarned));
             }}
@@ -763,12 +708,9 @@ function LessonPlayer({
       if (!triedWrongOnCurrent) setFirstTryRight((n) => n + 1);
       setQuestionXp((x) => x + xpForQuestion(missesNow));
       playChime(qIdx + 1);
-      let nextCheer: string;
-      if (missesNow === 0) nextCheer = pickCheer(cheer);
-      else if (missesNow < 3) nextCheer = HINT_PRAISE.find((h) => h !== cheer) ?? HINT_PRAISE[0];
-      else nextCheer = WORKED_PRAISE;
-      setCheer(nextCheer);
-      void say(nextCheer);
+      const praise = buddySkillPraise(q, missesNow);
+      setCheer(praise.display);
+      void say(praise.spoken);
     } else {
       const misses = missesNow + 1;
       setMissesNow(misses);
@@ -949,22 +891,41 @@ function LessonPlayer({
             <div
               key={missesNow}
               data-hint-step={help.step}
+              data-testid="buddy-hint"
               className={cn(
-                "story-in mt-4 rounded-2xl border-2 p-3.5 text-sm font-bold text-ink",
+                "story-in mt-4 flex items-center gap-3 rounded-2xl border-2 p-3.5 text-sm font-bold text-ink",
                 help.step === 3 ? "border-good bg-mint" : "border-edge bg-yellow",
               )}
             >
-              <span className="font-extrabold text-head">{help.label}: </span>
-              {help.text}
+              <Buddy
+                avatar={child.avatar}
+                wearable={child.equipped?.wearable}
+                mood="thinking"
+                className="h-16 w-16 shrink-0"
+              />
+              <div className="min-w-0 flex-1">
+                <span className="font-extrabold text-head">{help.label}: </span>
+                {help.text}
+              </div>
             </div>
           ) : null}
 
           {solved ? (
             <div className="mt-4 space-y-3 rounded-2xl border-2 border-good bg-mint p-4">
-              <div className="flex items-center gap-2 text-base font-extrabold text-good">
-                <Check className="h-5 w-5" /> {cheer}
+              <div className="flex items-center gap-3">
+                <Buddy
+                  avatar={child.avatar}
+                  wearable={child.equipped?.wearable}
+                  mood="celebrating"
+                  className="h-14 w-14 shrink-0"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5 text-base font-extrabold text-good">
+                    <Check className="h-5 w-5 shrink-0" /> <span>{cheer}</span>
+                  </div>
+                  <p className="mt-0.5 text-sm font-bold text-ink">{q.explain}</p>
+                </div>
               </div>
-              <p className="text-sm font-bold text-ink">{q.explain}</p>
               <button
                 type="button"
                 onClick={handleContinue}
@@ -979,7 +940,7 @@ function LessonPlayer({
 
       {phase === "done" && (
         <section className="card story-in mt-4 p-6 text-center" data-stars={finalStars}>
-          <Mascot className="mx-auto h-24 w-20 bob" />
+          <Buddy avatar={child.avatar} wearable={child.equipped?.wearable} mood="celebrating" className="mx-auto h-28 w-28" />
           <h2 className="head mt-2 text-3xl">{RESULT_LINES[finalStars].title}</h2>
           <p className="mt-1 text-base font-bold text-soft">{RESULT_LINES[finalStars].message}</p>
 

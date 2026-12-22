@@ -18,17 +18,27 @@ import { GRADES, type ChildProfile, type GameId, type GradeId } from "@/lib/acco
 import { cn } from "@/lib/cn";
 import { playChime, playFanfare, playFlip, playMiss, playPop, playRocket } from "@/lib/sfx";
 import { say, sayAll } from "@/lib/speech";
+import { RotliKitchen } from "./RotliKitchen";
 
 interface GamesArcadeProps {
   child: ChildProfile;
   onFinishGame: (gameId: GameId, score: number, xpEarned: number) => void;
+  initialGame?: GameId | null;
+  onConsumedInitialGame?: () => void;
 }
 
 const TOTAL_ROUNDS = 5;
 
-export function GamesArcade({ child, onFinishGame }: GamesArcadeProps) {
+export function GamesArcade({ child, onFinishGame, initialGame = null, onConsumedInitialGame }: GamesArcadeProps) {
   const [grade, setGrade] = useState<GradeId>(child.grade);
-  const [activeGame, setActiveGame] = useState<GameId | null>(null);
+  const [activeGame, setActiveGame] = useState<GameId | null>(initialGame);
+
+  useEffect(() => {
+    if (initialGame) {
+      setActiveGame(initialGame);
+      onConsumedInitialGame?.();
+    }
+  }, [initialGame, onConsumedInitialGame]);
 
   useEffect(() => {
     setGrade(child.grade);
@@ -53,6 +63,9 @@ export function GamesArcade({ child, onFinishGame }: GamesArcadeProps) {
           </span>
         </div>
 
+        {activeGame === "rotli-kitchen" && (
+          <RotliKitchen child={{ ...child, grade }} onComplete={(score, xp) => onFinishGame("rotli-kitchen", score, xp)} onExit={() => setActiveGame(null)} />
+        )}
         {activeGame === "lantern-float" && (
           <LanternFloatGame grade={grade} onDone={(score, xp) => onFinishGame("lantern-float", score, xp)} onExit={() => setActiveGame(null)} />
         )}
@@ -81,7 +94,7 @@ export function GamesArcade({ child, onFinishGame }: GamesArcadeProps) {
             <p className="text-sm font-bold text-soft">Grade-matched fun for Math, Reading & Logic</p>
           </div>
           <span className="inline-flex items-center gap-1 rounded-full bg-yellow px-3 py-1 text-xs font-extrabold text-head">
-            <Sparkles className="h-3.5 w-3.5" /> 5 Games
+            <Sparkles className="h-3.5 w-3.5" /> 6 Games
           </span>
         </div>
 

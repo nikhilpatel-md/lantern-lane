@@ -76,6 +76,13 @@
   "bytes": 24716,
   "flags": []
  },
+ "10yyjku": {
+  "text": "You spotted the pattern rule!",
+  "duration": 1.848,
+  "peak_db": -2.2,
+  "bytes": 11324,
+  "flags": []
+ },
  "10zb8cf": {
   "text": "Put the comma right after the introductory phrase 'After the concert ended'.",
   "duration": 4.416,
@@ -95,6 +102,13 @@
   "duration": 2.112,
   "peak_db": -4.8,
   "bytes": 12908,
+  "flags": []
+ },
+ "1156dkc": {
+  "text": "Use the cutter button to slice a whole rotli into halves or quarters, then share the pieces.",
+  "duration": 6.48,
+  "peak_db": -6.2,
+  "bytes": 39116,
   "flags": []
  },
  "11e3jx0": {
@@ -237,11 +251,25 @@
   "bytes": 7292,
   "flags": []
  },
+ "13nz0yf": {
+  "text": "Look closely at the trays. They do not have the same amount yet.",
+  "duration": 5.928,
+  "peak_db": -4.3,
+  "bytes": 35804,
+  "flags": []
+ },
  "13ptx0u": {
   "text": "Check the jumps: plus 1, plus 2, plus 3, plus 4... what jump is next?",
   "duration": 8.064,
   "peak_db": -2.6,
   "bytes": 48620,
+  "flags": []
+ },
+ "13ygb08": {
+  "text": "Light the first lantern to open the Rotli Bakery!",
+  "duration": 4.152,
+  "peak_db": -7.0,
+  "bytes": 25148,
   "flags": []
  },
  "13yv7zs": {
@@ -454,6 +482,13 @@
   "bytes": 24860,
   "flags": []
  },
+ "17owwt9": {
+  "text": "Nice work using the hint! You figured it out.",
+  "duration": 3.168,
+  "peak_db": -3.5,
+  "bytes": 19244,
+  "flags": []
+ },
  "17w2jkg": {
   "text": "Warm sand and waves tell us Mei is at the beach.",
   "duration": 4.272,
@@ -634,6 +669,13 @@
   "duration": 3.192,
   "peak_db": -7.1,
   "bytes": 19388,
+  "flags": []
+ },
+ "1b2w7za": {
+  "text": "You used equal groups to get there!",
+  "duration": 2.28,
+  "peak_db": -10.2,
+  "bytes": 13916,
   "flags": []
  },
  "1b4ncns": {
@@ -895,6 +937,13 @@
   "bytes": 18524,
   "flags": []
  },
+ "1e3v5ho": {
+  "text": "You pictured the equal parts and nailed it!",
+  "duration": 2.376,
+  "peak_db": -7.3,
+  "bytes": 14492,
+  "flags": []
+ },
  "1e4j4gz": {
   "text": "36 paper lanterns are hung equally across 4 rows. How many lanterns per row?",
   "duration": 7.392,
@@ -1049,6 +1098,13 @@
   "bytes": 22412,
   "flags": []
  },
+ "1fsbfde": {
+  "text": "Warm, equal trays! Super sharing!",
+  "duration": 3.0,
+  "peak_db": -5.4,
+  "bytes": 18236,
+  "flags": []
+ },
  "1fu5bqx": {
   "text": "40 minus 5 equals 35.",
   "duration": 3.192,
@@ -1166,6 +1222,13 @@
   "duration": 2.592,
   "peak_db": -5.8,
   "bytes": 15788,
+  "flags": []
+ },
+ "1h7xf1p": {
+  "text": "You used the math fact to get there!",
+  "duration": 2.568,
+  "peak_db": -5.1,
+  "bytes": 15644,
   "flags": []
  },
  "1h8np6z": {
@@ -1322,6 +1385,13 @@
   "bytes": 28028,
   "flags": []
  },
+ "1jczsvd": {
+  "text": "You heard the word sound and nailed it!",
+  "duration": 2.976,
+  "peak_db": -4.4,
+  "bytes": 18092,
+  "flags": []
+ },
  "1jf1t1q": {
   "text": "(5 times 3) plus 1 equals 15 plus 1 equals 16.",
   "duration": 9.12,
@@ -1441,6 +1511,13 @@
   "bytes": 70076,
   "flags": []
  },
+ "1kv4whd": {
+  "text": "Welcome to Rotli Kitchen! Drag or tap warm rotlis onto the trays to share them equally.",
+  "duration": 7.032,
+  "peak_db": -3.6,
+  "bytes": 42428,
+  "flags": []
+ },
  "1kxx3xt": {
   "text": "54 marbles are shared equally among 9 friends. How many does each friend get?",
   "duration": 6.24,
@@ -1509,6 +1586,13 @@
   "duration": 5.04,
   "peak_db": -3.8,
   "bytes": 30476,
+  "flags": []
+ },
+ "1m6ai1z": {
+  "text": "The whole street smells like warm rotlis! Great work in the kitchen!",
+  "duration": 5.4,
+  "peak_db": -5.3,
+  "bytes": 32636,
   "flags": []
  },
  "1m9x28y": {
@@ -2148,6 +2232,13 @@
   "bytes": 53228,
   "flags": []
  },
+ "1uhjv00": {
+  "text": "Give one rotli to each tray in turn, like dealing cards, until they are all shared.",
+  "duration": 6.288,
+  "peak_db": -4.0,
+  "bytes": 37964,
+  "flags": []
+ },
  "1ulj43w": {
   "text": "Which sentence uses an introductory comma correctly?",
   "duration": 4.392,
@@ -2652,6 +2743,13 @@
   "bytes": 14924,
   "flags": []
  },
+ "4m426a": {
+  "text": "You thought it through step by step!",
+  "duration": 2.256,
+  "peak_db": -4.1,
+  "bytes": 13772,
+  "flags": []
+ },
  "4mczrg": {
   "text": "4/12 plus 3/12 equals 7/12.",
   "duration": 5.232,
@@ -2720,6 +2818,13 @@
   "duration": 2.808,
   "peak_db": -4.4,
   "bytes": 17084,
+  "flags": []
+ },
+ "5k0maw": {
+  "text": "Awesome choice! Look at how bright your lane looks now.",
+  "duration": 3.24,
+  "peak_db": -3.1,
+  "bytes": 19676,
   "flags": []
  },
  "5k4njz": {
@@ -2804,6 +2909,13 @@
   "duration": 8.28,
   "peak_db": -3.4,
   "bytes": 49916,
+  "flags": []
+ },
+ "76823a": {
+  "text": "The trays match each other, but check how many rotlis each tray needs!",
+  "duration": 5.352,
+  "peak_db": -8.5,
+  "bytes": 32348,
   "flags": []
  },
  "7e4a2x": {
@@ -2960,6 +3072,13 @@
   "bytes": 26156,
   "flags": []
  },
+ "8oy5lq": {
+  "text": "Share the whole rotlis equally first, then cut the leftover rotli into equal pieces.",
+  "duration": 7.536,
+  "peak_db": -3.2,
+  "bytes": 45452,
+  "flags": []
+ },
  "8rjtjk": {
   "text": "'Both' shows similarities; 'unlike' and 'in contrast' show differences.",
   "duration": 7.608,
@@ -3072,6 +3191,13 @@
   "bytes": 78716,
   "flags": []
  },
+ "ad3n13": {
+  "text": "Count carefully on each tray so every tray has the exact amount asked for.",
+  "duration": 5.76,
+  "peak_db": -7.2,
+  "bytes": 34796,
+  "flags": []
+ },
  "adm7y0": {
   "text": "To add or subtract fractions with different denominators, rewrite them with the same denominator first!",
   "duration": 7.176,
@@ -3175,6 +3301,13 @@
   "duration": 3.024,
   "peak_db": -3.9,
   "bytes": 18380,
+  "flags": []
+ },
+ "cdy33": {
+  "text": "You still have rotlis left on the tawa. Share them all onto the trays!",
+  "duration": 4.488,
+  "peak_db": -5.6,
+  "bytes": 27164,
   "flags": []
  },
  "cl6ip8": {
@@ -3294,6 +3427,13 @@
   "duration": 5.76,
   "peak_db": -3.3,
   "bytes": 34796,
+  "flags": []
+ },
+ "dx6dtg": {
+  "text": "Spend your stars on paint, gardens, pets, festival lights, and buddy outfits!",
+  "duration": 6.336,
+  "peak_db": -3.7,
+  "bytes": 38252,
   "flags": []
  },
  "e5swgl": {
@@ -3427,6 +3567,13 @@
   "duration": 2.448,
   "peak_db": -6.7,
   "bytes": 14924,
+  "flags": []
+ },
+ "gluhht": {
+  "text": "Every lantern on this street is lit! Tap any house to visit a neighbor, or check the Star Shop.",
+  "duration": 6.84,
+  "peak_db": -2.7,
+  "bytes": 41276,
   "flags": []
  },
  "gmiq8z": {
@@ -3814,6 +3961,13 @@
   "bytes": 13484,
   "flags": []
  },
+ "loezn8": {
+  "text": "You used the story clues to get there!",
+  "duration": 2.688,
+  "peak_db": -9.5,
+  "bytes": 16364,
+  "flags": []
+ },
  "loh3gi": {
   "text": "'Time is a river that never flows backward.' What device is this?",
   "duration": 5.4,
@@ -4059,6 +4213,13 @@
   "bytes": 41564,
   "flags": []
  },
+ "pq20q2": {
+  "text": "One more lantern to light the bridge! Tap the glowing lantern.",
+  "duration": 4.128,
+  "peak_db": -3.6,
+  "bytes": 25004,
+  "flags": []
+ },
  "puhxvv": {
   "text": "Nice work using the hint!",
   "duration": 1.68,
@@ -4085,6 +4246,13 @@
   "duration": 2.064,
   "peak_db": -4.5,
   "bytes": 12620,
+  "flags": []
+ },
+ "q5hsa5": {
+  "text": "Tap Cut in Half or Cut in Quarters to slice a whole rotli into smaller pieces!",
+  "duration": 9.024,
+  "peak_db": -6.2,
+  "bytes": 54380,
   "flags": []
  },
  "q7t6zo": {
@@ -4164,6 +4332,13 @@
   "bytes": 27596,
   "flags": []
  },
+ "qyfsty": {
+  "text": "Move a rotli from a tray with too many to a tray that needs more.",
+  "duration": 4.776,
+  "peak_db": -6.4,
+  "bytes": 28892,
+  "flags": []
+ },
  "r58axn": {
   "text": "9 plus blank equals 16. What number is missing?",
   "duration": 4.608,
@@ -4204,6 +4379,13 @@
   "duration": 4.92,
   "peak_db": -4.6,
   "bytes": 29756,
+  "flags": []
+ },
+ "rqpxua": {
+  "text": "Nice work using the hint to balance the trays!",
+  "duration": 2.688,
+  "peak_db": -7.4,
+  "bytes": 16364,
   "flags": []
  },
  "rr19yx": {
@@ -4416,6 +4598,13 @@
   "bytes": 39116,
   "flags": []
  },
+ "v2bx6r": {
+  "text": "Check one tray first, then make every other tray match it.",
+  "duration": 4.248,
+  "peak_db": -5.6,
+  "bytes": 25724,
+  "flags": []
+ },
  "v36n66": {
   "text": "9 minus 4 equals 5 lotus flowers stay.",
   "duration": 4.08,
@@ -4435,6 +4624,20 @@
   "duration": 4.68,
   "peak_db": -6.5,
   "bytes": 28316,
+  "flags": []
+ },
+ "vljixx": {
+  "text": "Tap the glowing pulsing lantern to start your next adventure!",
+  "duration": 3.768,
+  "peak_db": -5.3,
+  "bytes": 22844,
+  "flags": []
+ },
+ "vlokvf": {
+  "text": "You kept adjusting until every tray was equal!",
+  "duration": 3.744,
+  "peak_db": -4.1,
+  "bytes": 22700,
   "flags": []
  },
  "vmcqpn": {

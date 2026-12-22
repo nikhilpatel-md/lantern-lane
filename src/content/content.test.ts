@@ -130,7 +130,7 @@ describe("Lantern Lane v5.1 read-aloud voice", () => {
 
 describe("Lantern Lane v5 animated games (K-5)", () => {
   test("all 5 games generate valid grade-matched rounds for K through 5", () => {
-    expect(GAMES_META.length).toBe(5);
+    expect(GAMES_META.length).toBe(6);
     for (const g of GRADES) {
       for (let i = 0; i < 5; i++) {
         const m = generateMathRound(g.id);

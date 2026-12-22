@@ -15,6 +15,14 @@ export interface GameMeta {
 
 export const GAMES_META: GameMeta[] = [
   {
+    id: "rotli-kitchen",
+    title: "Rotli Kitchen",
+    subject: "Math",
+    tagline: "Drag warm rotlis onto trays to share equally! Counting, multiply, divide & fractions.",
+    emoji: "🫓",
+    gradient: "from-amber-800 via-orange-800 to-rose-900",
+  },
+  {
     id: "lantern-float",
     title: "Lantern Float",
     subject: "Math",

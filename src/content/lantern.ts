@@ -6,6 +6,9 @@ import type { GradeId } from "@/lib/accounts";
 import { LESSONS_K2 } from "./curriculum-k2";
 import { LESSONS_35 } from "./curriculum-35";
 import { MATH_GAME_HINTS } from "./games";
+import { STREET_SPOKEN } from "./street";
+import { ROTLI_ALL_SPOKEN } from "./rotli-kitchen";
+import { BUDDY_ALL_SPOKEN } from "@/lib/buddy";
 
 export type SubjectId = "math" | "reading" | "logic";
 
@@ -198,6 +201,9 @@ export function allSpoken(): string[] {
     RESULT_LINES[2].message,
     RESULT_LINES[1].message,
     ...MATH_GAME_HINTS,
+    ...Object.values(STREET_SPOKEN),
+    ...BUDDY_ALL_SPOKEN,
+    ...ROTLI_ALL_SPOKEN,
   ];
   for (const lesson of LESSONS) {
     lines.push(lesson.title);

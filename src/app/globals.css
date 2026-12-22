@@ -109,6 +109,11 @@ button, a {
 }
 .flip-back { transform: rotateY(180deg); }
 
+.lantern-pulse { animation: lantern-pulse 1.9s ease-in-out infinite; }
+@keyframes lantern-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.72; transform: scale(1.06); }
+}
 @keyframes bob { 50% { transform: translateY(-5px); } }
 @keyframes glow { 50% { opacity: 0.55; } }
 @keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
@@ -138,7 +143,7 @@ button, a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bob, .glow, .shake, .story-in, .confetti, .float-slow, .firefly-bob, .twinkle, .rocket-blast, .spark-burst {
+  .bob, .glow, .lantern-pulse, .shake, .story-in, .confetti, .float-slow, .firefly-bob, .twinkle, .rocket-blast, .spark-burst {
     animation: none !important;
   }
 }
