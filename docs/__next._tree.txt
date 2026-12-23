@@ -1,4 +1,5 @@
-:HL["/lantern-lane/_next/static/chunks/21ddf3fm672-b.css","style"]
+:HL["/lantern-lane/_next/static/chunks/1yge139hbkor_.css","style"]
+:HL["/lantern-lane/_next/static/chunks/3cgsp2wpk9z1u.css","style"]
 :HC["/",""]
 1:[["children",{"s":"__PAGE__","h":160}]]
-0:{"b":"NE8YEWBgQTs88WcXpCeTk","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"VfoUuFp_v_gWC5HQI18_H","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
