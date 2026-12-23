@@ -174,6 +174,13 @@
   "bytes": 50636,
   "flags": []
  },
+ "12h2vai": {
+  "text": "Good try! Watch me highlight the clue, then try again.",
+  "duration": 3.6,
+  "peak_db": -5.7,
+  "bytes": 21836,
+  "flags": []
+ },
  "12ono2c": {
   "text": "Find a Common Denominator First",
   "duration": 2.88,
@@ -242,6 +249,13 @@
   "duration": 2.76,
   "peak_db": -7.1,
   "bytes": 16796,
+  "flags": []
+ },
+ "13au3xg": {
+  "text": "Tap to put the right number on the tray, then tap Done!",
+  "duration": 3.672,
+  "peak_db": -2.7,
+  "bytes": 22268,
   "flags": []
  },
  "13cpdv7": {
@@ -445,6 +459,13 @@
   "duration": 2.4,
   "peak_db": -6.4,
   "bytes": 14636,
+  "flags": []
+ },
+ "168mmya": {
+  "text": "Ooh, almost! Let's look at the glowing props together.",
+  "duration": 4.968,
+  "peak_db": -4.2,
+  "bytes": 30044,
   "flags": []
  },
  "16agm8a": {
@@ -1112,6 +1133,13 @@
   "bytes": 4988,
   "flags": []
  },
+ "1f4n74j": {
+  "text": "Tap each one on the stage to light and count it, then tap Done!",
+  "duration": 5.688,
+  "peak_db": -4.7,
+  "bytes": 34364,
+  "flags": []
+ },
  "1f8sjm": {
   "text": "Not quite. Here is a hint.",
   "duration": 2.688,
@@ -1320,6 +1348,13 @@
   "duration": 5.784,
   "peak_db": -5.6,
   "bytes": 34940,
+  "flags": []
+ },
+ "1hg7y4b": {
+  "text": "Sure! Watch closely as I show you again.",
+  "duration": 2.952,
+  "peak_db": -0.9,
+  "bytes": 17948,
   "flags": []
  },
  "1hjnxti": {
@@ -1656,6 +1691,13 @@
   "duration": 4.872,
   "peak_db": -4.5,
   "bytes": 29468,
+  "flags": []
+ },
+ "1lqcx60": {
+  "text": "Now it is your turn! Try it on the stage.",
+  "duration": 3.168,
+  "peak_db": -4.6,
+  "bytes": 19244,
   "flags": []
  },
  "1m09tdq": {
@@ -2001,6 +2043,13 @@
   "bytes": 15356,
   "flags": []
  },
+ "1qf3vpf": {
+  "text": "Woohoo! You lit the lantern! All your friends are cheering for you!",
+  "duration": 4.104,
+  "peak_db": -2.0,
+  "bytes": 24860,
+  "flags": []
+ },
  "1qhgo4q": {
   "text": "Weighing 'a million tons' is classic hyperbole.",
   "duration": 4.32,
@@ -2020,6 +2069,13 @@
   "duration": 4.824,
   "peak_db": -6.2,
   "bytes": 29180,
+  "flags": []
+ },
+ "1qocmwa": {
+  "text": "Use tens lanterns and ones diyas to build the number, then tap Done!",
+  "duration": 6.408,
+  "peak_db": -4.5,
+  "bytes": 38684,
   "flags": []
  },
  "1qox4nj": {
@@ -2953,6 +3009,13 @@
   "bytes": 111260,
   "flags": []
  },
+ "5ymyoe": {
+  "text": "No worries! Let's count it out together.",
+  "duration": 2.736,
+  "peak_db": -3.9,
+  "bytes": 16652,
+  "flags": []
+ },
  "60dhvc": {
   "text": "A $40 board game is 25% off. What is the sale price?",
   "duration": 5.784,
@@ -3037,6 +3100,13 @@
   "bytes": 15356,
   "flags": []
  },
+ "7qvd50": {
+  "text": "10!",
+  "duration": 0.672,
+  "peak_db": -8.7,
+  "bytes": 4268,
+  "flags": []
+ },
  "7r8n97": {
   "text": "Add the ones first, then add the tens.",
   "duration": 5.208,
@@ -3070,6 +3140,13 @@
   "duration": 5.04,
   "peak_db": -4.8,
   "bytes": 30476,
+  "flags": []
+ },
+ "80uytz": {
+  "text": "11!",
+  "duration": 1.2,
+  "peak_db": -6.3,
+  "bytes": 7436,
   "flags": []
  },
  "81yh3c": {
@@ -3128,11 +3205,25 @@
   "bytes": 14492,
   "flags": []
  },
+ "8aukiy": {
+  "text": "12!",
+  "duration": 0.768,
+  "peak_db": -4.9,
+  "bytes": 4844,
+  "flags": []
+ },
  "8axiyi": {
   "text": "An author creates a book. What does a composer create?",
   "duration": 5.712,
   "peak_db": -4.5,
   "bytes": 34508,
+  "flags": []
+ },
+ "8b8ha2": {
+  "text": "Watch! 3 diyas and 2 more slide together to make 5 diyas!",
+  "duration": 6.408,
+  "peak_db": -5.7,
+  "bytes": 38684,
   "flags": []
  },
  "8bzap0": {
@@ -3268,6 +3359,13 @@
   "bytes": 34364,
   "flags": []
  },
+ "9vv845": {
+  "text": "Hello! I am Pip. Let's build glowing bridges and crack patterns!",
+  "duration": 5.424,
+  "peak_db": -3.4,
+  "bytes": 32780,
+  "flags": []
+ },
  "9wuvkz": {
   "text": "Write 0.6 as 0.60 and compare 60 hundredths to 48 hundredths!",
   "duration": 7.56,
@@ -3287,6 +3385,13 @@
   "duration": 2.568,
   "peak_db": -4.8,
   "bytes": 15644,
+  "flags": []
+ },
+ "a2plxq": {
+  "text": "Try tapping a piece first, then tap Done!",
+  "duration": 3.36,
+  "peak_db": -5.3,
+  "bytes": 20396,
   "flags": []
  },
  "a9zzhn": {
@@ -3317,6 +3422,13 @@
   "bytes": 43292,
   "flags": []
  },
+ "aekxpy": {
+  "text": "Watch closely as we count how many stay on the stage!",
+  "duration": 3.192,
+  "peak_db": -6.4,
+  "bytes": 19388,
+  "flags": []
+ },
  "aob9r7": {
   "text": "Which word rhymes with 'pot'?",
   "duration": 2.352,
@@ -3336,6 +3448,13 @@
   "duration": 4.752,
   "peak_db": -7.4,
   "bytes": 28748,
+  "flags": []
+ },
+ "avr715": {
+  "text": "Tap the glowing spots to fill the frame, then tap Done!",
+  "duration": 4.224,
+  "peak_db": -6.3,
+  "bytes": 25580,
   "flags": []
  },
  "b04pn5": {
@@ -3422,6 +3541,13 @@
   "bytes": 27164,
   "flags": []
  },
+ "ch86xl": {
+  "text": "Hoo-hoo! I am Tara. Let's play with letters, words, and stories!",
+  "duration": 6.096,
+  "peak_db": -4.6,
+  "bytes": 36812,
+  "flags": []
+ },
  "cl6ip8": {
   "text": "8 plus 10 equals 18.",
   "duration": 3.648,
@@ -3434,6 +3560,13 @@
   "duration": 5.208,
   "peak_db": -7.5,
   "bytes": 31484,
+  "flags": []
+ },
+ "cnmb9u": {
+  "text": "Watch Pip place the glowing bridge stones in order!",
+  "duration": 3.648,
+  "peak_db": -7.9,
+  "bytes": 22124,
   "flags": []
  },
  "crs4kw": {
@@ -3499,6 +3632,13 @@
   "bytes": 16220,
   "flags": []
  },
+ "dby8y8": {
+  "text": "5!",
+  "duration": 0.696,
+  "peak_db": -6.7,
+  "bytes": 4412,
+  "flags": []
+ },
  "dd0lyt": {
   "text": "A telescope helps us see far-away stars. A microscope helps us see tiny...",
   "duration": 8.04,
@@ -3534,6 +3674,13 @@
   "bytes": 34796,
   "flags": []
  },
+ "dlxun7": {
+  "text": "4!",
+  "duration": 0.432,
+  "peak_db": -6.7,
+  "bytes": 2828,
+  "flags": []
+ },
  "dom555": {
   "text": "Find the next number: 3, 6, 12, 24, blank.",
   "duration": 7.32,
@@ -3546,6 +3693,13 @@
   "duration": 5.76,
   "peak_db": -3.3,
   "bytes": 34796,
+  "flags": []
+ },
+ "dvxgc6": {
+  "text": "7!",
+  "duration": 0.864,
+  "peak_db": -9.6,
+  "bytes": 5420,
   "flags": []
  },
  "dx6dtg": {
@@ -3562,11 +3716,34 @@
   "bytes": 36236,
   "flags": []
  },
+ "e5x215": {
+  "text": "6!",
+  "duration": 0.696,
+  "peak_db": -7.3,
+  "bytes": 4412,
+  "flags": []
+ },
+ "e8129e": {
+  "text": "Hi friend! I am Dipa. Tap Start for our next 3D story!",
+  "duration": 4.992,
+  "peak_db": -0.3,
+  "bytes": 30188,
+  "flags": [
+   "hot"
+  ]
+ },
  "eaqm8t": {
   "text": "Start at the bigger number and count on.",
   "duration": 3.72,
   "peak_db": -5.2,
   "bytes": 22556,
+  "flags": []
+ },
+ "efwnq4": {
+  "text": "1!",
+  "duration": 1.32,
+  "peak_db": -4.7,
+  "bytes": 8156,
   "flags": []
  },
  "ehhqav": {
@@ -3590,6 +3767,13 @@
   "bytes": 26156,
   "flags": []
  },
+ "ezvv42": {
+  "text": "3!",
+  "duration": 0.72,
+  "peak_db": -10.4,
+  "bytes": 4556,
+  "flags": []
+ },
  "f0tj5z": {
   "text": "From 9 to 10 is 1, and from 10 to 16 is 6.",
   "duration": 4.848,
@@ -3609,6 +3793,13 @@
   "duration": 7.68,
   "peak_db": -4.6,
   "bytes": 46316,
+  "flags": []
+ },
+ "f9vgt1": {
+  "text": "2!",
+  "duration": 0.864,
+  "peak_db": -5.0,
+  "bytes": 5420,
   "flags": []
  },
  "fay65d": {
@@ -3716,6 +3907,13 @@
   "bytes": 22268,
   "flags": []
  },
+ "gnth9w": {
+  "text": "9!",
+  "duration": 0.888,
+  "peak_db": -9.0,
+  "bytes": 5564,
+  "flags": []
+ },
  "gs8ayd": {
   "text": "54 divided by 9 equals 6 marbles each.",
   "duration": 4.008,
@@ -3735,6 +3933,13 @@
   "duration": 4.128,
   "peak_db": -3.5,
   "bytes": 25004,
+  "flags": []
+ },
+ "gxt2yv": {
+  "text": "8!",
+  "duration": 0.648,
+  "peak_db": -7.6,
+  "bytes": 4124,
   "flags": []
  },
  "gyfprt": {
@@ -4430,6 +4635,20 @@
   "bytes": 13628,
   "flags": []
  },
+ "pxmy2d": {
+  "text": "Pick a piece from the tray to place in the glowing spot, then tap Done!",
+  "duration": 5.544,
+  "peak_db": -5.0,
+  "bytes": 33500,
+  "flags": []
+ },
+ "q2jdew": {
+  "text": "Watch Tara light up the wooden letter blocks!",
+  "duration": 3.72,
+  "peak_db": -6.1,
+  "bytes": 22556,
+  "flags": []
+ },
  "q50lwt": {
   "text": "Each jump adds 10.",
   "duration": 2.064,
@@ -4484,6 +4703,13 @@
   "duration": 3.648,
   "peak_db": -5.1,
   "bytes": 22124,
+  "flags": []
+ },
+ "qr7kj2": {
+  "text": "Turn the clock hand to match the time, then tap Done!",
+  "duration": 4.248,
+  "peak_db": -2.7,
+  "bytes": 25724,
   "flags": []
  },
  "qscre0": {
@@ -4568,6 +4794,20 @@
   "duration": 7.008,
   "peak_db": -5.5,
   "bytes": 42284,
+  "flags": []
+ },
+ "rddf8": {
+  "text": "Watch me share warm rotlis onto the brass trays!",
+  "duration": 3.264,
+  "peak_db": -6.9,
+  "bytes": 19820,
+  "flags": []
+ },
+ "rkp4qx": {
+  "text": "Welcome back to Lantern Lane! Tap the big golden button to start your next 3D story!",
+  "duration": 6.768,
+  "peak_db": -2.9,
+  "bytes": 40844,
   "flags": []
  },
  "rlumkf": {
@@ -4961,6 +5201,15 @@
   "peak_db": -7.8,
   "bytes": 36236,
   "flags": []
+ },
+ "xfdrmx": {
+  "text": "Hey! I am Milo. Let's light diyas, share rotlis, and play with numbers!",
+  "duration": 6.192,
+  "peak_db": -0.2,
+  "bytes": 37388,
+  "flags": [
+   "hot"
+  ]
  },
  "xmtilt": {
   "text": "Pencil is to Write as Brush is to blank.",

@@ -2,7 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { CHARACTERS, type CharacterId, type PropKind } from "@/content/story-lessons";
+import {
+  CHARACTERS,
+  propEmoji,
+  type CharacterId,
+  type DemoAnimation,
+  type PropKind,
+} from "@/content/story-lessons";
 import { cn } from "@/lib/cn";
 import { playBounce, playPop } from "@/lib/sfx";
 
@@ -14,21 +20,40 @@ export interface ThreeStageProps {
   host?: CharacterId;
   pose?: CharacterPose;
   propKind?: PropKind;
-  /** Number of 3D props shown on stage (e.g. 6 diyas, 4 rotlis, 4 blocks, 5 stones). */
+  /** Number of 3D props shown on stage (0..12). */
   propCount?: number;
-  /** How many props are highlighted/lit in demo mode or during a hint. */
-  highlightCount?: number;
+  /** Exact indices of props currently lit/active. */
+  litIndices?: number[];
+  /** For takeaway scenes: props at index >= dimmedFromIndex gently float off to the side. */
+  dimmedFromIndex?: number;
+  /** Group A size for addition scenes (slides together with Group B in demo). */
+  groupASize?: number;
+  /** Demo animation style when mode === "demo". */
+  demoAnimation?: DemoAnimation;
+  /** Optional 3D Tens & Ones builder mode (renders 3D 10-lantern bundles + 1-diyas). */
+  tensCount?: number;
+  onesCount?: number;
   /** Key that restarts the 3D demo animation when incremented. */
   demoReplayKey?: number;
+  /** Key that triggers a warm golden sequential re-demonstration pulse on a miss. */
+  hintPulseKey?: number;
+  /** Number of target props to highlight during hintPulseKey wave. */
+  hintTargetCount?: number;
   /** Optional wearable from Star Shop ("wear-sunhat" | "wear-crown" | etc.). */
   wearable?: string;
   onTapCharacter?: (id: CharacterId) => void;
-  onTapProp?: (propIndex: number, totalLit: number) => void;
+  onTapProp?: (propIndex: number) => void;
   className?: string;
 }
 
-/** Creates glossy dark eye + white shine dot + rosy cheek pair on a character head. */
-function addCuteFace(head: THREE.Group, zFront: number, yEye = 0.08, spacing = 0.18, cheekColor = 0xff9eb5): THREE.Mesh {
+/** Creates glossy dark eye + white shine dot + rosy cheek pair + animated mouth on a character head. */
+function addCuteFace(
+  head: THREE.Group,
+  zFront: number,
+  yEye = 0.08,
+  spacing = 0.18,
+  cheekColor = 0xff9eb5,
+): THREE.Mesh {
   const eyeMat = new THREE.MeshStandardMaterial({ color: 0x2b1d14, roughness: 0.2 });
   const shineMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
   const cheekMat = new THREE.MeshStandardMaterial({ color: cheekColor, roughness: 0.6 });
@@ -48,7 +73,6 @@ function addCuteFace(head: THREE.Group, zFront: number, yEye = 0.08, spacing = 0
     head.add(cheek);
   }
 
-  // Talking smile / mouth
   const mouth = new THREE.Mesh(
     new THREE.SphereGeometry(0.062, 10, 10),
     new THREE.MeshStandardMaterial({ color: 0x7a3428, roughness: 0.4 }),
@@ -59,7 +83,6 @@ function addCuteFace(head: THREE.Group, zFront: number, yEye = 0.08, spacing = 0
   return mouth;
 }
 
-/** Optional Star Shop hat/crown placed on top of a character's head. */
 function addWearable(head: THREE.Group, wearable?: string, yTop = 0.46) {
   if (wearable === "wear-sunhat") {
     const brim = new THREE.Mesh(
@@ -77,7 +100,12 @@ function addWearable(head: THREE.Group, wearable?: string, yTop = 0.46) {
   } else if (wearable === "wear-crown") {
     const crown = new THREE.Mesh(
       new THREE.CylinderGeometry(0.28, 0.22, 0.22, 6),
-      new THREE.MeshStandardMaterial({ color: 0xffd447, emissive: 0x664400, roughness: 0.25, metalness: 0.3 }),
+      new THREE.MeshStandardMaterial({
+        color: 0xffd447,
+        emissive: 0x664400,
+        roughness: 0.25,
+        metalness: 0.3,
+      }),
     );
     crown.position.y = yTop + 0.1;
     head.add(crown);
@@ -89,284 +117,554 @@ interface CharacterRig {
   root: THREE.Group;
   head: THREE.Group;
   mouth: THREE.Mesh;
+  leftArm: THREE.Object3D;
   rightArm: THREE.Object3D;
-  lightbulb: THREE.Group;
+  thinkBulb: THREE.Mesh;
   baseY: number;
-  jumpTime: number;
+  baseX: number;
+}
+
+function buildMilo(wearable?: string): CharacterRig {
+  const root = new THREE.Group();
+  const fur = new THREE.MeshStandardMaterial({ color: 0xeb7e3a, roughness: 0.55 });
+  const cream = new THREE.MeshStandardMaterial({ color: 0xfff3de, roughness: 0.65 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x3b2416, roughness: 0.35 });
+
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.54, 16, 14), fur);
+  body.scale.set(0.95, 1.12, 0.88);
+  body.position.y = 0.55;
+  root.add(body);
+
+  const belly = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 12), cream);
+  belly.scale.set(0.92, 1.05, 0.5);
+  belly.position.set(0, 0.5, 0.34);
+  root.add(belly);
+
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.82, 12), fur);
+  tail.rotation.z = -0.85;
+  tail.rotation.x = 0.35;
+  tail.position.set(-0.56, 0.38, -0.32);
+  root.add(tail);
+
+  const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.28, 6, 10), fur);
+  leftArm.position.set(-0.54, 0.66, 0.14);
+  leftArm.rotation.z = 0.55;
+  root.add(leftArm);
+
+  const rightArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.28, 6, 10), fur);
+  rightArm.position.set(0.54, 0.66, 0.14);
+  rightArm.rotation.z = -0.55;
+  root.add(rightArm);
+
+  const head = new THREE.Group();
+  head.position.set(0, 1.28, 0.04);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.47, 16, 14), fur);
+  skull.scale.set(1.12, 0.96, 0.98);
+  head.add(skull);
+
+  const snout = new THREE.Mesh(new THREE.SphereGeometry(0.2, 12, 10), cream);
+  snout.scale.set(1.1, 0.78, 1.15);
+  snout.position.set(0, -0.08, 0.38);
+  head.add(snout);
+
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 10), dark);
+  nose.position.set(0, -0.02, 0.56);
+  head.add(nose);
+
+  for (const side of [-1, 1]) {
+    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.19, 0.44, 8), fur);
+    ear.position.set(side * 0.28, 0.46, 0);
+    ear.rotation.z = -side * 0.16;
+    head.add(ear);
+    const inner = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.28, 8), cream);
+    inner.position.set(side * 0.28, 0.43, 0.05);
+    inner.rotation.z = -side * 0.16;
+    head.add(inner);
+  }
+
+  const mouth = addCuteFace(head, 0.43, 0.08, 0.2);
+  addWearable(head, wearable, 0.48);
+  root.add(head);
+
+  const thinkBulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.13, 12, 12),
+    new THREE.MeshBasicMaterial({ color: 0xffe45e }),
+  );
+  thinkBulb.position.set(0.62, 1.92, 0.1);
+  thinkBulb.visible = false;
+  root.add(thinkBulb);
+
+  return { id: "milo", root, head, mouth, leftArm, rightArm, thinkBulb, baseY: 0, baseX: 0 };
+}
+
+function buildDipa(wearable?: string): CharacterRig {
+  const root = new THREE.Group();
+  const glow = new THREE.MeshStandardMaterial({
+    color: 0xffc745,
+    emissive: 0xd67c18,
+    emissiveIntensity: 0.45,
+    roughness: 0.35,
+  });
+  const capMat = new THREE.MeshStandardMaterial({ color: 0xb05b1b, roughness: 0.45 });
+
+  const head = new THREE.Group();
+  head.position.set(0, 0.98, 0);
+  const lanternBody = new THREE.Mesh(new THREE.SphereGeometry(0.56, 18, 16), glow);
+  lanternBody.scale.set(1.0, 1.16, 0.95);
+  head.add(lanternBody);
+
+  const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 0.14, 14), capMat);
+  topCap.position.y = 0.62;
+  head.add(topCap);
+
+  const bottomCap = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.26, 0.12, 14), capMat);
+  bottomCap.position.y = -0.62;
+  head.add(bottomCap);
+
+  const mouth = addCuteFace(head, 0.52, 0.04, 0.2, 0xff8a7a);
+  addWearable(head, wearable, 0.68);
+  root.add(head);
+
+  const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.24, 6, 10), capMat);
+  leftArm.position.set(-0.6, 0.88, 0.12);
+  leftArm.rotation.z = 0.7;
+  root.add(leftArm);
+
+  const rightArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.24, 6, 10), capMat);
+  rightArm.position.set(0.6, 0.88, 0.12);
+  rightArm.rotation.z = -0.7;
+  root.add(rightArm);
+
+  const thinkBulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.13, 12, 12),
+    new THREE.MeshBasicMaterial({ color: 0xffe45e }),
+  );
+  thinkBulb.position.set(0.65, 1.85, 0.1);
+  thinkBulb.visible = false;
+  root.add(thinkBulb);
+
+  return { id: "dipa", root, head, mouth, leftArm, rightArm, thinkBulb, baseY: 0.08, baseX: 0 };
+}
+
+function buildTara(wearable?: string): CharacterRig {
+  const root = new THREE.Group();
+  const plum = new THREE.MeshStandardMaterial({ color: 0x7c5cb8, roughness: 0.55 });
+  const cream = new THREE.MeshStandardMaterial({ color: 0xf7eedc, roughness: 0.65 });
+  const gold = new THREE.MeshStandardMaterial({ color: 0xf5b83d, roughness: 0.35 });
+
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.56, 16, 14), plum);
+  body.scale.set(1.0, 1.15, 0.9);
+  body.position.y = 0.62;
+  root.add(body);
+
+  const belly = new THREE.Mesh(new THREE.SphereGeometry(0.4, 14, 12), cream);
+  belly.scale.set(0.95, 1.05, 0.45);
+  belly.position.set(0, 0.56, 0.36);
+  root.add(belly);
+
+  const leftArm = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), plum);
+  leftArm.scale.set(0.55, 1.3, 0.75);
+  leftArm.position.set(-0.56, 0.72, 0.08);
+  leftArm.rotation.z = 0.4;
+  root.add(leftArm);
+
+  const rightArm = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 10), plum);
+  rightArm.scale.set(0.55, 1.3, 0.75);
+  rightArm.position.set(0.56, 0.72, 0.08);
+  rightArm.rotation.z = -0.4;
+  root.add(rightArm);
+
+  const head = new THREE.Group();
+  head.position.set(0, 1.3, 0.02);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.46, 16, 14), plum);
+  skull.scale.set(1.08, 0.95, 0.95);
+  head.add(skull);
+
+  for (const side of [-1, 1]) {
+    const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.28, 7), plum);
+    tuft.position.set(side * 0.32, 0.4, 0);
+    tuft.rotation.z = -side * 0.32;
+    head.add(tuft);
+  }
+
+  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.2, 8), gold);
+  beak.rotation.x = Math.PI / 2;
+  beak.position.set(0, -0.02, 0.47);
+  head.add(beak);
+
+  const mouth = addCuteFace(head, 0.42, 0.1, 0.21, 0xffa8c5);
+  addWearable(head, wearable, 0.48);
+  root.add(head);
+
+  const thinkBulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.13, 12, 12),
+    new THREE.MeshBasicMaterial({ color: 0xffe45e }),
+  );
+  thinkBulb.position.set(0.62, 1.92, 0.1);
+  thinkBulb.visible = false;
+  root.add(thinkBulb);
+
+  return { id: "tara", root, head, mouth, leftArm, rightArm, thinkBulb, baseY: 0, baseX: 0 };
+}
+
+function buildPip(wearable?: string): CharacterRig {
+  const root = new THREE.Group();
+  const green = new THREE.MeshStandardMaterial({ color: 0x4ba870, roughness: 0.5 });
+  const shellMat = new THREE.MeshStandardMaterial({ color: 0x26734d, roughness: 0.45 });
+  const rimMat = new THREE.MeshStandardMaterial({ color: 0xe6b647, roughness: 0.45 });
+
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.56, 16, 14), shellMat);
+  shell.scale.set(1.05, 0.92, 1.0);
+  shell.position.set(0, 0.58, -0.08);
+  root.add(shell);
+
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.08, 10, 18), rimMat);
+  rim.rotation.x = Math.PI / 2;
+  rim.position.set(0, 0.46, -0.04);
+  root.add(rim);
+
+  const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.24, 6, 10), green);
+  leftArm.position.set(-0.56, 0.56, 0.18);
+  leftArm.rotation.z = 0.65;
+  root.add(leftArm);
+
+  const rightArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.24, 6, 10), green);
+  rightArm.position.set(0.56, 0.56, 0.18);
+  rightArm.rotation.z = -0.65;
+  root.add(rightArm);
+
+  const head = new THREE.Group();
+  head.position.set(0, 1.18, 0.16);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 14), green);
+  skull.scale.set(1.06, 0.95, 1.02);
+  head.add(skull);
+
+  const mouth = addCuteFace(head, 0.39, 0.06, 0.18, 0xffa6b8);
+  addWearable(head, wearable, 0.44);
+  root.add(head);
+
+  const thinkBulb = new THREE.Mesh(
+    new THREE.SphereGeometry(0.13, 12, 12),
+    new THREE.MeshBasicMaterial({ color: 0xffe45e }),
+  );
+  thinkBulb.position.set(0.62, 1.82, 0.1);
+  thinkBulb.visible = false;
+  root.add(thinkBulb);
+
+  return { id: "pip", root, head, mouth, leftArm, rightArm, thinkBulb, baseY: 0, baseX: 0 };
 }
 
 function buildCharacter(id: CharacterId, wearable?: string): CharacterRig {
-  const root = new THREE.Group();
-  root.userData.characterId = id;
-  const head = new THREE.Group();
-  let mouth: THREE.Mesh;
-  let rightArm: THREE.Object3D = new THREE.Group();
-
-  if (id === "milo") {
-    // Milo the Fox (warm orange, cream belly, pointy ears, fluffy tail)
-    const orange = new THREE.MeshStandardMaterial({ color: 0xee7f38, roughness: 0.5 });
-    const cream = new THREE.MeshStandardMaterial({ color: 0xfff1d6, roughness: 0.6 });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x4a2c1a, roughness: 0.4 });
-
-    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.38, 0.34, 8, 14), orange);
-    body.position.y = 0.56;
-    root.add(body);
-
-    const belly = new THREE.Mesh(new THREE.SphereGeometry(0.29, 12, 12), cream);
-    belly.position.set(0, 0.52, 0.18);
-    root.add(belly);
-
-    head.position.set(0, 1.22, 0);
-    const skull = new THREE.Mesh(new THREE.SphereGeometry(0.42, 14, 14), orange);
-    head.add(skull);
-
-    const snout = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.22, 10), cream);
-    snout.rotation.x = Math.PI / 2;
-    snout.position.set(0, -0.05, 0.4);
-    head.add(snout);
-
-    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), dark);
-    nose.position.set(0, -0.03, 0.5);
-    head.add(nose);
-
-    for (const s of [-1, 1]) {
-      const ear = new THREE.Mesh(new THREE.ConeGeometry(0.17, 0.36, 6), orange);
-      ear.position.set(s * 0.25, 0.42, 0);
-      ear.rotation.z = -s * 0.22;
-      head.add(ear);
-      const inner = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.22, 6), cream);
-      inner.position.set(s * 0.25, 0.4, 0.06);
-      inner.rotation.z = -s * 0.22;
-      head.add(inner);
-    }
-
-    mouth = addCuteFace(head, 0.36, 0.09, 0.16);
-    addWearable(head, wearable, 0.42);
-    root.add(head);
-
-    const leftArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.26, 6, 8), orange);
-    leftArm.position.set(-0.44, 0.62, 0.05);
-    leftArm.rotation.z = 0.45;
-    root.add(leftArm);
-
-    rightArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.26, 6, 8), orange);
-    rightArm.position.set(0.44, 0.66, 0.08);
-    rightArm.rotation.z = -0.55;
-    root.add(rightArm);
-
-    const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.14, 0.42, 6, 10), orange);
-    tail.position.set(-0.26, 0.38, -0.36);
-    tail.rotation.set(0.7, 0, 0.5);
-    root.add(tail);
-  } else if (id === "tara") {
-    // Tara the Owl (cozy plum-lavender, cream heart belly, golden eyes, flapping wings)
-    const plum = new THREE.MeshStandardMaterial({ color: 0x7b5cb8, roughness: 0.5 });
-    const cream = new THREE.MeshStandardMaterial({ color: 0xfff5e4, roughness: 0.6 });
-    const gold = new THREE.MeshStandardMaterial({ color: 0xffb830, roughness: 0.35 });
-
-    const body = new THREE.Mesh(new THREE.SphereGeometry(0.46, 14, 14), plum);
-    body.scale.set(1, 1.15, 0.95);
-    body.position.y = 0.62;
-    root.add(body);
-
-    const belly = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 12), cream);
-    belly.position.set(0, 0.58, 0.22);
-    root.add(belly);
-
-    head.position.set(0, 1.16, 0);
-    const skull = new THREE.Mesh(new THREE.SphereGeometry(0.4, 14, 14), plum);
-    head.add(skull);
-
-    for (const s of [-1, 1]) {
-      const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.24, 5), plum);
-      tuft.position.set(s * 0.26, 0.36, 0);
-      tuft.rotation.z = -s * 0.3;
-      head.add(tuft);
-    }
-
-    const beak = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.18, 6), gold);
-    beak.rotation.x = Math.PI / 2;
-    beak.position.set(0, -0.02, 0.42);
-    head.add(beak);
-
-    mouth = addCuteFace(head, 0.35, 0.1, 0.16);
-    addWearable(head, wearable, 0.4);
-    root.add(head);
-
-    const leftWing = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), plum);
-    leftWing.scale.set(0.5, 1.3, 0.8);
-    leftWing.position.set(-0.48, 0.68, 0.04);
-    leftWing.rotation.z = 0.35;
-    root.add(leftWing);
-
-    rightArm = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), plum);
-    rightArm.scale.set(0.5, 1.3, 0.8);
-    rightArm.position.set(0.48, 0.72, 0.04);
-    rightArm.rotation.z = -0.45;
-    root.add(rightArm);
-  } else if (id === "pip") {
-    // Pip the Turtle (cheerful emerald shell, golden ridge, mint head)
-    const shellMat = new THREE.MeshStandardMaterial({ color: 0x2e8b57, roughness: 0.45 });
-    const mintMat = new THREE.MeshStandardMaterial({ color: 0x7fd69e, roughness: 0.55 });
-    const rimMat = new THREE.MeshStandardMaterial({ color: 0xf4c552, roughness: 0.4 });
-
-    const shell = new THREE.Mesh(new THREE.SphereGeometry(0.48, 14, 12), shellMat);
-    shell.scale.set(1.05, 0.9, 1.0);
-    shell.position.set(0, 0.56, -0.06);
-    root.add(shell);
-
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.45, 0.07, 8, 18), rimMat);
-    rim.rotation.x = Math.PI / 2;
-    rim.position.set(0, 0.44, -0.06);
-    root.add(rim);
-
-    head.position.set(0, 1.12, 0.16);
-    const skull = new THREE.Mesh(new THREE.SphereGeometry(0.36, 14, 14), mintMat);
-    head.add(skull);
-    mouth = addCuteFace(head, 0.32, 0.06, 0.14);
-    addWearable(head, wearable, 0.36);
-    root.add(head);
-
-    const leftFlipper = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.22, 6, 8), mintMat);
-    leftFlipper.position.set(-0.46, 0.5, 0.14);
-    leftFlipper.rotation.z = 0.6;
-    root.add(leftFlipper);
-
-    rightArm = new THREE.Mesh(new THREE.CapsuleGeometry(0.11, 0.22, 6, 8), mintMat);
-    rightArm.position.set(0.46, 0.56, 0.14);
-    rightArm.rotation.z = -0.6;
-    root.add(rightArm);
-  } else {
-    // Dipa the Glowing Paper Lantern Buddy!
-    const lanternMat = new THREE.MeshStandardMaterial({
-      color: 0xffc145,
-      emissive: 0xd67c10,
-      emissiveIntensity: 0.45,
-      roughness: 0.35,
-    });
-    const capMat = new THREE.MeshStandardMaterial({ color: 0xb8611a, roughness: 0.4 });
-
-    head.position.set(0, 0.92, 0);
-    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.48, 16, 16), lanternMat);
-    globe.scale.set(1, 1.15, 1);
-    head.add(globe);
-
-    const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.1, 12), capMat);
-    topCap.position.y = 0.54;
-    head.add(topCap);
-
-    const botCap = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.22, 0.1, 12), capMat);
-    botCap.position.y = -0.54;
-    head.add(botCap);
-
-    mouth = addCuteFace(head, 0.44, 0.06, 0.16);
-    addWearable(head, wearable, 0.58);
-    root.add(head);
-
-    rightArm = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 8), lanternMat);
-    rightArm.position.set(0.54, 0.9, 0.08);
-    root.add(rightArm);
-  }
-
-  // Thinking glowing lightbulb floating beside head (shown when pose === "thinking")
-  const lightbulb = new THREE.Group();
-  const bulb = new THREE.Mesh(
-    new THREE.SphereGeometry(0.14, 12, 12),
-    new THREE.MeshStandardMaterial({ color: 0xffe566, emissive: 0xffb800, emissiveIntensity: 0.8 }),
-  );
-  const base = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.06, 0.06, 0.08, 8),
-    new THREE.MeshStandardMaterial({ color: 0x996622 }),
-  );
-  base.position.y = -0.14;
-  lightbulb.add(bulb, base);
-  lightbulb.position.set(0.58, 1.62, 0.15);
-  lightbulb.visible = false;
-  root.add(lightbulb);
-
-  // Tag all child meshes so raycasting finds the character easily
-  root.traverse((obj) => {
+  const rig =
+    id === "milo"
+      ? buildMilo(wearable)
+      : id === "dipa"
+        ? buildDipa(wearable)
+        : id === "tara"
+          ? buildTara(wearable)
+          : buildPip(wearable);
+  rig.root.userData.characterId = id;
+  rig.root.traverse((obj) => {
     obj.userData.characterId = id;
   });
-
-  return { id, root, head, mouth, rightArm, lightbulb, baseY: 0, jumpTime: 0 };
+  return rig;
 }
 
-/** Builds interactive 3D props on the right/center of the learning stage. */
-function buildProps(kind: PropKind, count: number): THREE.Group[] {
-  const props: THREE.Group[] = [];
-  const safeCount = Math.max(2, Math.min(10, count));
+/** Builds a 5-pointed star geometry for 3D star props. */
+function createStarGeometry(outerR = 0.23, innerR = 0.105): THREE.ExtrudeGeometry {
+  const shape = new THREE.Shape();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? outerR : innerR;
+    const angle = (i * Math.PI) / 5 + Math.PI / 2;
+    const x = Math.cos(angle) * r;
+    const y = Math.sin(angle) * r;
+    if (i === 0) shape.moveTo(x, y);
+    else shape.lineTo(x, y);
+  }
+  shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: 0.08, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.02, bevelSegments: 2 });
+  geo.center();
+  return geo;
+}
+
+/** Creates a single recognizable, charming 3D prop matching the lesson's story. */
+function createSingleProp(kind: PropKind, index: number): THREE.Group {
+  const g = new THREE.Group();
+
+  if (kind === "diyas") {
+    // Authentic terracotta clay diya saucer + pinched spout + golden oil + flickering flame!
+    const clayMat = new THREE.MeshStandardMaterial({ color: 0xc95f32, roughness: 0.65 });
+    const trimMat = new THREE.MeshStandardMaterial({ color: 0xe68b45, roughness: 0.5 });
+    const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.14, 0.12, 16), clayMat);
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.23, 0.028, 8, 18), trimMat);
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = 0.055;
+    const spout = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.18, 8), clayMat);
+    spout.rotation.x = Math.PI / 2;
+    spout.position.set(0, 0.03, 0.22);
+    const oil = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.19, 0.19, 0.02, 14),
+      new THREE.MeshStandardMaterial({ color: 0xd99226, roughness: 0.3, metalness: 0.1 }),
+    );
+    oil.position.y = 0.045;
+
+    // Animated flame group (lights up when tapped / demonstrated!)
+    const flameGroup = new THREE.Group();
+    flameGroup.name = "flame";
+    flameGroup.position.set(0, 0.15, 0.14);
+    const outerFlame = new THREE.Mesh(
+      new THREE.SphereGeometry(0.078, 10, 10),
+      new THREE.MeshBasicMaterial({ color: 0xff8c1a }),
+    );
+    outerFlame.scale.set(0.85, 1.9, 0.85);
+    const innerFlame = new THREE.Mesh(
+      new THREE.SphereGeometry(0.045, 8, 8),
+      new THREE.MeshBasicMaterial({ color: 0xfff399 }),
+    );
+    innerFlame.scale.set(0.8, 1.6, 0.8);
+    innerFlame.position.y = -0.02;
+    const halo = new THREE.Mesh(
+      new THREE.SphereGeometry(0.17, 10, 10),
+      new THREE.MeshBasicMaterial({ color: 0xffd15c, transparent: true, opacity: 0.32 }),
+    );
+    flameGroup.add(outerFlame, innerFlame, halo);
+    g.add(bowl, rim, spout, oil, flameGroup);
+  } else if (kind === "rotlis") {
+    // Gleaming brass thali tray + warm golden rotli flatbread with toasted spots
+    const tray = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.29, 0.25, 0.045, 18),
+      new THREE.MeshStandardMaterial({ color: 0xdba948, metalness: 0.38, roughness: 0.32 }),
+    );
+    const rotli = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.235, 0.235, 0.042, 18),
+      new THREE.MeshStandardMaterial({ color: 0xf4cf84, roughness: 0.72 }),
+    );
+    rotli.position.y = 0.045;
+    // Cute toasted golden-brown spots on the rotli
+    const spotMat = new THREE.MeshStandardMaterial({ color: 0xc98a42, roughness: 0.8 });
+    for (const [sx, sz, r] of [[-0.08, 0.05, 0.04], [0.09, -0.04, 0.035], [0.01, 0.1, 0.03]]) {
+      const spot = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.008, 8), spotMat);
+      spot.position.set(sx, 0.068, sz);
+      g.add(spot);
+    }
+    g.add(tray, rotli);
+  } else if (kind === "mangoes") {
+    const mango = new THREE.Mesh(
+      new THREE.SphereGeometry(0.2, 14, 12),
+      new THREE.MeshStandardMaterial({ color: 0xffa62b, emissive: 0x6b3200, emissiveIntensity: 0.12, roughness: 0.4 }),
+    );
+    mango.scale.set(1.18, 0.92, 0.92);
+    mango.rotation.z = 0.25;
+    mango.position.y = 0.12;
+    const leaf = new THREE.Mesh(
+      new THREE.SphereGeometry(0.09, 10, 8),
+      new THREE.MeshStandardMaterial({ color: 0x3da854, roughness: 0.55 }),
+    );
+    leaf.scale.set(1.5, 0.3, 0.7);
+    leaf.position.set(0.06, 0.3, 0);
+    leaf.rotation.z = 0.4;
+    g.add(mango, leaf);
+  } else if (kind === "ladoos") {
+    const dish = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.24, 0.2, 0.035, 16),
+      new THREE.MeshStandardMaterial({ color: 0xdba948, metalness: 0.35, roughness: 0.35 }),
+    );
+    const ladoo = new THREE.Mesh(
+      new THREE.SphereGeometry(0.18, 14, 14),
+      new THREE.MeshStandardMaterial({ color: 0xf59e1d, emissive: 0x6b3800, emissiveIntensity: 0.15, roughness: 0.55 }),
+    );
+    ladoo.position.y = 0.16;
+    g.add(dish, ladoo);
+  } else if (kind === "lotus") {
+    const pad = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.28, 0.28, 0.03, 18),
+      new THREE.MeshStandardMaterial({ color: 0x3ca364, roughness: 0.6 }),
+    );
+    const petalMat = new THREE.MeshStandardMaterial({ color: 0xff85b3, emissive: 0x6b183a, emissiveIntensity: 0.15, roughness: 0.45 });
+    for (let p = 0; p < 6; p++) {
+      const a = (p * Math.PI * 2) / 6;
+      const petal = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), petalMat);
+      petal.scale.set(0.7, 1.35, 0.45);
+      petal.position.set(Math.cos(a) * 0.12, 0.12, Math.sin(a) * 0.12);
+      petal.rotation.y = -a;
+      petal.rotation.z = 0.45;
+      g.add(petal);
+    }
+    const center = new THREE.Mesh(
+      new THREE.SphereGeometry(0.08, 10, 10),
+      new THREE.MeshStandardMaterial({ color: 0xffd54f, roughness: 0.4 }),
+    );
+    center.position.y = 0.13;
+    g.add(pad, center);
+  } else if (kind === "stars") {
+    const star = new THREE.Mesh(
+      createStarGeometry(),
+      new THREE.MeshStandardMaterial({ color: 0xffd447, emissive: 0x8a5800, emissiveIntensity: 0.22, roughness: 0.3 }),
+    );
+    star.position.y = 0.18;
+    g.add(star);
+  } else if (kind === "blocks") {
+    const palette = [0xff8c6b, 0x6bc5ff, 0xffd166, 0x76d69a, 0xc49bff];
+    const block = new THREE.Mesh(
+      new THREE.BoxGeometry(0.4, 0.4, 0.4),
+      new THREE.MeshStandardMaterial({ color: palette[index % palette.length], roughness: 0.42 }),
+    );
+    block.position.y = 0.18;
+    block.rotation.y = (index % 2 === 0 ? 1 : -1) * 0.12;
+    g.add(block);
+  } else if (kind === "stones") {
+    const palette = [0x5fd1c5, 0xffc857, 0xa892ff, 0x6bd68a, 0xff9d76];
+    const stone = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.24, 0.28, 0.18, 6),
+      new THREE.MeshStandardMaterial({ color: palette[index % palette.length], roughness: 0.4 }),
+    );
+    stone.position.y = 0.09;
+    g.add(stone);
+  } else {
+    // Festive ribbed paper lantern with gold caps & hanging tassel
+    const body = new THREE.Mesh(
+      new THREE.SphereGeometry(0.22, 14, 12),
+      new THREE.MeshStandardMaterial({
+        color: 0xffb830,
+        emissive: 0x994c00,
+        emissiveIntensity: 0.28,
+        roughness: 0.35,
+      }),
+    );
+    body.scale.set(1, 1.16, 1);
+    body.position.y = 0.2;
+    const capMat = new THREE.MeshStandardMaterial({ color: 0xa65317, roughness: 0.4 });
+    const topCap = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.055, 10), capMat);
+    topCap.position.y = 0.45;
+    const botCap = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.1, 0.05, 10), capMat);
+    botCap.position.y = -0.04;
+    const tassel = new THREE.Mesh(
+      new THREE.ConeGeometry(0.05, 0.14, 8),
+      new THREE.MeshStandardMaterial({ color: 0xe85545, roughness: 0.5 }),
+    );
+    tassel.position.y = -0.13;
+    g.add(body, topCap, botCap, tassel);
+  }
+
+  // Soft glowing base ring shown when lit or highlighted
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.24, 0.32, 20),
+    new THREE.MeshBasicMaterial({ color: 0xffe26a, side: THREE.DoubleSide, transparent: true, opacity: 0.0 }),
+  );
+  ring.name = "glowRing";
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.y = -0.03;
+  g.add(ring);
+
+  return g;
+}
+
+interface PropEntry {
+  group: THREE.Group;
+  index: number;
+  baseX: number;
+  baseY: number;
+  baseZ: number;
+  /** Initial separated X for addition slide-together demos. */
+  startX: number;
+  isGone: boolean;
+}
+
+function buildStageProps(
+  kind: PropKind,
+  count: number,
+  groupASize?: number,
+  dimmedFromIndex?: number,
+  isDemoAdd?: boolean,
+): PropEntry[] {
+  const entries: PropEntry[] = [];
+  const safeCount = Math.max(0, Math.min(12, count));
+  const cols = safeCount <= 5 ? Math.max(1, safeCount) : safeCount <= 10 ? 5 : 6;
 
   for (let i = 0; i < safeCount; i++) {
-    const g = new THREE.Group();
-    const cols = safeCount <= 5 ? safeCount : 5;
+    const g = createSingleProp(kind, i);
     const row = Math.floor(i / cols);
     const col = i % cols;
-    const x = -0.25 + col * 0.62 - ((Math.min(safeCount, cols) - 1) * 0.31) + 0.95;
-    const y = row === 0 ? 0.56 : 0.08;
-    const z = row * 0.42;
+    const rowCount = row === 0 ? Math.min(safeCount, cols) : safeCount - cols;
+    const spacing = safeCount > 8 ? 0.56 : 0.64;
+    const centerOffset = ((rowCount - 1) * spacing) / 2;
 
-    if (kind === "rotlis") {
-      // 3D Brass tray + warm golden rotli disc
-      const tray = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.28, 0.24, 0.05, 16),
-        new THREE.MeshStandardMaterial({ color: 0xd9a84e, metalness: 0.35, roughness: 0.35 }),
-      );
-      const rotli = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.23, 0.23, 0.045, 16),
-        new THREE.MeshStandardMaterial({ color: 0xf4cf84, roughness: 0.65 }),
-      );
-      rotli.position.y = 0.05;
-      g.add(tray, rotli);
-    } else if (kind === "blocks") {
-      const palette = [0xff8c6b, 0x6bc5ff, 0xffd166, 0x76d69a, 0xc49bff];
-      const block = new THREE.Mesh(
-        new THREE.BoxGeometry(0.44, 0.44, 0.44),
-        new THREE.MeshStandardMaterial({ color: palette[i % palette.length], roughness: 0.4 }),
-      );
-      block.rotation.y = (i % 2 === 0 ? 1 : -1) * 0.14;
-      g.add(block);
-    } else if (kind === "stones") {
-      const palette = [0x6fd3c8, 0xffc857, 0x6fd3c8, 0xffc857, 0x6fd3c8];
-      const stone = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.25, 0.29, 0.18, 7),
-        new THREE.MeshStandardMaterial({ color: palette[i % palette.length], roughness: 0.5 }),
-      );
-      g.add(stone);
-    } else {
-      // Glowing 3D festival lanterns / diyas
-      const body = new THREE.Mesh(
-        new THREE.SphereGeometry(0.21, 14, 14),
-        new THREE.MeshStandardMaterial({ color: 0xffb830, emissive: 0x8a4500, emissiveIntensity: 0.35, roughness: 0.35 }),
-      );
-      body.scale.set(1, 1.15, 1);
-      const cap = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.11, 0.13, 0.06, 10),
-        new THREE.MeshStandardMaterial({ color: 0x9c4f18 }),
-      );
-      cap.position.y = 0.24;
-      g.add(body, cap);
+    // Position props clearly to the right of the character (character at x = -1.65)
+    const compactSpacing = safeCount > 8 ? 0.5 : 0.56;
+    const baseX = 0.65 + col * compactSpacing - ((rowCount - 1) * compactSpacing) / 2;
+    const baseY = row === 0 ? 0.38 : 0.05;
+    const baseZ = row === 0 ? -0.1 : 0.58;
+
+    let startX = baseX;
+    if (isDemoAdd && groupASize && groupASize > 0 && groupASize < safeCount) {
+      startX = i < groupASize ? baseX - 0.55 : baseX + 0.55;
+    } else if (groupASize && groupASize > 0 && groupASize < safeCount && safeCount <= 10) {
+      // Gentle visual group separation in turn mode for A + B
+      const gap = i < groupASize ? -0.16 : 0.22;
+      startX = baseX + gap;
     }
 
-    g.position.set(x, y, z);
+    const isGone = dimmedFromIndex !== undefined && i >= dimmedFromIndex;
+    g.position.set(isGone ? baseX + 0.45 : startX, isGone ? baseY + 0.48 : baseY, baseZ);
     g.userData.propIndex = i;
-    g.userData.baseY = y;
     g.traverse((obj) => {
       obj.userData.propIndex = i;
     });
-    props.push(g);
+
+    entries.push({ group: g, index: i, baseX: isDemoAdd ? baseX : startX, baseY, baseZ, startX, isGone });
   }
-  return props;
+  return entries;
+}
+
+/** Builds 3D Tens-Lantern Bundles + Ones-Diyas for 2-digit place-value building. */
+function buildTensOnesProps(tensCount: number, onesCount: number): THREE.Group[] {
+  const groups: THREE.Group[] = [];
+  const safeTens = Math.max(0, Math.min(9, tensCount));
+  const safeOnes = Math.max(0, Math.min(9, onesCount));
+
+  // Tens bundles on the left side of the tray (tall glowing golden lantern stacks)
+  for (let i = 0; i < safeTens; i++) {
+    const col = i % 3;
+    const row = Math.floor(i / 3);
+    const stack = new THREE.Group();
+    const l1 = createSingleProp("lanterns", i);
+    const l2 = createSingleProp("lanterns", i);
+    l2.position.y = 0.46;
+    l2.scale.setScalar(0.88);
+    stack.add(l1, l2);
+    stack.position.set(-0.22 + col * 0.48, 0.08 + row * 0.04, -0.3 + row * 0.42);
+    stack.scale.setScalar(0.82);
+    groups.push(stack);
+  }
+
+  // Ones diyas on the right side of the tray (all lit!)
+  for (let i = 0; i < safeOnes; i++) {
+    const col = i % 3;
+    const row = Math.floor(i / 3);
+    const diya = createSingleProp("diyas", i);
+    diya.position.set(1.25 + col * 0.46, 0.08 + row * 0.03, -0.25 + row * 0.44);
+    diya.scale.setScalar(0.88);
+    groups.push(diya);
+  }
+
+  return groups;
 }
 
 export function ThreeStage({
   mode,
   host = "milo",
   pose = "talking",
-  propKind = "lanterns",
-  propCount = 6,
-  highlightCount = 0,
+  propKind = "diyas",
+  propCount = 5,
+  litIndices,
+  dimmedFromIndex,
+  groupASize,
+  demoAnimation = "count",
+  tensCount,
+  onesCount,
   demoReplayKey = 0,
+  hintPulseKey = 0,
+  hintTargetCount = 0,
   wearable,
   onTapCharacter,
   onTapProp,
@@ -374,27 +672,38 @@ export function ThreeStage({
 }: ThreeStageProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [fallback, setFallback] = useState(false);
-  const [tappedProps, setTappedProps] = useState<Set<number>>(() => new Set());
+
   const poseRef = useRef<CharacterPose>(pose);
-  const highlightRef = useRef<number>(highlightCount);
-  const tappedRef = useRef<Set<number>>(tappedProps);
+  const litSetRef = useRef<Set<number>>(new Set(litIndices ?? []));
+  const hintStartRef = useRef<number>(-999);
+  const hintTargetRef = useRef<number>(hintTargetCount);
+  const onTapCharacterRef = useRef(onTapCharacter);
+  const onTapPropRef = useRef(onTapProp);
 
   useEffect(() => {
     poseRef.current = pose;
   }, [pose]);
 
   useEffect(() => {
-    highlightRef.current = highlightCount;
-  }, [highlightCount]);
+    litSetRef.current = new Set(litIndices ?? []);
+  }, [litIndices]);
 
   useEffect(() => {
-    tappedRef.current = tappedProps;
-  }, [tappedProps]);
+    hintTargetRef.current = hintTargetCount;
+  }, [hintTargetCount]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setTappedProps(new Set());
-  }, [mode, propKind, propCount, demoReplayKey]);
+    onTapCharacterRef.current = onTapCharacter;
+    onTapPropRef.current = onTapProp;
+  }, [onTapCharacter, onTapProp]);
+
+  useEffect(() => {
+    if (hintPulseKey > 0) {
+      hintStartRef.current = performance.now() / 1000;
+    }
+  }, [hintPulseKey]);
+
+  const isTensOnes = tensCount !== undefined || onesCount !== undefined;
 
   useEffect(() => {
     const container = mountRef.current;
@@ -410,309 +719,402 @@ export function ThreeStage({
     }
 
     const width = container.clientWidth || 360;
-    const height = container.clientHeight || 240;
+    const height = container.clientHeight || 320;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(width, height);
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
     container.innerHTML = "";
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const isHome = mode === "home" || mode === "celebrate";
-    scene.background = new THREE.Color(isHome ? 0x2a235e : 0xfef0d2);
+    const isNight = mode === "home" || mode === "celebrate";
+    scene.background = new THREE.Color(isNight ? 0x1d1c44 : 0xfff5de);
 
-    const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 60);
-    camera.position.set(0, 1.85, isHome ? 5.6 : 5.2);
-    camera.lookAt(0, 0.85, 0);
+    const aspect = width / Math.max(1, height);
+    const camera = new THREE.PerspectiveCamera(40, aspect, 0.1, 50);
+    const applyCamera = (w: number, h: number) => {
+      const asp = w / Math.max(1, h);
+      const portraitPull = asp < 1.25 ? 1.25 / Math.max(0.76, asp) : 1.0;
+      if (mode === "home" || mode === "celebrate") {
+        camera.position.set(0, 2.05 + (portraitPull - 1) * 0.4, 5.95 * portraitPull);
+        camera.lookAt(0, 0.92, 0);
+      } else {
+        camera.position.set(0.08, 2.35 + (portraitPull - 1) * 0.55, 5.65 * portraitPull);
+        camera.lookAt(0.1, 0.78, 0);
+      }
+      camera.aspect = asp;
+      camera.updateProjectionMatrix();
+    };
+    applyCamera(width, height);
 
     // Warm storybook lighting
-    const hemi = new THREE.HemisphereLight(isHome ? 0xffe9b8 : 0xffffff, 0x3b7a57, isHome ? 1.15 : 1.35);
-    scene.add(hemi);
-    const key = new THREE.DirectionalLight(0xfff4d6, isHome ? 1.1 : 1.25);
-    key.position.set(3, 6, 5);
-    scene.add(key);
-    const warmPoint = new THREE.PointLight(0xffbe42, isHome ? 1.4 : 0.7, 12);
-    warmPoint.position.set(0, 2.2, 2.2);
-    scene.add(warmPoint);
+    scene.add(new THREE.AmbientLight(isNight ? 0xb4b8e8 : 0xfff4e0, isNight ? 1.05 : 1.15));
+    const keyLight = new THREE.DirectionalLight(0xfff1cc, 1.25);
+    keyLight.position.set(3.5, 5.5, 4.5);
+    scene.add(keyLight);
+    const fillLight = new THREE.DirectionalLight(isNight ? 0x8090ff : 0xffd2a6, 0.6);
+    fillLight.position.set(-4, 3, 2);
+    scene.add(fillLight);
 
-    // Rolling 3D green meadow hill
-    const hill = new THREE.Mesh(
-      new THREE.CylinderGeometry(5.5, 6.2, 1.2, 28),
-      new THREE.MeshStandardMaterial({ color: isHome ? 0x276b56 : 0x5ab57a, roughness: 0.8 }),
+    // Cozy storybook stage island
+    const grass = new THREE.Mesh(
+      new THREE.CylinderGeometry(4.4, 4.7, 0.45, 28),
+      new THREE.MeshStandardMaterial({ color: isNight ? 0x2c5c4a : 0x62a86f, roughness: 0.85 }),
     );
-    hill.position.y = -0.6;
-    scene.add(hill);
+    grass.position.y = -0.35;
+    scene.add(grass);
 
-    // Warm wooden stage / path disc
-    const path = new THREE.Mesh(
-      new THREE.CylinderGeometry(2.7, 2.8, 0.08, 28),
-      new THREE.MeshStandardMaterial({ color: isHome ? 0xd8b174 : 0xf5d69c, roughness: 0.7 }),
+    const matDisc = new THREE.Mesh(
+      new THREE.CylinderGeometry(2.9, 3.0, 0.14, 24),
+      new THREE.MeshStandardMaterial({ color: isNight ? 0xc29e69 : 0xe9cf9e, roughness: 0.8 }),
     );
-    path.position.y = 0.01;
-    scene.add(path);
+    matDisc.position.y = -0.07;
+    scene.add(matDisc);
 
-    // Background 3D storybook touches (trees, moon, glowing stars)
-    if (isHome) {
+    // Background scenery for home & celebrate
+    if (isNight) {
       const moon = new THREE.Mesh(
         new THREE.SphereGeometry(0.42, 16, 16),
-        new THREE.MeshBasicMaterial({ color: 0xffe9a3 }),
+        new THREE.MeshBasicMaterial({ color: 0xfff2ad }),
       );
-      moon.position.set(2.8, 2.9, -3.8);
+      moon.position.set(2.35, 3.15, -3.5);
       scene.add(moon);
 
-      // Cute low-poly trees
-      for (const [tx, tz] of [[-2.6, -2.0], [2.7, -2.2]]) {
-        const trunk = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.12, 0.16, 0.8, 8),
-          new THREE.MeshStandardMaterial({ color: 0x7a4c28 }),
-        );
-        trunk.position.set(tx, 0.4, tz);
-        const foliage = new THREE.Mesh(
-          new THREE.ConeGeometry(0.65, 1.4, 7),
-          new THREE.MeshStandardMaterial({ color: 0x237352, roughness: 0.7 }),
-        );
-        foliage.position.set(tx, 1.25, tz);
-        scene.add(trunk, foliage);
+      const treeMat = new THREE.MeshStandardMaterial({ color: 0x27634d, roughness: 0.8 });
+      for (const [tx, tz, s] of [[-2.9, -2.1, 1.0], [2.9, -2.2, 0.92]]) {
+        const tree = new THREE.Mesh(new THREE.ConeGeometry(0.65 * s, 1.75 * s, 8), treeMat);
+        tree.position.set(tx, 0.72, tz);
+        scene.add(tree);
       }
 
-      // Cozy glowing bakery cottage silhouette behind friends
-      const cottage = new THREE.Mesh(
-        new THREE.BoxGeometry(1.5, 1.05, 1.1),
-        new THREE.MeshStandardMaterial({ color: 0xf0cfa2, roughness: 0.7 }),
+      const house = new THREE.Group();
+      house.position.set(0, 0.45, -2.55);
+      const wall = new THREE.Mesh(
+        new THREE.BoxGeometry(1.4, 0.95, 0.9),
+        new THREE.MeshStandardMaterial({ color: 0xf7dca8, roughness: 0.7 }),
       );
-      cottage.position.set(0, 0.52, -2.5);
       const roof = new THREE.Mesh(
-        new THREE.ConeGeometry(1.25, 0.8, 4),
-        new THREE.MeshStandardMaterial({ color: 0xc95a2b, roughness: 0.6 }),
+        new THREE.ConeGeometry(1.15, 0.75, 4),
+        new THREE.MeshStandardMaterial({ color: 0xd96834, roughness: 0.65 }),
       );
+      roof.position.y = 0.82;
       roof.rotation.y = Math.PI / 4;
-      roof.position.set(0, 1.44, -2.5);
-      const win = new THREE.Mesh(
-        new THREE.BoxGeometry(0.42, 0.34, 0.05),
-        new THREE.MeshBasicMaterial({ color: 0xffe26b }),
-      );
-      win.position.set(0, 0.62, -1.93);
-      scene.add(cottage, roof, win);
+      house.add(wall, roof);
+      scene.add(house);
     }
 
-    // Characters on stage
+    // Characters
     const rigs: CharacterRig[] = [];
     if (mode === "home" || mode === "celebrate") {
-      const lineup: { id: CharacterId; x: number; z: number; scale: number }[] = [
-        { id: "milo", x: -1.45, z: 0.1, scale: 0.96 },
-        { id: "dipa", x: -0.45, z: 0.38, scale: 0.94 },
-        { id: "tara", x: 0.55, z: 0.25, scale: 0.94 },
-        { id: "pip", x: 1.5, z: 0.08, scale: 0.94 },
+      const lineup: { id: CharacterId; x: number; z: number }[] = [
+        { id: "milo", x: -1.68, z: 0.15 },
+        { id: "dipa", x: -0.56, z: 0.35 },
+        { id: "tara", x: 0.56, z: 0.35 },
+        { id: "pip", x: 1.68, z: 0.15 },
       ];
       for (const item of lineup) {
-        const rig = buildCharacter(item.id, item.id === "dipa" || item.id === "milo" ? wearable : undefined);
-        rig.root.position.set(item.x, 0, item.z);
-        rig.root.scale.setScalar(item.scale);
-        rig.root.rotation.y = -item.x * 0.14;
+        const rig = buildCharacter(item.id, item.id === host ? wearable : undefined);
+        rig.baseX = item.x;
+        rig.root.position.set(item.x, rig.baseY, item.z);
+        rig.root.scale.setScalar(0.86);
         scene.add(rig.root);
         rigs.push(rig);
       }
     } else {
       const rig = buildCharacter(host, wearable);
-      rig.root.position.set(-1.35, 0, 0.25);
-      rig.root.rotation.y = 0.38;
+      rig.baseX = -1.42;
+      rig.root.position.set(-1.42, rig.baseY, 0.12);
+      rig.root.rotation.y = 0.28;
       scene.add(rig.root);
       rigs.push(rig);
     }
 
-    // Interactive 3D Props in demo / turn mode
-    const props: THREE.Group[] = mode === "demo" || mode === "turn" ? buildProps(propKind, propCount) : [];
-    for (const p of props) scene.add(p);
-
-    // Floating celebration sparkles
-    const sparkles: THREE.Mesh[] = [];
-    const sparkGeo = new THREE.OctahedronGeometry(0.08, 0);
-    const sparkColors = [0xffe066, 0xff9eb5, 0x7dd3fc, 0x86efac];
-    for (let i = 0; i < 16; i++) {
-      const sp = new THREE.Mesh(
-        sparkGeo,
-        new THREE.MeshBasicMaterial({ color: sparkColors[i % sparkColors.length] }),
-      );
-      sp.position.set((Math.random() - 0.5) * 4.4, 0.5 + Math.random() * 2.2, (Math.random() - 0.5) * 1.8);
-      sp.visible = mode === "celebrate" || mode === "home";
-      scene.add(sp);
-      sparkles.push(sp);
+    // Interactive 3D Props
+    let propEntries: PropEntry[] = [];
+    let tensOnesGroups: THREE.Group[] = [];
+    if (mode === "demo" || mode === "turn") {
+      if (isTensOnes) {
+        tensOnesGroups = buildTensOnesProps(tensCount ?? 0, onesCount ?? 0);
+        for (const g of tensOnesGroups) scene.add(g);
+      } else if (propCount > 0) {
+        propEntries = buildStageProps(
+          propKind,
+          propCount,
+          groupASize,
+          dimmedFromIndex,
+          mode === "demo" && demoAnimation === "add",
+        );
+        for (const entry of propEntries) scene.add(entry.group);
+      }
     }
 
-    // Raycaster for tapping 3D characters & 3D props
+    // Floating celebration / firefly sparkles
+    const sparkles: THREE.Mesh[] = [];
+    if (isNight) {
+      const colors = [0xffe066, 0xff8fab, 0x80ed99, 0x72efdd];
+      for (let i = 0; i < 16; i++) {
+        const sp = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.08, 0),
+          new THREE.MeshBasicMaterial({ color: colors[i % colors.length] }),
+        );
+        sp.position.set((Math.random() - 0.5) * 5.2, 0.8 + Math.random() * 2.5, (Math.random() - 0.5) * 2.2);
+        sp.userData.phase = Math.random() * Math.PI * 2;
+        scene.add(sp);
+        sparkles.push(sp);
+      }
+    }
+
+    // Raycaster for direct 3D tapping on characters & props
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
-
-    const handleClick = (ev: MouseEvent) => {
+    const handlePointerDown = (ev: PointerEvent) => {
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
-
-      if (props.length > 0) {
-        const propHits = raycaster.intersectObjects(props, true);
-        if (propHits.length > 0) {
-          const idx = propHits[0].object.userData.propIndex as number | undefined;
-          if (idx !== undefined) {
-            playPop();
-            const next = new Set(tappedRef.current);
-            if (next.has(idx)) next.delete(idx);
-            else next.add(idx);
-            setTappedProps(next);
-            onTapProp?.(idx, next.size);
-            return;
-          }
+      const hits = raycaster.intersectObjects(scene.children, true);
+      for (const hit of hits) {
+        const pIdx = hit.object.userData.propIndex as number | undefined;
+        if (typeof pIdx === "number" && mode === "turn") {
+          playPop();
+          onTapPropRef.current?.(pIdx);
+          return;
         }
-      }
-
-      const charRoots = rigs.map((r) => r.root);
-      const charHits = raycaster.intersectObjects(charRoots, true);
-      if (charHits.length > 0) {
-        const cid = charHits[0].object.userData.characterId as CharacterId | undefined;
+        const cid = hit.object.userData.characterId as CharacterId | undefined;
         if (cid) {
           playBounce();
-          const rig = rigs.find((r) => r.id === cid);
-          if (rig) rig.jumpTime = 0.55;
-          onTapCharacter?.(cid);
+          onTapCharacterRef.current?.(cid);
+          return;
         }
       }
     };
+    renderer.domElement.addEventListener("pointerdown", handlePointerDown);
 
-    renderer.domElement.addEventListener("click", handleClick);
-
-    const handleResize = () => {
+    const onResize = () => {
       if (!container) return;
       const w = container.clientWidth || 360;
-      const h = container.clientHeight || 240;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
+      const h = container.clientHeight || 320;
+      applyCamera(w, h);
       renderer.setSize(w, h);
     };
-    window.addEventListener("resize", handleResize);
+    window.addEventListener("resize", onResize);
 
-    // Smooth animation loop
     let rafId = 0;
-    const clock = new THREE.Clock();
+    const startSec = performance.now() / 1000;
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
-      const dt = Math.min(clock.getDelta(), 0.05);
-      const t = clock.elapsedTime;
+      const nowSec = performance.now() / 1000;
+      const t = nowSec - startSec;
       const curPose = poseRef.current;
 
+      // Animate characters with expressive nodding, arm gestures, and bounce!
       for (let i = 0; i < rigs.length; i++) {
-        const rig = rigs[i];
-        const phaseOffset = i * 1.1;
-        let yOffset = Math.sin(t * 2.4 + phaseOffset) * 0.05;
-
-        if (rig.jumpTime > 0) {
-          rig.jumpTime = Math.max(0, rig.jumpTime - dt);
-          yOffset += Math.sin((rig.jumpTime / 0.55) * Math.PI) * 0.45;
-        }
-
+        const r = rigs[i];
+        const phase = i * 1.1;
         if (mode === "celebrate" || curPose === "celebrating") {
-          yOffset += Math.abs(Math.sin(t * 6.5 + phaseOffset)) * 0.28;
-          rig.rightArm.rotation.z = -1.2 + Math.sin(t * 10 + phaseOffset) * 0.35;
-          rig.head.rotation.z = Math.sin(t * 5 + phaseOffset) * 0.12;
-          rig.mouth.scale.y = 1.0;
-          rig.lightbulb.visible = false;
+          r.root.position.y = r.baseY + Math.abs(Math.sin(t * 5.8 + phase)) * 0.36;
+          r.leftArm.rotation.z = 0.8 + Math.sin(t * 10 + phase) * 0.5;
+          r.rightArm.rotation.z = -0.8 - Math.sin(t * 10 + phase) * 0.5;
+          r.head.rotation.z = Math.sin(t * 6 + phase) * 0.14;
+          r.head.rotation.x = 0;
+          r.mouth.scale.y = 0.85;
+          r.thinkBulb.visible = false;
         } else if (curPose === "thinking") {
-          rig.head.rotation.z = 0.18 + Math.sin(t * 2) * 0.05;
-          rig.rightArm.rotation.z = -0.3;
-          rig.mouth.scale.y = 0.4;
-          rig.lightbulb.visible = true;
-          rig.lightbulb.position.y = 1.62 + Math.sin(t * 3.5) * 0.06;
+          r.root.position.y = r.baseY + Math.sin(t * 2.2 + phase) * 0.03;
+          r.head.rotation.z = Math.sin(t * 2.5) * 0.16;
+          r.head.rotation.x = -0.05;
+          r.leftArm.rotation.z = 0.5;
+          r.rightArm.rotation.z = -0.95 + Math.sin(t * 3) * 0.12;
+          r.mouth.scale.y = 0.35;
+          r.thinkBulb.visible = true;
+          r.thinkBulb.position.y = 1.92 + Math.sin(t * 5) * 0.06;
         } else if (curPose === "talking" || curPose === "pointing") {
-          rig.head.rotation.z = Math.sin(t * 3.2) * 0.07;
-          rig.rightArm.rotation.z = -0.75 + Math.sin(t * 7.5) * 0.32;
-          rig.mouth.scale.y = 0.45 + Math.abs(Math.sin(t * 11)) * 0.65;
-          rig.lightbulb.visible = false;
+          // Lively conversational nodding, arm gesturing, and mouth movement
+          r.root.position.y = r.baseY + Math.abs(Math.sin(t * 4.2 + phase)) * 0.075;
+          r.head.rotation.x = Math.sin(t * 5.5 + phase) * 0.1;
+          r.head.rotation.z = Math.sin(t * 2.6 + phase) * 0.07;
+          r.mouth.scale.y = 0.38 + Math.abs(Math.sin(t * 11 + phase)) * 0.62;
+          r.leftArm.rotation.z = 0.55 + Math.sin(t * 5.5 + phase) * 0.25;
+          r.rightArm.rotation.z =
+            curPose === "pointing"
+              ? -1.25 + Math.sin(t * 6) * 0.22
+              : -0.55 - Math.cos(t * 5.5 + phase) * 0.28;
+          r.thinkBulb.visible = false;
         } else {
-          rig.head.rotation.z = Math.sin(t * 1.8 + phaseOffset) * 0.05;
-          rig.rightArm.rotation.z = -0.5 + Math.sin(t * 2.2 + phaseOffset) * 0.12;
-          rig.mouth.scale.y = 0.45;
-          rig.lightbulb.visible = false;
+          r.root.position.y = r.baseY + Math.sin(t * 2.2 + phase) * 0.04;
+          r.head.rotation.z = Math.sin(t * 1.4 + phase) * 0.04;
+          r.head.rotation.x = 0;
+          r.leftArm.rotation.z = 0.55 + Math.sin(t * 2 + phase) * 0.06;
+          r.rightArm.rotation.z = -0.55 - Math.sin(t * 2 + phase) * 0.06;
+          r.mouth.scale.y = 0.42;
+          r.thinkBulb.visible = false;
         }
-
-        rig.root.position.y = rig.baseY + yOffset;
       }
 
-      // Animate 3D props: sequential light-up in demo mode, or interactive glow when tapped/highlighted
-      const demoLit = mode === "demo" ? Math.min(props.length, Math.floor(t * 1.6) + 1) : highlightRef.current;
-      for (let i = 0; i < props.length; i++) {
-        const p = props[i];
-        const isLit = i < demoLit || tappedRef.current.has(i);
-        const baseY = (p.userData.baseY as number) ?? 0.3;
-        p.position.y = baseY + (isLit ? 0.1 + Math.sin(t * 4 + i) * 0.05 : Math.sin(t * 1.5 + i) * 0.02);
-        p.scale.setScalar(isLit ? 1.14 : 0.94);
-        p.rotation.y = isLit ? Math.sin(t * 2.2 + i) * 0.25 : 0;
+      // Warm golden hint pulse wave on miss
+      const hintAge = nowSec - hintStartRef.current;
+      const hintActive = hintAge >= 0 && hintAge < 3.2;
+
+      // Animate stage props
+      for (const entry of propEntries) {
+        const { group: p, index: i, baseX, baseY, startX, isGone } = entry;
+        let isLit = false;
+        let popScale = 1.0;
+
+        if (mode === "demo") {
+          // One-by-one appearance as character counts/demonstrates
+          const appearAt = 0.25 + i * 0.38;
+          const localAge = t - appearAt;
+          if (localAge < 0) {
+            popScale = 0.001;
+          } else if (localAge < 0.3) {
+            const k = localAge / 0.3;
+            popScale = Math.min(1.18, k * 1.25);
+          } else {
+            popScale = 1.0 + Math.sin(t * 3 + i) * 0.03;
+            isLit = true;
+          }
+
+          // Slide two groups together for addition demo!
+          if (demoAnimation === "add") {
+            const slideStart = 0.5 + propEntries.length * 0.38;
+            const slideProg = Math.max(0, Math.min(1, (t - slideStart) / 0.95));
+            const ease = slideProg * slideProg * (3 - 2 * slideProg);
+            p.position.x = startX + (baseX - startX) * ease;
+          } else if (demoAnimation === "takeaway" && groupASize && i >= groupASize - 2) {
+            // Take-away items float gently up & aside after pause
+            const fadeStart = 0.8 + propEntries.length * 0.32;
+            const fadeProg = Math.max(0, Math.min(1, (t - fadeStart) / 0.9));
+            p.position.y = baseY + fadeProg * 0.55;
+            p.position.x = baseX + fadeProg * 0.55;
+            isLit = fadeProg < 0.4;
+          } else {
+            p.position.y = baseY + (isLit ? Math.sin(t * 3.5 + i) * 0.05 : 0);
+          }
+        } else {
+          // Interactive turn mode
+          isLit = litSetRef.current.has(i);
+          const hintWaveIdx = Math.floor(hintAge / 0.35);
+          const inHintWave =
+            hintActive && !isGone && i < Math.max(1, hintTargetRef.current) && i <= hintWaveIdx;
+
+          if (inHintWave) {
+            isLit = true;
+            popScale = 1.16 + Math.sin(t * 9 + i) * 0.06;
+          } else if (isLit) {
+            popScale = 1.12;
+          } else if (isGone) {
+            popScale = 0.72;
+          } else {
+            // Subtle inviting pulse on unlit props
+            popScale = 0.96 + Math.sin(t * 3 + i * 0.7) * 0.03;
+          }
+
+          if (!isGone) {
+            p.position.y = baseY + (isLit ? 0.1 + Math.sin(t * 4.5 + i) * 0.04 : 0);
+          }
+        }
+
+        p.scale.setScalar(popScale);
+
+        // Update diya flame & glow ring smoothly
+        const flame = p.getObjectByName("flame");
+        if (flame) {
+          if (isLit && !isGone) {
+            flame.scale.set(
+              1 + Math.sin(t * 15 + i) * 0.08,
+              1 + Math.sin(t * 19 + i * 1.3) * 0.14,
+              1 + Math.cos(t * 14 + i) * 0.08,
+            );
+          } else {
+            flame.scale.setScalar(0.001);
+          }
+        }
+        const ring = p.getObjectByName("glowRing") as THREE.Mesh | undefined;
+        if (ring && ring.material instanceof THREE.MeshBasicMaterial) {
+          ring.material.opacity = isLit && !isGone ? 0.55 + Math.sin(t * 5 + i) * 0.15 : 0.0;
+        }
       }
 
-      // Animate sparkles
-      const showSparks = mode === "celebrate" || curPose === "celebrating" || mode === "home";
-      for (let i = 0; i < sparkles.length; i++) {
-        const sp = sparkles[i];
-        sp.visible = showSparks;
-        if (showSparks) {
-          sp.rotation.y += dt * 2.4;
-          sp.position.y += dt * (mode === "home" ? 0.18 : 0.65);
-          if (sp.position.y > 2.9) sp.position.y = 0.4;
+      // Gentle float on tens/ones builder props
+      for (let i = 0; i < tensOnesGroups.length; i++) {
+        const g = tensOnesGroups[i];
+        const flame = g.getObjectByName("flame");
+        if (flame) {
+          flame.scale.set(1, 1 + Math.sin(t * 18 + i) * 0.12, 1);
         }
+      }
+
+      for (const sp of sparkles) {
+        sp.rotation.y = t * 2;
+        sp.position.y += Math.sin(t * 2.5 + sp.userData.phase) * 0.003;
       }
 
       renderer.render(scene, camera);
     };
-
     animate();
 
     return () => {
       cancelAnimationFrame(rafId);
-      window.removeEventListener("resize", handleResize);
-      renderer.domElement.removeEventListener("click", handleClick);
+      window.removeEventListener("resize", onResize);
+      renderer.domElement.removeEventListener("pointerdown", handlePointerDown);
       renderer.dispose();
     };
-  }, [mode, host, propKind, propCount, demoReplayKey, wearable, onTapCharacter, onTapProp]);
+  }, [mode, host, propKind, propCount, groupASize, dimmedFromIndex, demoAnimation, isTensOnes, tensCount, onesCount, demoReplayKey, wearable]);
 
+  // Accessible 2D WebGL fallback matching exact story props
   if (fallback) {
     const info = CHARACTERS[host];
+    const emoji = propEmoji(propKind);
+    const litSet = new Set(litIndices ?? []);
     return (
       <div
-        data-testid="three-stage-fallback"
         className={cn(
-          "flex h-56 w-full flex-col items-center justify-center rounded-[24px] border-2 border-edge bg-gradient-to-b from-[#FFF3D1] to-[#E5F7EC] p-4 text-center sm:h-64",
+          "relative flex h-full w-full flex-col items-center justify-end overflow-hidden rounded-3xl border-2 border-amber-300/60 bg-gradient-to-b from-amber-50 via-orange-50 to-emerald-100 p-4",
           className,
         )}
       >
-        <div className="text-6xl bob">{info.emoji}</div>
-        <p className="head mt-2 text-lg text-ink">{info.name} is ready!</p>
+        <div className="flex w-full items-end justify-around gap-3 pb-2">
+          <button
+            type="button"
+            onClick={() => onTapCharacter?.(host)}
+            className="flex flex-col items-center gap-1 rounded-2xl bg-white/85 px-4 py-3 shadow-sm active:scale-95"
+          >
+            <span className="text-5xl">{info.emoji}</span>
+            <span className="text-xs font-extrabold text-ink">{info.name}</span>
+          </button>
+          <div className="flex max-w-[65%] flex-wrap justify-center gap-2">
+            {Array.from({ length: Math.min(12, propCount) }).map((_, i) => {
+              const isLit = litSet.has(i);
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  onClick={() => onTapProp?.(i)}
+                  className={cn(
+                    "flex h-11 w-11 items-center justify-center rounded-full border-2 text-2xl transition active:scale-90",
+                    isLit ? "border-amber-400 bg-amber-100 shadow-md" : "border-amber-200 bg-white/80 opacity-80",
+                  )}
+                >
+                  {emoji}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
     );
   }
 
   return (
     <div
+      ref={mountRef}
       data-testid="three-stage"
       data-stage-mode={mode}
-      data-stage-host={host}
-      className={cn(
-        "relative h-56 w-full overflow-hidden rounded-[24px] border-2 border-[#D9B072] shadow-md sm:h-64",
-        className,
-      )}
-    >
-      <div ref={mountRef} className="h-full w-full cursor-pointer" />
-      {mode === "turn" && tappedProps.size > 0 && (
-        <div
-          data-testid="three-tap-counter"
-          className="pointer-events-none absolute top-2.5 right-2.5 rounded-full border-2 border-head bg-marigold px-3 py-1 text-xs font-black text-ink shadow-sm"
-        >
-          Counted: {tappedProps.size}
-        </div>
-      )}
-      {mode === "home" && (
-        <div className="pointer-events-none absolute bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-black/40 px-3 py-1 text-[11px] font-extrabold text-amber-100 backdrop-blur-xs">
-          Tap Milo, Dipa, Tara, or Pip to say hi!
-        </div>
-      )}
-    </div>
+      data-prop-kind={propKind}
+      className={cn("relative h-full w-full touch-manipulation select-none overflow-hidden", className)}
+    />
   );
 }

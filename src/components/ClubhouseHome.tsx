@@ -133,7 +133,7 @@ export function ClubhouseHome({
           pose="talking"
           wearable={equipped.wearable}
           onTapCharacter={handleTapCharacter}
-          className="h-56 sm:h-64"
+          className="h-72 rounded-2xl sm:h-80"
         />
 
         {/* Character Conversational Bubble + Big Replay Speaker */}

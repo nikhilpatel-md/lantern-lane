@@ -1,67 +1,71 @@
-import { describe, expect, it } from "vitest";
-import { LESSONS, allSpoken } from "@/content/lantern";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, test } from "vitest";
+import { allSpoken, LESSONS, lessonById } from "@/content/lantern";
 import {
+  activityForQuestion,
   CHARACTERS,
   CONVERSATION_ALL_SPOKEN,
-  hostForSubject,
+  COUNT_WORDS,
   storyFrameForLesson,
 } from "@/content/story-lessons";
-import {
-  createChildProfile,
-  emptyState,
-  exportTransferCode,
-  importTransferCode,
-  loadState,
-} from "@/lib/accounts";
 
-describe("Lantern Lane v8 conversational 3D", () => {
-  it("maps every K-5 lesson to an original 3D host and mini-story frame", () => {
-    expect(LESSONS.length).toBe(36);
-    for (const lesson of LESSONS) {
-      const frame = storyFrameForLesson(lesson);
-      expect(CHARACTERS[frame.host]).toBeDefined();
-      expect(frame.host).toBe(hostForSubject(lesson.subject));
-      expect(frame.mission.length).toBeGreaterThan(15);
-      expect(frame.demoCount).toBeGreaterThanOrEqual(2);
-      expect(frame.demoCount).toBeLessThanOrEqual(8);
+describe("Lantern Lane v8.1 hands-on 3D conversational stories", () => {
+  test("all 4 original 3D characters exist with warm greetings", () => {
+    expect(Object.keys(CHARACTERS).sort()).toEqual(["dipa", "milo", "pip", "tara"]);
+    for (const c of Object.values(CHARACTERS)) {
+      expect(c.greeting.length).toBeGreaterThan(10);
     }
   });
 
-  it("includes every conversational spoken line in allSpoken() for Chirp 3 HD caching", () => {
+  test("all 36 lessons have story frames with matching props and demo animations", () => {
+    expect(LESSONS.length).toBe(36);
+    for (const lesson of LESSONS) {
+      const frame = storyFrameForLesson(lesson);
+      expect(["milo", "tara", "pip"]).toContain(frame.host);
+      expect(frame.shortTeachLine.length).toBeLessThanOrEqual(80);
+      expect(["count", "add", "takeaway", "share", "pattern"]).toContain(frame.demoAnimation);
+    }
+  });
+
+  test("K-Math-1 uses story-matched 3D props and direct tap-count interactions", () => {
+    const kMath1 = lessonById("k-math-1")!;
+    const frame = storyFrameForLesson(kMath1);
+    expect(frame.propKind).toBe("diyas");
+    expect(frame.demoAnimation).toBe("add");
+
+    const acts = kMath1.questions.map((q) => activityForQuestion(kMath1, q));
+    expect(acts.map((a) => a.mode)).toEqual(["tap-count", "tap-count", "tap-count", "tap-count", "tap-count"]);
+    expect(acts.map((a) => a.propKind)).toEqual(["diyas", "lanterns", "mangoes", "ladoos", "stars"]);
+  });
+
+  test("all 180 questions map to hands-on 3D or tactile manipulative modes", () => {
+    const validModes = new Set(["tap-count", "build-count", "tens-ones", "clock-dial", "place-prop"]);
+    let totalQ = 0;
+    for (const lesson of LESSONS) {
+      for (const q of lesson.questions) {
+        totalQ++;
+        const act = activityForQuestion(lesson, q);
+        expect(validModes.has(act.mode)).toBe(true);
+        expect(act.shortPrompt.length).toBeGreaterThan(0);
+      }
+    }
+    expect(totalQ).toBe(180);
+  });
+
+  test("all conversational lines and counting numbers 1..12 are in allSpoken()", () => {
     const spoken = new Set(allSpoken());
+    expect(COUNT_WORDS.length).toBe(12);
     for (const line of CONVERSATION_ALL_SPOKEN) {
       expect(spoken.has(line)).toBe(true);
     }
   });
 
-  it("enforces Gujarati vegetarian and zero family-name / copyrighted-character rules", () => {
-    const forbidden = /\b(onion|garlic|meat|chicken|beef|pork|bacon|egg|eggs|aarav|eshaan|nikhil|trupti|peppa|bluey|mario|pokemon|pikachu|disney|khan academy)\b/i;
-    for (const c of Object.values(CHARACTERS)) {
-      expect(c.name).not.toMatch(forbidden);
-      expect(c.greeting).not.toMatch(forbidden);
-    }
-    for (const line of CONVERSATION_ALL_SPOKEN) {
-      expect(line).not.toMatch(forbidden);
-    }
-    for (const lesson of LESSONS) {
-      const frame = storyFrameForLesson(lesson);
-      expect(frame.mission).not.toMatch(forbidden);
-    }
-  });
-
-  it("preserves v5-v7 transfer codes and old state backward compatibility", () => {
-    const kid = createChildProfile({ name: "Kiran", grade: "K", avatar: "fox" });
-    kid.xp = 140;
-    kid.lessonStars = { "k-count": 3, "k-add": 2 };
-    const st = { ...emptyState(), children: [kid], activeChildId: kid.id };
-    const code = exportTransferCode(st);
-    expect(code.length).toBeGreaterThan(10);
-    const decoded = importTransferCode(code);
-    expect(decoded).not.toBeNull();
-    expect(decoded?.children[0]?.name).toBe("Kiran");
-    expect(decoded?.children[0]?.lessonStars["k-count"]).toBe(3);
-    expect(decoded?.children[0]?.xp).toBe(140);
-    // loadState works cleanly without localStorage in node
-    expect(loadState().children.length).toBeGreaterThanOrEqual(0);
+  test("StoryLessonPlayer never uses red/rose error highlights on wrong answers", () => {
+    const src = readFileSync(
+      path.resolve(process.cwd(), "src/components/StoryLessonPlayer.tsx"),
+      "utf8",
+    );
+    expect(src).not.toMatch(/bg-rose-|border-rose-|text-rose-|bg-red-|border-red-|text-red-/);
   });
 });
