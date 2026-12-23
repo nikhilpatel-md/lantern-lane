@@ -59,7 +59,8 @@ import { pickChant } from "@/content/street";
 import { say, sayAll, stopVoice, voice } from "@/lib/speech";
 import { Buddy } from "./Buddy";
 import { GamesArcade } from "./GamesArcade";
-import { LivingStreet } from "./LivingStreet";
+import { ClubhouseHome } from "./ClubhouseHome";
+import { StoryLessonPlayer } from "./StoryLessonPlayer";
 import { Mascot } from "./Mascot";
 import { BuddyRoom } from "./BuddyRoom";
 import { FlyingRewards, type FlyingBurst } from "./FlyingRewards";
@@ -174,13 +175,18 @@ export function App() {
       return null;
     }
     return (
-      <LessonPlayer
+      <StoryLessonPlayer
         lesson={lesson}
         child={activeChild}
         replayStart={(activeChild.lessonStars[lesson.id] ?? 0) > 0}
         onBack={() => {
           stopVoice();
           setView({ name: "home" });
+        }}
+        onOpenGames={() => {
+          stopVoice();
+          setView({ name: "home" });
+          setTab("games");
         }}
         onComplete={(starsEarned, xpEarned) => {
           updateState((prev) => recordLessonResult(prev, activeChild.id, lesson.id, starsEarned, xpEarned));
@@ -368,15 +374,12 @@ export function App() {
       {/* Content */}
       <div className="mt-3">
         {tab === "street" ? (
-          <LivingStreet
+          <ClubhouseHome
             child={activeChild}
             browseGrade={browseGrade}
             onSelectGrade={setBrowseGrade}
             onOpenLesson={(lessonId) => setView({ name: "lesson", id: lessonId })}
-            onOpenRotliKitchen={() => {
-              setLaunchGame("rotli-kitchen");
-              setTab("games");
-            }}
+            onOpenGames={() => setTab("games")}
             onOpenShop={() => setTab("shop")}
             onOpenRoom={() => setTab("room")}
           />
