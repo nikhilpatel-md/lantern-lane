@@ -1,3 +1,4 @@
+import { CONVERSATION_ALL_SPOKEN } from "./story-lessons";
 /**
  * Lantern Lane v5 universal K-5 curriculum types, voice phrases, and helpers.
  * Zero family names, 100% vegetarian/BAPS-friendly examples, teach-first lessons.
@@ -190,6 +191,7 @@ export function allSpoken(): string[] {
     TEACH_READY,
     PICK_GAME,
     ...CHEERS,
+    ...CONVERSATION_ALL_SPOKEN,
     ...HINT_PRAISE,
     WORKED_PRAISE,
     SETUP_DEVICE_LINE,
