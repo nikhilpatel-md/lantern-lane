@@ -361,7 +361,7 @@ export function activityForQuestion(lesson: Lesson, q: Question): QuestionActivi
       submode: "count-left",
       propKind,
       shortPrompt: isYoung
-        ? `${visual.gone} shared! Tap the ${propLabel(propKind)} left!`
+        ? `${visual.gone} gone! Tap the ${propLabel(propKind)} left!`
         : shortLine(q.prompt, `Tap the ${propLabel(propKind)} that stay!`),
       actionCue: CONVERSATION_SPOKEN.tapEachToCount,
       targetNumber: ansNum,

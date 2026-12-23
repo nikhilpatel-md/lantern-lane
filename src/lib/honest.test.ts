@@ -27,7 +27,7 @@ describe("v5.2 honest rewards", () => {
   });
   test("hints deepen", () => {
     const q = lessonById("g3-math-1")!.questions[0];
-    expect(hintForMiss(q, 1).text).toContain("Count the trays");
+    expect(hintForMiss(q, 1).text).toContain("7 equal groups");
     expect(hintForMiss(q, 2).text).toBe("5 trays make 30, and 2 more trays make 12.");
     expect(hintForMiss(q, 3).text).toBe(q.explain);
   });

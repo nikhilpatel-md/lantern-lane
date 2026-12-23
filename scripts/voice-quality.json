@@ -293,6 +293,13 @@
   "bytes": 7292,
   "flags": []
  },
+ "13lokp9": {
+  "text": "Think of 7 equal groups, with 6 rotlis in each group.",
+  "duration": 5.304,
+  "peak_db": -5.2,
+  "bytes": 32060,
+  "flags": []
+ },
  "13nz0yf": {
   "text": "Look closely at the trays. They do not have the same amount yet.",
   "duration": 5.928,
@@ -559,13 +566,6 @@
   "bytes": 25868,
   "flags": []
  },
- "17wvgc9": {
-  "text": "5 on the top row and 1 on the bottom makes 6 diyas.",
-  "duration": 4.032,
-  "peak_db": -2.7,
-  "bytes": 24428,
-  "flags": []
- },
  "17yk2wy": {
   "text": "15 minus 7 equals 8 stickers left.",
   "duration": 4.728,
@@ -790,6 +790,13 @@
   "bytes": 34940,
   "flags": []
  },
+ "1bmup94": {
+  "text": "7 plus 3 equals 10. There are 3 empty spots.",
+  "duration": 7.008,
+  "peak_db": -4.8,
+  "bytes": 42284,
+  "flags": []
+ },
  "1bq0pbl": {
   "text": "Which sentence uses hyperbole (extreme exaggeration for effect)?",
   "duration": 5.928,
@@ -928,13 +935,6 @@
   "duration": 4.008,
   "peak_db": -3.5,
   "bytes": 24284,
-  "flags": []
- },
- "1dkjsc0": {
-  "text": "7 plus 3 equals 10. There are 3 empty boxes.",
-  "duration": 7.968,
-  "peak_db": -6.0,
-  "bytes": 48044,
   "flags": []
  },
  "1dl2b8l": {
@@ -1413,6 +1413,13 @@
   "bytes": 46316,
   "flags": []
  },
+ "1ilp4jo": {
+  "text": "Count only the ladoos that are still on the plate. The 2 shared ones floated away.",
+  "duration": 5.976,
+  "peak_db": -4.3,
+  "bytes": 36092,
+  "flags": []
+ },
  "1in20k5": {
   "text": "(30 times 5) plus (4 times 5) equals 150 plus 20.",
   "duration": 8.328,
@@ -1868,11 +1875,11 @@
   "bytes": 20396,
   "flags": []
  },
- "1ofcrkl": {
-  "text": "The top row has 5, plus 1 more on the bottom row.",
-  "duration": 3.648,
-  "peak_db": -4.3,
-  "bytes": 22124,
+ "1ocojio": {
+  "text": "There are 7 stars lit. How many more stars do we need to make 10?",
+  "duration": 5.88,
+  "peak_db": -3.4,
+  "bytes": 35516,
   "flags": []
  },
  "1okn2i0": {
@@ -2183,6 +2190,13 @@
   "bytes": 33356,
   "flags": []
  },
+ "1s78pih": {
+  "text": "How many glowing diyas are on the stage?",
+  "duration": 3.48,
+  "peak_db": -4.8,
+  "bytes": 21116,
+  "flags": []
+ },
  "1s7b81n": {
   "text": "The suffix '-less' means 'without'. What does 'fearless' mean?",
   "duration": 6.744,
@@ -2272,13 +2286,6 @@
   "duration": 2.424,
   "peak_db": -6.9,
   "bytes": 14780,
-  "flags": []
- },
- "1stp6n6": {
-  "text": "Count only the ladoos that are not crossed out.",
-  "duration": 4.056,
-  "peak_db": -4.2,
-  "bytes": 24572,
   "flags": []
  },
  "1syvs50": {
@@ -2708,6 +2715,13 @@
   "bytes": 12044,
   "flags": []
  },
+ "1ykilxu": {
+  "text": "Count each diya once: 1, 2, 3, 4, 5, 6. There are 6 diyas.",
+  "duration": 10.248,
+  "peak_db": -4.2,
+  "bytes": 61724,
+  "flags": []
+ },
  "1ynj2q6": {
   "text": "Inference equals Text Clues plus What You Know",
   "duration": 5.16,
@@ -2881,6 +2895,13 @@
   "duration": 4.656,
   "peak_db": -4.9,
   "bytes": 28172,
+  "flags": []
+ },
+ "3yup9k": {
+  "text": "Let's count them together, one at a time!",
+  "duration": 2.688,
+  "peak_db": -6.3,
+  "bytes": 16364,
   "flags": []
  },
  "3zxj4e": {
@@ -3406,6 +3427,13 @@
   "duration": 13.08,
   "peak_db": -3.3,
   "bytes": 78716,
+  "flags": []
+ },
+ "acdwvr": {
+  "text": "Count the empty spots next to the 7 lit stars.",
+  "duration": 4.584,
+  "peak_db": -4.5,
+  "bytes": 27740,
   "flags": []
  },
  "ad3n13": {
@@ -4110,13 +4138,6 @@
   "bytes": 31772,
   "flags": []
  },
- "in3pif": {
-  "text": "How many glowing diyas are in the ten-frame?",
-  "duration": 3.576,
-  "peak_db": -7.6,
-  "bytes": 21692,
-  "flags": []
- },
  "in8s2l": {
   "text": "Almost! The fuel tank needs a little more fuel.",
   "duration": 3.888,
@@ -4306,13 +4327,6 @@
   "bytes": 24428,
   "flags": []
  },
- "l454yv": {
-  "text": "Count the empty boxes in the ten-frame.",
-  "duration": 2.928,
-  "peak_db": -6.2,
-  "bytes": 17804,
-  "flags": []
- },
  "lka4hk": {
   "text": "A petal is part of a flower.",
   "duration": 2.208,
@@ -4346,13 +4360,6 @@
   "duration": 5.208,
   "peak_db": -6.1,
   "bytes": 31484,
-  "flags": []
- },
- "magwew": {
-  "text": "Count the trays in the picture. Each tray has 6 rotlis.",
-  "duration": 6.0,
-  "peak_db": -6.1,
-  "bytes": 36236,
   "flags": []
  },
  "mdyxq": {
@@ -4458,13 +4465,6 @@
   "duration": 3.792,
   "peak_db": -5.4,
   "bytes": 22988,
-  "flags": []
- },
- "nrsn79": {
-  "text": "The ten-frame has 7 stars. How many more stars to make 10?",
-  "duration": 4.08,
-  "peak_db": -5.4,
-  "bytes": 24716,
   "flags": []
  },
  "nwytry": {

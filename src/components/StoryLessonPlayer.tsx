@@ -36,7 +36,13 @@ import {
 } from "@/content/story-lessons";
 import type { ChildProfile } from "@/lib/accounts";
 import { cn } from "@/lib/cn";
-import { hintForMiss } from "@/lib/hints";
+import { hintForMiss as hintForMissRaw } from "@/lib/hints";
+
+/** Story-lesson help with leftover "picture" wording swapped for the 3D stage. */
+function hintForMiss(q: Question, misses: number) {
+  const h = hintForMissRaw(q, misses);
+  return { ...h, text: h.text.replace(/at the picture/g, "at the stage") };
+}
 import { LESSON_BONUS, starsForFirstTry, xpForQuestion } from "@/lib/rewards";
 import { RESULT_LINES } from "@/content/lantern";
 import { isSfxMuted, playBounce, playFanfare, playMiss, playPop, playSparkle, setSfxMuted } from "@/lib/sfx";

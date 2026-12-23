@@ -570,6 +570,12 @@ interface PropEntry {
   isGone: boolean;
 }
 
+/** Center of the prop area (right of the host) and how far apart the two groups start in the add demo. */
+const PROP_AREA_CENTER = 0.92;
+const DEMO_SPLIT = 0.32;
+/** Host position in lesson modes. */
+const HOST_X = -1.62;
+
 function buildStageProps(
   kind: PropKind,
   count: number,
@@ -589,15 +595,16 @@ function buildStageProps(
     const spacing = safeCount > 8 ? 0.56 : 0.64;
     const centerOffset = ((rowCount - 1) * spacing) / 2;
 
-    // Position props clearly to the right of the character (character at x = -1.65)
-    const compactSpacing = safeCount > 8 ? 0.5 : 0.56;
-    const baseX = 0.65 + col * compactSpacing - ((rowCount - 1) * compactSpacing) / 2;
+    // v8.2: keep every prop in the open area right of the character, including the
+    // separated start positions of the addition demo, so the host never covers a prop.
+    const compactSpacing = safeCount > 8 ? 0.46 : 0.5;
+    const baseX = PROP_AREA_CENTER + col * compactSpacing - ((rowCount - 1) * compactSpacing) / 2;
     const baseY = row === 0 ? 0.38 : 0.05;
     const baseZ = row === 0 ? -0.1 : 0.58;
 
     let startX = baseX;
     if (isDemoAdd && groupASize && groupASize > 0 && groupASize < safeCount) {
-      startX = i < groupASize ? baseX - 0.55 : baseX + 0.55;
+      startX = i < groupASize ? baseX - DEMO_SPLIT : baseX + DEMO_SPLIT;
     } else if (groupASize && groupASize > 0 && groupASize < safeCount && safeCount <= 10) {
       // Gentle visual group separation in turn mode for A + B
       const gap = i < groupASize ? -0.16 : 0.22;
@@ -823,8 +830,9 @@ export function ThreeStage({
       }
     } else {
       const rig = buildCharacter(host, wearable);
-      rig.baseX = -1.42;
-      rig.root.position.set(-1.42, rig.baseY, 0.12);
+      rig.baseX = HOST_X;
+      rig.root.position.set(HOST_X, rig.baseY, 0.12);
+      rig.root.scale.setScalar(0.9);
       rig.root.rotation.y = 0.28;
       scene.add(rig.root);
       rigs.push(rig);

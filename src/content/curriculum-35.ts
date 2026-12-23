@@ -28,7 +28,7 @@ export const LESSONS_35: Lesson[] = [
         visual: { kind: "bar", label: "7 equal trays", parts: ["6", "6", "6", "6", "6", "6", "6"] },
         choices: cs("36", "42", "48", "49"),
         answer: 1,
-        hint: "Count the trays in the picture. Each tray has 6 rotlis.",
+        hint: "Think of 7 equal groups, with 6 rotlis in each group.",
         hint2: "5 trays make 30, and 2 more trays make 12.",
         explain: "7 × 6 = 42 rotlis.",
       },
