@@ -191,7 +191,7 @@ export function storyFrameForLesson(lesson: Lesson): StoryFrame {
         propKind: "rotlis",
         mission: "Share warm rotlis with Milo!",
         introLine: CONVERSATION_SPOKEN.storyMathRotlis,
-        shortTeachLine: shortLine(lesson.teach.example, "Watch Milo share rotlis onto trays!"),
+        shortTeachLine: fullLine(lesson.teach.example, "Watch Milo share rotlis onto trays!"),
         demoAnimation: "share",
         demoGroupA: 3,
         demoGroupB: 3,
@@ -206,7 +206,7 @@ export function storyFrameForLesson(lesson: Lesson): StoryFrame {
       propKind,
       mission: propKind === "diyas" ? "Light festival diyas with Milo!" : "Count glowing lanterns with Milo!",
       introLine: isTakeaway ? CONVERSATION_SPOKEN.storyMathTakeaway : CONVERSATION_SPOKEN.storyMathDiyas,
-      shortTeachLine: shortLine(lesson.teach.example, "3 diyas + 2 more = 5 diyas!"),
+      shortTeachLine: fullLine(lesson.teach.example, "3 diyas + 2 more = 5 diyas!"),
       demoAnimation: isTakeaway ? "takeaway" : "add",
       demoGroupA: isTakeaway ? 5 : 3,
       demoGroupB: 2,
@@ -220,7 +220,7 @@ export function storyFrameForLesson(lesson: Lesson): StoryFrame {
       propKind: "blocks",
       mission: "Build story words with Tara!",
       introLine: CONVERSATION_SPOKEN.storyReading,
-      shortTeachLine: shortLine(lesson.teach.example, "Watch Tara light up the word blocks!"),
+      shortTeachLine: fullLine(lesson.teach.example, "Watch Tara light up the word blocks!"),
       demoAnimation: "pattern",
       demoGroupA: 4,
       demoGroupB: 1,
@@ -233,7 +233,7 @@ export function storyFrameForLesson(lesson: Lesson): StoryFrame {
     propKind: "stones",
     mission: "Build the glowing bridge with Pip!",
     introLine: CONVERSATION_SPOKEN.storyLogic,
-    shortTeachLine: shortLine(lesson.teach.example, "Watch Pip complete the glowing bridge!"),
+    shortTeachLine: fullLine(lesson.teach.example, "Watch Pip complete the glowing bridge!"),
     demoAnimation: "pattern",
     demoGroupA: 4,
     demoGroupB: 1,
@@ -241,13 +241,11 @@ export function storyFrameForLesson(lesson: Lesson): StoryFrame {
   };
 }
 
-/** Keeps speech-bubble text short and kid-friendly (one short line). */
-export function shortLine(text: string, fallback: string): string {
+/** The whole line for the speech bubble. Never cut: the question often comes after the first sentence. */
+export function fullLine(text: string, fallback: string): string {
   const clean = text.replace(/\s+/g, " ").trim();
   if (!clean) return fallback;
-  const firstSentence = clean.split(/(?<=[.!?])\s+/)[0] ?? clean;
-  if (firstSentence.length <= 72) return firstSentence;
-  return firstSentence.slice(0, 69).trimEnd() + "...";
+  return clean;
 }
 
 /**
@@ -319,7 +317,7 @@ export function activityForQuestion(lesson: Lesson, q: Question): QuestionActivi
         mode: "tap-count",
         submode: "fill-to-10",
         propKind,
-        shortPrompt: isYoung ? `Add ${propLabel(propKind)} to make 10!` : shortLine(q.prompt, `Add ${propLabel(propKind)} to make 10!`),
+        shortPrompt: isYoung ? `Add ${propLabel(propKind)} to make 10!` : fullLine(q.prompt, `Add ${propLabel(propKind)} to make 10!`),
         actionCue: CONVERSATION_SPOKEN.fillEmptySpots,
         targetNumber: ansNum,
         stageCount: 10,
@@ -330,7 +328,7 @@ export function activityForQuestion(lesson: Lesson, q: Question): QuestionActivi
       mode: "tap-count",
       submode: "light-all",
       propKind,
-      shortPrompt: isYoung ? `Tap each ${propLabel(propKind, false)} to count!` : shortLine(q.prompt, `Tap each ${propLabel(propKind, false)} to count!`),
+      shortPrompt: isYoung ? `Tap each ${propLabel(propKind, false)} to count!` : fullLine(q.prompt, `Tap each ${propLabel(propKind, false)} to count!`),
       actionCue: CONVERSATION_SPOKEN.tapEachToCount,
       targetNumber: ansNum,
       stageCount: Math.max(1, Math.min(12, visual.filled)),
@@ -345,7 +343,7 @@ export function activityForQuestion(lesson: Lesson, q: Question): QuestionActivi
       propKind,
       shortPrompt: isYoung
         ? `${visual.a} + ${visual.b} ${propLabel(propKind)}! Tap each to count!`
-        : shortLine(q.prompt, `Count all the ${propLabel(propKind)} together!`),
+        : fullLine(q.prompt, `Count all the ${propLabel(propKind)} together!`),
       actionCue: CONVERSATION_SPOKEN.tapEachToCount,
       targetNumber: ansNum,
       stageCount: Math.min(12, visual.a + visual.b),
@@ -362,7 +360,7 @@ export function activityForQuestion(lesson: Lesson, q: Question): QuestionActivi
       propKind,
       shortPrompt: isYoung
         ? `${visual.gone} gone! Tap the ${propLabel(propKind)} left!`
-        : shortLine(q.prompt, `Tap the ${propLabel(propKind)} that stay!`),
+        : fullLine(q.prompt, `Tap the ${propLabel(propKind)} that stay!`),
       actionCue: CONVERSATION_SPOKEN.tapEachToCount,
       targetNumber: ansNum,
       stageCount: Math.min(12, visual.total),
@@ -376,7 +374,7 @@ export function activityForQuestion(lesson: Lesson, q: Question): QuestionActivi
     return {
       mode: "clock-dial",
       propKind: "lanterns",
-      shortPrompt: isYoung ? "Set Milo's clock to match!" : shortLine(q.prompt, "Set the clock hand to match!"),
+      shortPrompt: isYoung ? "Set Milo's clock to match!" : fullLine(q.prompt, "Set the clock hand to match!"),
       actionCue: CONVERSATION_SPOKEN.setClock,
       targetNumber: clockHour,
       clockHour,
@@ -394,7 +392,7 @@ export function activityForQuestion(lesson: Lesson, q: Question): QuestionActivi
     return {
       mode: "build-count",
       propKind: lesson.subject === "logic" ? "stones" : propKind,
-      shortPrompt: shortLine(q.prompt, `Put the right number of ${propLabel(propKind)} on the tray!`),
+      shortPrompt: fullLine(q.prompt, `Put the right number of ${propLabel(propKind)} on the tray!`),
       actionCue: CONVERSATION_SPOKEN.buildOnTray,
       targetNumber: ansNum,
       stageCount: 0,
@@ -411,7 +409,7 @@ export function activityForQuestion(lesson: Lesson, q: Question): QuestionActivi
     return {
       mode: "tens-ones",
       propKind: "diyas",
-      shortPrompt: shortLine(q.prompt, "Build the number with 10s lanterns and 1s diyas!"),
+      shortPrompt: fullLine(q.prompt, "Build the number with 10s lanterns and 1s diyas!"),
       actionCue: CONVERSATION_SPOKEN.buildTensOnes,
       targetNumber: ansNum,
       stageCount: 0,
@@ -424,7 +422,7 @@ export function activityForQuestion(lesson: Lesson, q: Question): QuestionActivi
   return {
     mode: "place-prop",
     propKind,
-    shortPrompt: isYoung ? shortLine(q.prompt, "Place the right piece in the glowing spot!") : shortLine(q.prompt, q.prompt),
+    shortPrompt: isYoung ? fullLine(q.prompt, "Place the right piece in the glowing spot!") : fullLine(q.prompt, q.prompt),
     actionCue: CONVERSATION_SPOKEN.placeInSlot,
     stageCount: visual?.kind === "pattern" ? Math.min(6, Math.max(3, visual.items.length)) : 5,
     simplerSlotFallback: isGrade45,

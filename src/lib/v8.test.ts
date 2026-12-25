@@ -23,7 +23,7 @@ describe("Lantern Lane v8.1 hands-on 3D conversational stories", () => {
     for (const lesson of LESSONS) {
       const frame = storyFrameForLesson(lesson);
       expect(["milo", "tara", "pip"]).toContain(frame.host);
-      expect(frame.shortTeachLine.length).toBeLessThanOrEqual(80);
+      expect(frame.shortTeachLine.length).toBeLessThanOrEqual(160);
       expect(["count", "add", "takeaway", "share", "pattern"]).toContain(frame.demoAnimation);
     }
   });
@@ -51,6 +51,17 @@ describe("Lantern Lane v8.1 hands-on 3D conversational stories", () => {
       }
     }
     expect(totalQ).toBe(180);
+  });
+
+  test("the whole question stays on screen, never cut to its first sentence", () => {
+    for (const lesson of LESSONS) {
+      const young = lesson.grade === "K" || lesson.grade === "1";
+      for (const q of lesson.questions) {
+        const act = activityForQuestion(lesson, q);
+        if (young && (act.mode === "tap-count" || act.mode === "clock-dial")) continue; // own action lines
+        expect(act.shortPrompt, q.prompt).toBe(q.prompt.replace(/\s+/g, " ").trim());
+      }
+    }
   });
 
   test("all conversational lines and counting numbers 1..12 are in allSpoken()", () => {

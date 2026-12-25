@@ -30,7 +30,7 @@ import {
   COUNT_WORDS,
   propEmoji,
   propLabel,
-  shortLine,
+  fullLine,
   storyFrameForLesson,
   type QuestionActivity,
 } from "@/content/story-lessons";
@@ -472,7 +472,7 @@ export function StoryLessonPlayer({
     setIsWarmHint(true);
     setHintPulseKey((k) => k + 1);
     const h = hintForMiss(q, Math.max(1, misses + 1));
-    setBubbleLine(shortLine(h.text, CONVERSATION_SPOKEN.missGentle1));
+    setBubbleLine(fullLine(h.text, CONVERSATION_SPOKEN.missGentle1));
     void say(h.text || CONVERSATION_SPOKEN.missGentle1);
   };
 
@@ -533,7 +533,7 @@ export function StoryLessonPlayer({
     }
 
     const h = hintForMiss(q, nextMisses);
-    setBubbleLine(shortLine(h.text, CONVERSATION_SPOKEN.missGentle1));
+    setBubbleLine(fullLine(h.text, CONVERSATION_SPOKEN.missGentle1));
     const gentleLead =
       nextMisses === 1
         ? CONVERSATION_SPOKEN.missGentle1
@@ -741,6 +741,10 @@ export function StoryLessonPlayer({
             if (phase === "teach") {
               void sayAll([frame.introLine, ...teachSay(lesson)]);
             } else if (q) {
+              if (activity && !solved) {
+                setBubbleLine(activity.shortPrompt);
+                setIsWarmHint(false);
+              }
               void say(promptSay(q));
             }
           }}
@@ -758,10 +762,20 @@ export function StoryLessonPlayer({
                 : "border-amber-200/90 bg-white/95 text-ink",
             )}
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xl">
+            <span
+              className={cn(
+                "h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xl",
+                phase !== "done" && bubbleLine.length > 150 ? "hidden sm:flex" : "flex",
+              )}
+            >
               {hostInfo.emoji}
             </span>
-            <p className="min-w-0 flex-1 text-sm font-extrabold leading-snug sm:text-base">
+            <p
+              className={cn(
+                "min-w-0 flex-1 font-extrabold leading-snug sm:text-base",
+                phase !== "done" && bubbleLine.length > 110 ? "text-[13px]" : "text-sm",
+              )}
+            >
               {phase === "done" ? resultCopy.title + " " + resultCopy.message : bubbleLine}
             </p>
             <button
@@ -771,6 +785,10 @@ export function StoryLessonPlayer({
                 if (phase === "teach") {
                   void sayAll([frame.introLine, ...teachSay(lesson)]);
                 } else if (phase === "play" && q) {
+                  if (activity && !solved) {
+                    setBubbleLine(activity.shortPrompt);
+                    setIsWarmHint(false);
+                  }
                   void say(promptSay(q));
                 } else {
                   void say(CONVERSATION_SPOKEN.storyDone);
